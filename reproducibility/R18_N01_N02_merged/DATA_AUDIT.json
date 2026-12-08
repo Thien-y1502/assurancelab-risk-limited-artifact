@@ -1,0 +1,19 @@
+{
+  "project_id": "AL-Q1-N01",
+  "data_type": "synthetic iid Bernoulli loss streams",
+  "provenance": "generator in benchmarks/anytime_false_assurance.py",
+  "scenarios": [
+    {"name": "unsafe_boundary", "p_loss": 0.2, "role": "primary false-PASS calibration"},
+    {"name": "safe", "p_loss": 0.025, "role": "finite-time utility sanity check"}
+  ],
+  "replicates": 2000,
+  "horizon": 1000,
+  "seed_base": 20261030,
+  "replication": {
+    "local": "PASS",
+    "docker_same_host": "PASS",
+    "azure_cross_host": "PASS; temporary resource group deleted after run"
+  },
+  "privacy": "no enterprise or personal data",
+  "limitations": ["iid generator", "no concept drift", "no missing-not-at-random mechanism", "no adversarial data poisoning", "Docker not executed"]
+}

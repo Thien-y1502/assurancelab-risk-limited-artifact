@@ -1,0 +1,11 @@
+{
+  "project_id": "AL-Q1-N01",
+  "assumptions": [
+    {"id": "A1", "statement": "Each accepted loss is finite and lies in [0,1].", "status": "ENFORCED", "falsifier": "constructor accepts out-of-range loss"},
+    {"id": "A2", "statement": "The unsafe conditional mean is at least tau_unsafe.", "status": "SIMULATION_BOUNDARY_ONLY", "falsifier": "generator p_loss differs from declared null"},
+    {"id": "A3", "statement": "Betting parameters are predictable and bounded in [0,1].", "status": "ENFORCED_FOR_FIXED_BETS", "falsifier": "current observation changes lambda"},
+    {"id": "A4", "statement": "Each evidence id is counted at most once and event order is monotone.", "status": "ENFORCED", "falsifier": "duplicate or backward-time record changes wealth"},
+    {"id": "A5", "statement": "Business formula and risk allocations are fixed before observations.", "status": "CONTRACT", "falsifier": "post-hoc formula or alpha change"},
+    {"id": "A6", "statement": "No claim about enterprise deployment or ISO/NIST conformity follows from this package.", "status": "SCOPE_BOUNDARY", "falsifier": "manuscript uses deployment language"}
+  ]
+}

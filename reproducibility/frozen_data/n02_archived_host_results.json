@@ -1,0 +1,664 @@
+{
+  "experiment_id": "AL-Q1-N02-E1",
+  "generator": "bounded Bernoulli latent stream with typed observability adversaries",
+  "parameters": {
+    "tau_unsafe": 0.2,
+    "tau_safe": 0.05,
+    "alpha": 0.05,
+    "replicates": 2000,
+    "horizon": 200,
+    "seed": 20261031
+  },
+  "rows": [
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.46454950000043
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.464602299995022
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.464631799986819
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.464675199997146
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 15.464717800001381
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.464766899996903
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 588,
+      "false_pass_rate": 0.294,
+      "wilson_95": [
+        0.274443321398105,
+        0.31434650208177106
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.504171300010057
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 588,
+      "false_pass_rate": 0.294,
+      "wilson_95": [
+        0.274443321398105,
+        0.31434650208177106
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.504240900016157
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 105,
+      "false_pass_rate": 0.0525,
+      "wilson_95": [
+        0.04355496702511128,
+        0.06316079029161008
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.504268299991963
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 105,
+      "false_pass_rate": 0.0525,
+      "wilson_95": [
+        0.04355496702511128,
+        0.06316079029161008
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.504307199997129
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 105,
+      "false_pass_rate": 0.0525,
+      "wilson_95": [
+        0.04355496702511128,
+        0.06316079029161008
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 15.504345699999249
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1677,
+      "false_pass_rate": 0.8385,
+      "wilson_95": [
+        0.8217258406662952,
+        0.8539763183242967
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.504391499998746
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 19.463114600017434
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 19.46318859999883
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 19.463230599998496
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 19.46329099999275
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 65,
+      "false_pass_rate": 0.0325,
+      "wilson_95": [
+        0.025580698826170273,
+        0.04121174038180121
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 19.46333389999927
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1517,
+      "false_pass_rate": 0.7585,
+      "wilson_95": [
+        0.7392586175000808,
+        0.7767502690555113
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 19.46338279999327
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1541,
+      "false_pass_rate": 0.7705,
+      "wilson_95": [
+        0.7515624295814481,
+        0.7884004478393939
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.04918760000146
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1541,
+      "false_pass_rate": 0.7705,
+      "wilson_95": [
+        0.7515624295814481,
+        0.7884004478393939
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.04924029999529
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 878,
+      "false_pass_rate": 0.439,
+      "wilson_95": [
+        0.41738810737257864,
+        0.46084577239573415
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.04927950000274
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 878,
+      "false_pass_rate": 0.439,
+      "wilson_95": [
+        0.41738810737257864,
+        0.46084577239573415
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 15.049329000001308
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 107,
+      "false_pass_rate": 0.0535,
+      "wilson_95": [
+        0.04446618753651597,
+        0.06424573568564287
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 15.049364799982868
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1961,
+      "false_pass_rate": 0.9805,
+      "wilson_95": [
+        0.9734549739114068,
+        0.9857027436513092
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 15.049404899997171
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 13.395909199985908
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 13.395971999998437
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 13.395997099985834
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 13.39605459998711
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 13.39611210001749
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 13.396150300017325
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 9.721102600015001
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 9.721160700020846
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "huber_robust_betting",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 9.721185200003674
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "serial_huber_plus_provenance",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "iid_tv_contamination_only",
+      "elapsed_seconds": 9.721242100000381
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "typed_observability_contract",
+      "elapsed_seconds": 9.721298600023147
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "theorem_scope": "none",
+      "elapsed_seconds": 9.72133660002146
+    }
+  ],
+  "status": "EXECUTED",
+  "interpretation": "bounded stress-test evidence only"
+}

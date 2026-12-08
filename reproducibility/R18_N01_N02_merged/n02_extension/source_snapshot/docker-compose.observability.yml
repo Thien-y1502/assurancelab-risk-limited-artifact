@@ -1,0 +1,9 @@
+services:
+  adversarial-observability:
+    build:
+      context: .
+      dockerfile: Dockerfile.observability
+    network_mode: none
+    command: ["--replicates", "500", "--horizon", "200", "--seed", "20261031", "--out-dir", "/workspace/artifacts/al_q1_n02_docker"]
+    volumes:
+      - ./artifacts/al_q1_n02_docker:/workspace/artifacts/al_q1_n02_docker

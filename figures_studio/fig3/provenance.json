@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:34:35.673570+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "c7b31753b8ff1cc79e88acb831504289fdee7c0867529dc9a0fb43af4276a9cf"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "fb7844c6247656810712dc67954c8f29b90514e7c4e34b6f88fdc6e77fef9f8f"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "0d274ee75ca1a6b9133175297d9792e1e485b516096467d43114a0d4f60bca90"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "47a6b403bfc61401f07f6be0364beff971ca9f7a242d2202663d952ec80a48be"
+    }
+  ],
+  "notes": "V2 IEEE STIX redraw of Campaign 1 and Campaign 3 unsafe-boundary Wilson intervals."
+}

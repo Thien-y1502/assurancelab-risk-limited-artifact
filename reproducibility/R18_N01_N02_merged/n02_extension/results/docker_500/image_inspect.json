@@ -1,0 +1,64 @@
+[
+    {
+        "Id": "sha256:2fa91a8833b1bc9c7e07085c79128649096a184281d704f839ebd0eccefc3566",
+        "RepoTags": [
+            "auditting_in_cyber-adversarial-observability:latest"
+        ],
+        "RepoDigests": [
+            "auditting_in_cyber-adversarial-observability@sha256:2fa91a8833b1bc9c7e07085c79128649096a184281d704f839ebd0eccefc3566"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-31T16:03:52.497413007Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Entrypoint": [
+                "python",
+                "benchmarks/adversarial_observability.py"
+            ],
+            "WorkingDir": "/workspace",
+            "Labels": {
+                "com.docker.compose.project": "auditting_in_cyber",
+                "com.docker.compose.service": "adversarial-observability",
+                "com.docker.compose.version": "5.6.1"
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 191377208,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:a5d6d345f6afa08d7c31272055746d60a838b290bfcc82c0a23e8e984d61a933",
+                "sha256:fab99bd4639aec48a77ec4d2e3564c0907e0e1e962bbf773219a0b503a168955",
+                "sha256:bca572b9549074f7cbc5f2d9d29f589038ff21c5f68cef2965167a33f177a9c0",
+                "sha256:cae4cb2b5e819765b847e67faa443b377607452f2ec949d142cad15d9d7ea0b3",
+                "sha256:1d1e0657311392d862ad38848aeef0b23760f01dc648e164a55fdfa328a9d17e",
+                "sha256:e276daed9fa5e2880aff11b2db7456297d5cae1013207234314b8f40f52fbe02",
+                "sha256:64c976a6494b53d10019ec785989c8b70be7ce442bdbcba30fd70185aea641ad",
+                "sha256:ac27ecba06c3d9dcf3b624d41274bd7fc1c55edd9cb6a8ef8ce7720d4beea92a"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-31T16:03:53.069835462Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:2fa91a8833b1bc9c7e07085c79128649096a184281d704f839ebd0eccefc3566",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "l6ey3sv8omawa63ep96u1uy91",
+                    "CreatedAt": "2026-10-31T16:03:53.229607771Z"
+                }
+            ]
+        }
+    }
+]

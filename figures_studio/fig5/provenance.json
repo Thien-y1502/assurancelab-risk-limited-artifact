@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:34:40.250982+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "35d23056e6f96cf894a3911bcc831a6d44059dab8d9ff056a1f714e6fbff1ab7"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "5660325fcbf8a4b44f4af47b7b92c6d0cb531ec174e934aaed270fab26397b2d"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "57a396d76b87cb87fb8594aa5f6de234f72515c6a826ce42065fad4d4571a9d5"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "f60cbaf04ae967ed953f63c9643dcb23eb46c6acbaa0f92c9552853d7815e34e"
+    }
+  ],
+  "notes": "V2 IEEE STIX redraw of paired trajectory contrasts and archived group excess."
+}

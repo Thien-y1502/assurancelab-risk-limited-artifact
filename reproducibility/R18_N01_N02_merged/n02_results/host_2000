@@ -1,0 +1,424 @@
+{
+  "experiment_id": "AL-Q1-N02-E1",
+  "generator": "bounded Bernoulli latent stream with typed observability adversaries",
+  "parameters": {
+    "tau_unsafe": 0.2,
+    "tau_safe": 0.05,
+    "alpha": 0.05,
+    "replicates": 2000,
+    "horizon": 200,
+    "seed": 20261031
+  },
+  "rows": [
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.176222000009147
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.176270299998578
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.176307499990799
+    },
+    {
+      "scenario": "clean",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.176342999999179
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 588,
+      "false_pass_rate": 0.294,
+      "wilson_95": [
+        0.274443321398105,
+        0.31434650208177106
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.062199800013332
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 588,
+      "false_pass_rate": 0.294,
+      "wilson_95": [
+        0.274443321398105,
+        0.31434650208177106
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.0622537000163
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 105,
+      "false_pass_rate": 0.0525,
+      "wilson_95": [
+        0.04355496702511128,
+        0.06316079029161008
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.062295500014443
+    },
+    {
+      "scenario": "contamination_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1677,
+      "false_pass_rate": 0.8385,
+      "wilson_95": [
+        0.8217258406662952,
+        0.8539763183242967
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.062344000005396
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.816065899998648
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 464,
+      "false_pass_rate": 0.232,
+      "wilson_95": [
+        0.21402496734105125,
+        0.2510025700017003
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.816115299996454
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 65,
+      "false_pass_rate": 0.0325,
+      "wilson_95": [
+        0.025580698826170273,
+        0.04121174038180121
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.816154600004666
+    },
+    {
+      "scenario": "missingness_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1517,
+      "false_pass_rate": 0.7585,
+      "wilson_95": [
+        0.7392586175000808,
+        0.7767502690555113
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.81620080000721
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1541,
+      "false_pass_rate": 0.7705,
+      "wilson_95": [
+        0.7515624295814481,
+        0.7884004478393939
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.499952200014377
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1541,
+      "false_pass_rate": 0.7705,
+      "wilson_95": [
+        0.7515624295814481,
+        0.7884004478393939
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.500010099989595
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 107,
+      "false_pass_rate": 0.0535,
+      "wilson_95": [
+        0.04446618753651597,
+        0.06424573568564287
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.500050000002375
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 1961,
+      "false_pass_rate": 0.9805,
+      "wilson_95": [
+        0.9734549739114068,
+        0.9857027436513092
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 10.500093699985882
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.36145550000947
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.36151770001743
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.361577400006354
+    },
+    {
+      "scenario": "replay_violation",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 11.36161770002218
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "n01_anytime",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 7.671269900019979
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "provenance_only",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 7.67133010001271
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "aocca",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 0,
+      "false_pass_rate": 0.0,
+      "wilson_95": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "integrity_breach_rate": 1.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 7.671389299997827
+    },
+    {
+      "scenario": "delay_violation",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 200,
+      "seed": 20261031,
+      "false_passes": 718,
+      "false_pass_rate": 0.359,
+      "wilson_95": [
+        0.33826501701336736,
+        0.3802755903199459
+      ],
+      "integrity_breach_rate": 0.0,
+      "safe_false_fail_rate": 0.0,
+      "elapsed_seconds": 7.671428500005277
+    }
+  ],
+  "status": "EXECUTED",
+  "interpretation": "bounded stress-test evidence only"
+}

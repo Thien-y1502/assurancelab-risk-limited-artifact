@@ -1,0 +1,10 @@
+{
+  "seed": 20261102,
+  "network": "none",
+  "replicates": 500,
+  "wheel": "not_used_source_snapshot",
+  "status": "EXIT_CODE_0",
+  "image_digest": "python@sha256:6b25cbe6577518889d553cdd5a5da97d259348d8f6e45b527dd731caaba27a07",
+  "horizon": 200,
+  "image": "python:3.12-slim"
+}

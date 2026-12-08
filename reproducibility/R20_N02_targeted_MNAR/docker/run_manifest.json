@@ -1,0 +1,35 @@
+{
+  "input_project": "/workspace/handoff/al_q1_merged_aocc_anytime_2026-10-31",
+  "seed": 20261102,
+  "replicates": 500,
+  "horizon": 200,
+  "scenarios": [
+    "clean",
+    "missingness_0p05",
+    "contamination_missingness_0p05",
+    "missing_first_high_0p05",
+    "contamination_0p05"
+  ],
+  "methods": [
+    "n01",
+    "n01_missing_as_one",
+    "shifted_aocca",
+    "huber",
+    "serial_huber",
+    "huber_missing_as_one",
+    "exact_envelope"
+  ],
+  "tau_unsafe": 0.2,
+  "tau_safe": 0.05,
+  "alpha": 0.05,
+  "lambda": 0.5,
+  "max_delay_seconds": 2.0,
+  "python": "3.12.16",
+  "system": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "timestamp_utc": "2026-11-01T03:42:00.561626+00:00",
+  "source_sha256": "633c033ddae033932a3633f718c67f939593a946742e1256e07b153b0ea3a34f",
+  "benchmark_sha256": "3995e4820d64bb3594dbfd6e90c639cf5a159e0e2de5cf2fa1fb5e3dc14533c9",
+  "runner_sha256": "0a944582dacfeaa5034c5db47e200a7a10035e01463f743e877fe261f8e6ca01",
+  "elapsed_seconds": 34.593236858999944,
+  "note": "Source unchanged. Exact envelope is new arm. Never pool historical host/Docker duplicate seeds as independent."
+}

@@ -1,0 +1,12 @@
+{
+  "package_status": "CONDITIONAL_PASS_TARGETED_EVIDENCE_PACKAGE",
+  "host_campaign": "PASS_EXECUTED_2000_PER_CELL",
+  "docker_campaign": "PASS_EXECUTED_500_PER_CELL_INDEPENDENT_SEED",
+  "deterministic_smoke": "PASS",
+  "integrity_audit": "PASS_4_OF_4",
+  "theorem_status": "CONDITIONAL_TRUSTED_SCHEDULE_AND_BOUNDED_CORRUPTION",
+  "safe_side_status": "DIAGNOSTIC_SYMMETRIC_EXTENSION",
+  "eta_C": "NOT_ESTIMATED",
+  "enterprise_validation": "NOT_TESTED",
+  "submission_readiness": "NOT_READY"
+}

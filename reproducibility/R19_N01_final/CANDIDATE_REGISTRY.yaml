@@ -1,0 +1,77 @@
+paper_id: AL-Q1-N01
+working_title: "Anytime-Valid Cyber Assurance: Controlling Lifetime False-PASS Risk under Continuous Monitoring"
+research_question: >-
+  Can a continuous cybersecurity audit issue PASS at any data-dependent time
+  while bounding the probability that it ever issues PASS for an operationally
+  unsafe control or business objective?
+scientific_obstruction: >-
+  Repeated application of fixed-horizon rules creates multiple opportunities
+  for a chance PASS and does not control lifetime false-assurance risk.
+technical_object:
+  name: Anytime Assurance Certificate
+  abbreviation: AAC
+  components:
+    - typed loss or violation stream
+    - unsafe and safe thresholds
+    - e-process or confidence sequence
+    - predictable risk budget
+    - provenance and stopping-time record
+    - abstaining decision semantics
+    - optional monotone business formula
+domain_context:
+  primary: simulated Docker cyber-audit range
+  business_examples:
+    - e-commerce checkout continuity
+    - SaaS access-control effectiveness
+    - backup and recovery objective
+primary_estimand: >-
+  Supremum under the unsafe null of the probability that PASS is issued at any
+  monitored time.
+module_ids:
+  reused:
+    - contracts
+    - engine
+    - semantics
+    - provenance
+    - replay
+    - trusted_time
+    - telemetry
+    - faults
+    - baselines
+    - benchmark
+    - statistics
+  proposed:
+    - anytime
+    - certificates
+    - risk_budget
+    - business_formula
+    - benchmarks/anytime_false_assurance
+baseline_set:
+  - repeated fixed-horizon Wald interval
+  - repeated Clopper-Pearson interval used pointwise
+  - rolling-window threshold
+  - CUSUM or EWMA warning rule
+  - Wald SPRT with frozen simple hypotheses
+  - Bayesian beta-binomial posterior threshold
+  - static AssuranceLab deterministic gate
+  - Bonferroni simultaneous confidence sequences
+falsifiers:
+  - empirical false-PASS exceeds the declared risk budget in a valid null model
+  - proof requires an iid assumption not enforced by the evidence contract
+  - adaptive collection invalidates the certificate
+  - business composition double-counts shared evidence
+  - advantage disappears against a correctly calibrated sequential baseline
+  - the contribution reduces to a domain rename of prior sequential auditing
+novelty_status: SURVIVES_DOCUMENTED_SEARCH_BOUNDARY
+gate_status:
+  literature_refresh: PASS_WITH_DOCUMENTED_BOUNDARY
+  closest_work_inspection: PASS_WITH_COLLISION_RISK
+  mathematical_equivalence: CONDITIONAL_PASS
+  theory_feasibility: CONDITIONAL_PASS
+  experiment_design: CONDITIONAL_PASS
+  independent_reviewer_pass: CONDITIONAL_PASS
+  pi_approval: PASS
+  code: PASS
+  experiments: PASS_BOUNDED_LOCAL_DOCKER_AND_AZURE_IID_TIERS
+  manuscript: NOT_READY
+

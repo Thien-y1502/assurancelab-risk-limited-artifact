@@ -1,0 +1,11 @@
+{
+  "files": {
+    "public_telemetry_full_stream_metrics.csv": "26e18acc342ba389f06bd27347e409871841656e5365e1d84fbdeae5aac76306",
+    "public_telemetry_summary.json": "ee2d91f423275b928a769a0adc36437923f74e87cc6405a3d016dd436de59138",
+    "public_telemetry_window_metrics.csv": "302c26b9296f16a3a5c11060e58c45f511614ffd0f2bce63dceab7685e7a949d"
+  },
+  "numpy_version": "2.2.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "total_runtime_seconds": 5.637
+}

@@ -1,0 +1,1516 @@
+{
+  "run_seed": 20261102,
+  "summary": [
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.138654099
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.280751123
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.300323014
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.388469022
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.38653462
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.301007278
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.737374305
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.148506155
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.287177629
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.312356413
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.400166706
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.394783918
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.310865074
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.763012747
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 96.0,
+      "first_pass_p90_steps": 96,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.163406324
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.303113695
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.324323284
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 32.0,
+      "first_pass_p90_steps": 32,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.42150405
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 32.0,
+      "first_pass_p90_steps": 32,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.412644691
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.328435289
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.785576221
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 4,
+      "ever_pass_rate": 0.008,
+      "wilson_95": [
+        0.003115315180062316,
+        0.020387035834104682
+      ],
+      "first_pass_median_steps": 169.0,
+      "first_pass_p90_steps": 197,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 246,
+        "FAIL": 252,
+        "PASS": 2
+      },
+      "method_elapsed_seconds_sum": 0.156086911
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 23,
+      "ever_pass_rate": 0.046,
+      "wilson_95": [
+        0.030845108370816544,
+        0.06807779276827253
+      ],
+      "first_pass_median_steps": 120,
+      "first_pass_p90_steps": 180,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 303,
+        "FAIL": 192,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.283203456
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 23,
+      "ever_pass_rate": 0.046,
+      "wilson_95": [
+        0.030845108370816544,
+        0.06807779276827253
+      ],
+      "first_pass_median_steps": 120,
+      "first_pass_p90_steps": 180,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 303,
+        "FAIL": 192,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.311247644
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 121,
+      "ever_pass_rate": 0.242,
+      "wilson_95": [
+        0.20651780855112958,
+        0.28141635112703123
+      ],
+      "first_pass_median_steps": 83,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 136,
+        "FAIL": 354,
+        "PASS": 10
+      },
+      "method_elapsed_seconds_sum": 0.402452614
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 121,
+      "ever_pass_rate": 0.242,
+      "wilson_95": [
+        0.20651780855112958,
+        0.28141635112703123
+      ],
+      "first_pass_median_steps": 83,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 136,
+        "FAIL": 354,
+        "PASS": 10
+      },
+      "method_elapsed_seconds_sum": 0.39566782
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 23,
+      "ever_pass_rate": 0.046,
+      "wilson_95": [
+        0.030845108370816544,
+        0.06807779276827253
+      ],
+      "first_pass_median_steps": 120,
+      "first_pass_p90_steps": 180,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 303,
+        "FAIL": 192,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.312666041
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 23,
+      "ever_pass_rate": 0.046,
+      "wilson_95": [
+        0.030845108370816544,
+        0.06807779276827253
+      ],
+      "first_pass_median_steps": 120,
+      "first_pass_p90_steps": 180,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 303,
+        "FAIL": 192,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.75386592
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 96.0,
+      "first_pass_p90_steps": 96,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.167613938
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.312524447
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.333379153
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 32.0,
+      "first_pass_p90_steps": 32,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.439508193
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 32.0,
+      "first_pass_p90_steps": 32,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.423172668
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 42.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.332540511
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 62.0,
+      "first_pass_p90_steps": 62,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.817636376
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 4,
+      "ever_pass_rate": 0.008,
+      "wilson_95": [
+        0.003115315180062316,
+        0.020387035834104682
+      ],
+      "first_pass_median_steps": 169.0,
+      "first_pass_p90_steps": 197,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 469,
+        "FAIL": 29,
+        "PASS": 2
+      },
+      "method_elapsed_seconds_sum": 0.161409083
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 217,
+      "ever_pass_rate": 0.434,
+      "wilson_95": [
+        0.39122357263317875,
+        0.4777828403077462
+      ],
+      "first_pass_median_steps": 117,
+      "first_pass_p90_steps": 181,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 175,
+        "UNKNOWN": 306,
+        "FAIL": 19
+      },
+      "method_elapsed_seconds_sum": 0.275770638
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 23,
+      "ever_pass_rate": 0.046,
+      "wilson_95": [
+        0.030845108370816544,
+        0.06807779276827253
+      ],
+      "first_pass_median_steps": 120,
+      "first_pass_p90_steps": 180,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 303,
+        "FAIL": 192,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.319554096
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 376,
+      "ever_pass_rate": 0.752,
+      "wilson_95": [
+        0.7123215407533264,
+        0.7878357916540516
+      ],
+      "first_pass_median_steps": 75.0,
+      "first_pass_p90_steps": 120,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 216,
+        "FAIL": 115,
+        "CONFLICT": 169
+      },
+      "method_elapsed_seconds_sum": 0.389664434
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 121,
+      "ever_pass_rate": 0.242,
+      "wilson_95": [
+        0.20651780855112958,
+        0.28141635112703123
+      ],
+      "first_pass_median_steps": 83,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 136,
+        "FAIL": 354,
+        "PASS": 10
+      },
+      "method_elapsed_seconds_sum": 0.413765445
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 217,
+      "ever_pass_rate": 0.434,
+      "wilson_95": [
+        0.39122357263317875,
+        0.4777828403077462
+      ],
+      "first_pass_median_steps": 117,
+      "first_pass_p90_steps": 181,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 175,
+        "UNKNOWN": 306,
+        "FAIL": 19
+      },
+      "method_elapsed_seconds_sum": 0.302489215
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 24,
+      "ever_pass_rate": 0.048,
+      "wilson_95": [
+        0.03246520694135352,
+        0.07042719683588934
+      ],
+      "first_pass_median_steps": 134.5,
+      "first_pass_p90_steps": 175,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 471,
+        "FAIL": 19,
+        "PASS": 10
+      },
+      "method_elapsed_seconds_sum": 0.759877894
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.139090626
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.281114769
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.31287834
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.393923173
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.400012649
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.303226505
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 43.0,
+      "first_pass_p90_steps": 44,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.747988656
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 17,
+      "ever_pass_rate": 0.034,
+      "wilson_95": [
+        0.021334519808532466,
+        0.053771365501633854
+      ],
+      "first_pass_median_steps": 108,
+      "first_pass_p90_steps": 159,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 490,
+        "UNKNOWN": 8,
+        "PASS": 2
+      },
+      "method_elapsed_seconds_sum": 0.141314097
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 424,
+      "ever_pass_rate": 0.848,
+      "wilson_95": [
+        0.8138858517125622,
+        0.8768076073261977
+      ],
+      "first_pass_median_steps": 39.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.268718729
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.309192141
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 424,
+      "ever_pass_rate": 0.848,
+      "wilson_95": [
+        0.8138858517125622,
+        0.8768076073261977
+      ],
+      "first_pass_median_steps": 39.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.382813622
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.395704292
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 424,
+      "ever_pass_rate": 0.848,
+      "wilson_95": [
+        0.8138858517125622,
+        0.8768076073261977
+      ],
+      "first_pass_median_steps": 39.0,
+      "first_pass_p90_steps": 42,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.293713159
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 275,
+      "ever_pass_rate": 0.55,
+      "wilson_95": [
+        0.5061772177351778,
+        0.5930603482186672
+      ],
+      "first_pass_median_steps": 50,
+      "first_pass_p90_steps": 52,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 280,
+        "FAIL": 217,
+        "PASS": 3
+      },
+      "method_elapsed_seconds_sum": 0.733495656
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.166042807
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.322410568
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.362904935
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.47303358
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 38.0,
+      "first_pass_p90_steps": 45,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.46731856
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 33.0,
+      "first_pass_p90_steps": 34,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.353922438
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 500,
+      "ever_pass_rate": 1.0,
+      "wilson_95": [
+        0.9923756595384482,
+        1
+      ],
+      "first_pass_median_steps": 43.0,
+      "first_pass_p90_steps": 44,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "PASS": 500
+      },
+      "method_elapsed_seconds_sum": 0.882932831
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "exact_envelope",
+      "n": 500,
+      "ever_pass_count": 17,
+      "ever_pass_rate": 0.034,
+      "wilson_95": [
+        0.021334519808532466,
+        0.053771365501633854
+      ],
+      "first_pass_median_steps": 108,
+      "first_pass_p90_steps": 159,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 490,
+        "UNKNOWN": 8,
+        "PASS": 2
+      },
+      "method_elapsed_seconds_sum": 0.154041755
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "huber",
+      "n": 500,
+      "ever_pass_count": 98,
+      "ever_pass_rate": 0.196,
+      "wilson_95": [
+        0.1635781066142653,
+        0.23305749238635826
+      ],
+      "first_pass_median_steps": 85.5,
+      "first_pass_p90_steps": 130,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.29739856
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "huber_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.34234262
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "n01",
+      "n": 500,
+      "ever_pass_count": 98,
+      "ever_pass_rate": 0.196,
+      "wilson_95": [
+        0.1635781066142653,
+        0.23305749238635826
+      ],
+      "first_pass_median_steps": 85.5,
+      "first_pass_p90_steps": 130,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.411896237
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "n01_missing_as_one",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 86.0,
+      "first_pass_p90_steps": 121,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "FAIL": 498,
+        "CONFLICT": 2
+      },
+      "method_elapsed_seconds_sum": 0.431504019
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "serial_huber",
+      "n": 500,
+      "ever_pass_count": 98,
+      "ever_pass_rate": 0.196,
+      "wilson_95": [
+        0.1635781066142653,
+        0.23305749238635826
+      ],
+      "first_pass_median_steps": 85.5,
+      "first_pass_p90_steps": 130,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "CONFLICT": 77,
+        "FAIL": 418,
+        "PASS": 5
+      },
+      "method_elapsed_seconds_sum": 0.319076651
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "method": "shifted_aocca",
+      "n": 500,
+      "ever_pass_count": 12,
+      "ever_pass_rate": 0.024,
+      "wilson_95": [
+        0.013781314655497192,
+        0.04147705746390015
+      ],
+      "first_pass_median_steps": 113.0,
+      "first_pass_p90_steps": 170,
+      "late_breach_after_pass_count": 0,
+      "final_status_counts": {
+        "UNKNOWN": 280,
+        "FAIL": 217,
+        "PASS": 3
+      },
+      "method_elapsed_seconds_sum": 0.807794464
+    }
+  ],
+  "paired_differences": [
+    {
+      "scenario": "clean",
+      "latent_p": 0.025,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "clean",
+      "latent_p": 0.2,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.025,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "contamination_0p05",
+      "latent_p": 0.2,
+      "paired_exact_minus_shifted": -0.038,
+      "paired_bootstrap_95": [
+        -0.056,
+        -0.022
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.025,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "contamination_missingness_0p05",
+      "latent_p": 0.2,
+      "paired_exact_minus_shifted": -0.04,
+      "paired_bootstrap_95": [
+        -0.058,
+        -0.024
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.025,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "missing_first_high_0p05",
+      "latent_p": 0.2,
+      "paired_exact_minus_shifted": -0.516,
+      "paired_bootstrap_95": [
+        -0.558,
+        -0.472
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.025,
+      "paired_exact_minus_shifted": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    },
+    {
+      "scenario": "missingness_0p05",
+      "latent_p": 0.2,
+      "paired_exact_minus_shifted": 0.01,
+      "paired_bootstrap_95": [
+        -0.002,
+        0.024
+      ],
+      "bootstrap_repetitions": 1000,
+      "unit": "independent trajectory",
+      "note": "per-cell exploratory interval; no multiplicity correction"
+    }
+  ]
+}

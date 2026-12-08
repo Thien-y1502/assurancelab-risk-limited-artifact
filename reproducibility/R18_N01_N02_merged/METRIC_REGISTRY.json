@@ -1,0 +1,10 @@
+{
+  "project_id": "AL-Q1-N01",
+  "metrics": [
+    {"id": "M1", "name": "lifetime false-PASS rate", "definition": "replicates with any PASS by horizon / replicates", "primary": true, "uncertainty": "Wilson 95%"},
+    {"id": "M2", "name": "median stop time", "definition": "median first PASS index among passing replicates", "primary": false, "uncertainty": "descriptive only"},
+    {"id": "M3", "name": "safe PASS rate", "definition": "replicates reaching PASS in safe scenario by horizon", "primary": false, "uncertainty": "Wilson 95%"},
+    {"id": "M4", "name": "evidence acceptance rate", "definition": "accepted unique records / submitted records", "primary": false, "uncertainty": "exact count"}
+  ],
+  "non_metrics": ["enterprise effectiveness", "ISO/NIST conformity", "production incident rate"]
+}

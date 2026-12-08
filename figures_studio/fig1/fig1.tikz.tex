@@ -1,0 +1,165 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!38!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% UPPER SCIENTIFIC LAYER: 4 equal-width cards (3.95cm), uniform 1.00cm gaps
+% =====================================================================
+\node[box=oiBlue, text width=3.95cm, minimum height=2.05cm] (u1) at (0, 0) {
+  \btitle{Latent Control Stream}\\[4pt]
+  Loss $Y_t \in [0, 1]$\\
+  Unsafe null $H_{\mathrm{u}}$:\\
+  $\mathbb{E}[Y_t \mid \mathcal{F}_{t-1}] \ge \tau_{\mathrm{u}}$
+};
+
+\node[box=oiOrange, text width=3.95cm, minimum height=2.05cm, right=0.85cm of u1] (u2) {
+  \btitle{Adversarial Channel}\\[4pt]
+  Contract $(\mu, \varepsilon, \Delta, \eta_{\mathcal{C}})$\\
+  Selective MNAR omission,\\
+  corruption, delay, replay
+};
+
+\node[box=oiBlue, text width=3.95cm, minimum height=2.05cm, right=0.85cm of u2] (u3) {
+  \btitle{Pathwise Envelope $\mathcal{U}_t$}\\[4pt]
+  Least-favorable wealth:\\
+  $\underline{M}_t = \inf_{y \in \mathcal{U}_t} M_t(y)$\\
+  $\underline{M}_t \le M_t(Y)$ on event $\mathcal{C}$
+};
+
+\node[box=oiBlue, text width=3.95cm, minimum height=2.05cm, right=0.85cm of u3] (u4) {
+  \btitle{Time-Uniform Control}\\[4pt]
+  Ville maximal inequality:\\
+  $\mathbb{P}_{H_{\mathrm{u}}}(\text{ever fav.})$\\
+  $\le \alpha_+ + \eta_{\mathcal{C}}$
+};
+
+\draw[oarr, oiSlate] (u1.east) -- (u2.west);
+\draw[oarr, oiSlate] (u2.east) -- (u3.west);
+\draw[oarr, oiBlue]  (u3.east) -- (u4.west);
+
+\node[hdr, text=oiBlue] (Utitle) at ($(u1.north west) + (0, 0.44cm)$)
+  {Upper Scientific Layer: Formal Risk Model \& Pathwise Ambiguity Envelope};
+\node[font=\rmfamily\fontsize{8.8}{10.4}\selectfont, text=oiSlate, anchor=east] (Unote)
+  at ($(u4.north east) + (0, 0.44cm)$)
+  {vs.\ Shifted AOCCA ($m_{\mathrm{u}} = \tau_{\mathrm{u}} - \varepsilon - \mu$, fails MNAR)};
+
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(Utitle)(Unote)(u1)(u2)(u3)(u4)] (Ubox) {};
+\end{scope}
+
+% =====================================================================
+% LOWER ENGINEERING LAYER: 4 flush cards aligned column-for-column below u1..u4
+% =====================================================================
+\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u1] (l1) {
+  \btitle{Signed Slot Collector}\\[4pt]
+  Tuple $Z_t = (X_t, O_t, T^{\mathrm{evt}},$\\
+  $T^{\mathrm{ing}}, R_t, A_t, C_t, \iota_t)$\\
+  Enumerated slots $I_t, J_t$
+};
+
+\node[box=oiGold, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u2] (l2) {
+  \btitle{Integrity \& Slot Gate}\\[4pt]
+  Unique ID, monotone time,\\
+  delay $\le \Delta$, $M_i \le \mu T_{\mathrm{exp}}$\\
+  Breach latches flag
+};
+
+\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u3] (l3) {
+  \btitle{Fail-Closed Engine}\\[4pt]
+  Favorable Cert., Unfavorable\\
+  Verdict, Indeterminate,\\
+  Conflict, Integrity Violation
+};
+
+\node[box=oiPurple, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u4] (l4) {
+  \btitle{Business Predicate}\\[4pt]
+  Frozen $\mathrm{ALL}/\mathrm{ANY}$ rule\\
+  Budget $\sum \alpha_j \le \alpha_B$\\
+  Logs ever-favorable history
+};
+
+\draw[oarr, oiSlate] (l1.east) -- (l2.west);
+\draw[oarr, oiSlate] (l2.east) -- (l3.west);
+\draw[oarr, oiGreen] (l3.east) -- (l4.west);
+
+\node[hdr, text=oiGreen] (Ltitle) at ($(l1.south west) + (0, -0.44cm)$)
+  {Lower Engineering Layer: Executable Telemetry Gate \& Fail-Closed Verdict Engine};
+\node[font=\rmfamily\fontsize{8.8}{10.4}\selectfont, text=oiSlate, anchor=east] (Lnote)
+  at ($(l4.south east) + (0, -0.44cm)$)
+  {Rejected candidate updates leave wealth unaltered};
+
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(Ltitle)(Lnote)(l1)(l2)(l3)(l4)] (Lbox) {};
+\end{scope}
+
+% =====================================================================
+% DASHED INFORMATION BOUNDARY & VERTICAL ORTHOGONAL CONNECTORS
+% =====================================================================
+\coordinate (midY) at ($(Ubox.south)!0.50!(Lbox.north)$);
+\draw[oiSlate!75, dotted, line width=1.15pt]
+  (Ubox.west |- midY) -- (Ubox.east |- midY);
+
+% Clean white boundary tag placed in the open inter-column gap between Col 2 and Col 3
+\coordinate (gap23) at ($(u2.east)!0.50!(u3.west)$);
+\node[lblpill, text=oiSlate, draw=oiSlate!60, line width=0.65pt]
+  at (gap23 |- midY) {Info.\ Boundary\\Trusted Slots $(I_t, J_t)$};
+
+% Vertical strict orthogonal connectors between aligned columns
+\draw[oarr, oiOrange, dashed] (u1.south) -- (l1.north);
+\node[lblpill, text=oiOrange] at (u1.south |- midY) {Emits stream $Z_t$};
+
+\draw[oarr, oiOrange, dashed] (u2.south) -- (l2.north);
+\node[lblpill, text=oiOrange] at (u2.south |- midY) {Omission \&\\breach flags};
+
+\draw[oarr, oiBlue] (l3.north) -- (u3.south);
+\node[lblpill, text=oiBlue] at (u3.south |- midY) {Admitted\\$I_t, J_t, c_t$};
+
+\draw[oarr, oiBlue] (u4.south) -- (l4.north);
+\node[lblpill, text=oiBlue] at (u4.south |- midY) {Certifies\\$\alpha_+ + \eta_{\mathcal{C}}$};
+
+\end{tikzpicture}
+\end{document}

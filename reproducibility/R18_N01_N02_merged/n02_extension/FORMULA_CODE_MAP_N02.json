@@ -1,0 +1,9 @@
+{
+  "source_formula": "L_t(lambda)=1+lambda*(X_t-m)-epsilon*abs(lambda)",
+  "source_reference": "Wang-Ramdas-2023-Theorem-6-Equation-42",
+  "source_scope": "bounded iid observations under total-variation epsilon contamination",
+  "implementation": "n02_extension/source_snapshot/src/assurance_lab/huber_baseline.py",
+  "serial_baseline": "n02_extension/source_snapshot/benchmarks/adversarial_observability.py::_serial_huber_plus_provenance",
+  "proof_audit": "n02_extension/proof_audit/proof_audit.json",
+  "claim_boundary": "AOCCA coverage accounting is separate from Huber theorem scope"
+}

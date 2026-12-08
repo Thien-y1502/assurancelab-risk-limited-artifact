@@ -1,0 +1,35 @@
+{
+  "input_project": "D:\\AI_WORK\\auditting_in_cyber\\handoff\\al_q1_merged_aocc_anytime_2026-10-31",
+  "seed": 20261101,
+  "replicates": 2000,
+  "horizon": 200,
+  "scenarios": [
+    "clean",
+    "missingness_0p05",
+    "contamination_missingness_0p05",
+    "missing_first_high_0p05",
+    "contamination_0p05"
+  ],
+  "methods": [
+    "n01",
+    "n01_missing_as_one",
+    "shifted_aocca",
+    "huber",
+    "serial_huber",
+    "huber_missing_as_one",
+    "exact_envelope"
+  ],
+  "tau_unsafe": 0.2,
+  "tau_safe": 0.05,
+  "alpha": 0.05,
+  "lambda": 0.5,
+  "max_delay_seconds": 2.0,
+  "python": "3.15.2",
+  "system": "Windows-11-10.0.26300-SP0",
+  "timestamp_utc": "2026-11-01T03:40:45.886844+00:00",
+  "source_sha256": "633c033ddae033932a3633f718c67f939593a946742e1256e07b153b0ea3a34f",
+  "benchmark_sha256": "3995e4820d64bb3594dbfd6e90c639cf5a159e0e2de5cf2fa1fb5e3dc14533c9",
+  "runner_sha256": "0a944582dacfeaa5034c5db47e200a7a10035e01463f743e877fe261f8e6ca01",
+  "elapsed_seconds": 108.80624420003733,
+  "note": "Source unchanged. Exact envelope is new arm. Never pool historical host/Docker duplicate seeds as independent."
+}

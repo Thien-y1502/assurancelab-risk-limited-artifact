@@ -1,0 +1,160 @@
+{
+  "project_id": "AL-Q1-N01",
+  "claims": [
+    {
+      "id": "C0",
+      "text": "Within the documented search boundary, no directly matching work was found that jointly defines lifetime cyber false-PASS risk, compiles typed operational evidence and a business formula into an anytime-valid abstaining certificate, and evaluates optional-stopping and evidence-reuse failures in Docker.",
+      "type": "novelty_positioning",
+      "status": "OBSERVED",
+      "scope": "The query families, sources, and works recorded in LITERATURE_LEDGER.md through 2026-10-30; this is not a priority claim.",
+      "assumptions": [
+        "The documented search boundary is representative but not exhaustive.",
+        "Recent or inaccessible work may still collide."
+      ],
+      "evidence": [
+        {
+          "type": "literature_search",
+          "ref": "LITERATURE_LEDGER.md and NOVELTY_MATRIX.md",
+          "strength": "BOUNDED_DIRECT"
+        }
+      ],
+      "contradicting_evidence": [
+        "Several adjacent works already provide e-process auditing, sequential audit sampling, multi-stream auditing, and false-pass benchmarks."
+      ],
+      "uncertainty": "Residual application-only and mathematical-equivalence risk remains high enough to require another audit after the algorithm is concrete.",
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "stronger_prohibited_wording": [
+        "This is the first anytime-valid audit method.",
+        "No prior work controls false assurance."
+      ]
+    },
+    {
+      "id": "C1",
+      "text": "A correctly constructed leaf e-process can bound the probability of ever issuing PASS under the declared unsafe conditional-mean null.",
+      "type": "theoretical",
+      "status": "PROVEN",
+      "scope": "Bounded losses, predictable bets, valid filtration, immutable claim version, and no duplicate evidence counting.",
+      "assumptions": [
+        "All factors are nonnegative.",
+        "The betting rule is predictable.",
+        "The unsafe null is correctly typed and enforced."
+      ],
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "THEORY_PROOF.md",
+          "strength": "PROOF_UNDER_EXPLICIT_ASSUMPTIONS"
+        },
+        {
+          "type": "implementation_test",
+          "ref": "tests/test_anytime.py::test_boundary_stream_does_not_create_spurious_drift_in_eprocess",
+          "strength": "LOCAL_EXECUTION"
+        }
+      ],
+      "contradicting_evidence": [],
+      "uncertainty": "Proof sketch only; proof and implementation audits are pending.",
+      "manuscript_allowed": true,
+      "allowed_sections": ["method", "theory", "limitations"],
+      "stronger_prohibited_wording": [
+        "The theorem is proven.",
+        "The guarantee holds under arbitrary data corruption."
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A preregistered monotone business formula built from simultaneous leaf certificates can inherit a conservative global false-PASS budget without assuming leaf independence.",
+      "type": "theoretical",
+      "status": "PROVEN",
+      "scope": "Finite preregistered leaf set, immutable formula, valid leaf guarantees, and total allocated risk no larger than the business budget.",
+      "assumptions": [
+        "Leaf claims are correctly typed.",
+        "Every certificate uses a unique risk allocation.",
+        "Shared evidence is not multiplied as independent evidence."
+      ],
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "THEORY_PROOF.md",
+          "strength": "UNION_BOUND_PROOF"
+        },
+        {
+          "type": "implementation_test",
+          "ref": "tests/test_anytime.py::test_business_all_composition_uses_allocated_alpha_without_independence",
+          "strength": "LOCAL_EXECUTION"
+        }
+      ],
+      "contradicting_evidence": [],
+      "uncertainty": "A conservative union-bound construction is plausible; formal proof and semantics are pending.",
+      "manuscript_allowed": true,
+      "allowed_sections": ["method", "theory", "limitations"],
+      "stronger_prohibited_wording": [
+        "Optimal composition.",
+        "Independence-free power improvement."
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Repeated pointwise PASS rules will exceed their nominal false-PASS rate in at least one preregistered long-horizon unsafe scenario, while a valid anytime gate will respect its declared risk budget.",
+      "type": "comparative",
+      "status": "PARTIALLY_SUPPORTED",
+      "scope": "The frozen synthetic and Docker generators and correctly implemented baselines in EXPERIMENT_CONTRACT.md.",
+      "assumptions": [
+        "The null generators satisfy their declared models.",
+        "Replicates are independently seeded.",
+        "The anytime implementation matches the audited proof."
+      ],
+      "evidence": [
+        {
+          "type": "executed_simulation",
+          "ref": "artifacts/al_q1_n01_benchmark_final/results.json",
+          "strength": "R3_LOCAL_REPRODUCIBLE"
+        },
+        {
+          "type": "generated_figure",
+          "ref": "artifacts/al_q1_n01_benchmark_final/false_pass_calibration.png",
+          "strength": "VISUAL_AUDIT_INPUT"
+        },
+        {
+          "type": "docker_reproduction",
+          "ref": "docker_results/results.json",
+          "strength": "CONTAINER_REPRODUCTION"
+        },
+        {
+          "type": "independent_cross_host_reproduction",
+          "ref": "azure_results/aci_logs.txt",
+          "strength": "AZURE_ACI_REPRODUCTION"
+        }
+      ],
+      "contradicting_evidence": [],
+      "uncertainty": "No experiment has been run.",
+      "manuscript_allowed": true,
+      "allowed_sections": ["results", "discussion", "limitations"],
+      "stronger_prohibited_wording": [
+        "The proposed method outperforms all baselines.",
+        "The empirical risk limit has been verified."
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "The proposed method is effective in real enterprises or establishes ISO/NIST conformity.",
+      "type": "deployment_practicality",
+      "status": "UNVERIFIED",
+      "scope": "Real enterprise deployments and formal conformity assessment.",
+      "assumptions": [],
+      "evidence": [],
+      "contradicting_evidence": [
+        "Only a bounded Docker simulation is planned; no enterprise deployment or accredited conformity assessment is in scope."
+      ],
+      "uncertainty": "Outside the first paper's evidence boundary.",
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "stronger_prohibited_wording": [
+        "Enterprise-proven.",
+        "ISO compliant.",
+        "NIST certified."
+      ]
+    }
+  ]
+}
+

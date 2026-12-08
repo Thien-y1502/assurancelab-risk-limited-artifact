@@ -1,0 +1,12 @@
+[
+  {
+    "location": "southeastasia",
+    "name": "acrassurancelabq1n01a",
+    "type": "Microsoft.ContainerRegistry/registries"
+  },
+  {
+    "location": "southeastasia",
+    "name": "anytime-replication-20261030",
+    "type": "Microsoft.ContainerInstance/containerGroups"
+  }
+]

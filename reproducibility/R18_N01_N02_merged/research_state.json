@@ -1,0 +1,43 @@
+{
+  "project_id": "AL-Q1-N01",
+  "research_program": "AssuranceLab continuous cyber assurance",
+  "central_question": "Can a continuous cybersecurity audit issue PASS at any data-dependent time while bounding the probability that it ever issues PASS for an operationally unsafe control or business objective?",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "stages": {
+    "idea": "PASS",
+    "significance": "PASS",
+    "literature": "PASS",
+    "closest_work": "PASS",
+    "novelty": "CONDITIONAL_PASS",
+    "research_questions": "CONDITIONAL_PASS",
+    "formalization": "PASS",
+    "method": "PASS",
+    "theory": "PASS",
+    "data": "PASS",
+    "experiment_spec": "PASS",
+    "notebook": "PASS",
+    "execution": "FROZEN",
+    "result_forensics": "PASS",
+    "experiment_freeze": "FROZEN",
+    "claim_freeze": "FROZEN",
+    "manuscript_architecture": "CONDITIONAL_PASS",
+    "writing": "NOT_STARTED",
+    "citation_audit": "NOT_STARTED",
+    "visual_audit": "NOT_STARTED",
+    "latex_audit": "NOT_STARTED",
+    "review": "NOT_STARTED",
+    "submission": "NOT_STARTED"
+  },
+  "blocking_issues": [
+    "Broader drift, missingness, replay, and adversarial scenario tiers remain follow-up work.",
+    "The benchmark covers a bounded iid Bernoulli tier; drift, missingness, replay, and adaptive sampling remain follow-up cells.",
+    "Residual novelty-collapse risk remains against sequential fairness and multi-stream auditing.",
+    "No venue-specific manuscript or submission audit has been completed."
+  ],
+  "invalidated_dependencies": [],
+  "required_human_actions": [
+    "SELECT_VENUE_AND_REVIEW_MANUSCRIPT_BEFORE_SUBMISSION"
+  ],
+  "last_updated": "2026-10-30"
+}
+

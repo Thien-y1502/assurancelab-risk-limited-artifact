@@ -1,0 +1,62 @@
+{
+  "project_id": "AL-Q1-N01",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "candidate_contribution": "A typed cyber-assurance compiler and benchmark that control and measure lifetime false-PASS risk under continuous monitoring, optional stopping, and shared evidence.",
+  "technical_obstruction": "Repeated fixed-horizon PASS rules do not control the probability of ever passing an unsafe claim when evidence is inspected indefinitely and stopping is data-dependent.",
+  "new_technical_object": "Anytime Assurance Certificate with typed loss contract, sequential evidence process, risk budget, abstaining state, provenance, and optional monotone business formula.",
+  "mechanism": "Reject an explicitly unsafe null only when an audited e-process or confidence sequence crosses its risk-calibrated boundary; compose certified leaves under an immutable global risk budget and fail closed on invalid evidence semantics.",
+  "algorithmic_consequence": "The library can stream evidence, update a replayable certificate, issue PASS only after sufficient anytime-valid evidence, and preserve UNKNOWN or CONFLICT when evidence is insufficient or assumptions fail.",
+  "gap_types": [
+    "objective_gap",
+    "decision_semantics_gap",
+    "composition_gap",
+    "evaluation_gap"
+  ],
+  "closest_work_ids": [
+    "CHUGG2023",
+    "BHARTI2026",
+    "KATO2026",
+    "KELLOGG2020",
+    "CAMPBELL2026",
+    "GHUGE2026"
+  ],
+  "collision_searches": [
+    {
+      "type": "exact",
+      "query": "anytime-valid cybersecurity compliance audit false PASS e-process",
+      "outcome": "NO_DIRECT_JOINT_MATCH_FOUND_WITHIN_DOCUMENTED_BOUNDARY"
+    },
+    {
+      "type": "mathematical_equivalence",
+      "query": "sequential auditing e-process confidence sequence null reversal multi-stream Boolean business composition",
+      "outcome": "MATERIAL_FOUNDATIONAL_EQUIVALENCE_FOUND_BUT_NO_DIRECT_TYPED_CYBER_FALSE_PASS_COMPILER_FOUND"
+    },
+    {
+      "type": "representation",
+      "query": "assurance case composition contracts fault trees Boolean certification shared evidence",
+      "outcome": "CLOSE_REPRESENTATIONS_FOUND; ACTIVE_PROBING_AND_PLAIN_COMPOSITION_REMOVED_FROM_NOVELTY_CLAIM"
+    },
+    {
+      "type": "cross_domain",
+      "query": "risk-limiting election audits sequential accounting audit sampling fairness auditing by betting",
+      "outcome": "CLOSE_CROSS_DOMAIN_ANCESTORS_FOUND_AND_RECORDED"
+    }
+  ],
+  "reviewer2_attack": [
+    "The method may be only a standard e-process with cybersecurity labels.",
+    "Reversing the null is not a substantive mathematical contribution.",
+    "Business composition may be only a conservative union bound.",
+    "Docker evidence cannot establish enterprise effectiveness.",
+    "Shared or adaptively selected evidence may violate the claimed filtration."
+  ],
+  "surviving_differentiator": "The candidate makes the lifetime probability of unsafe PASS the primary cyber-assurance estimand, binds it to auditable evidence and claim types, compiles an explicit business objective under a risk budget, and evaluates failure modes that ordinary pointwise continuous-compliance gates do not claim to control.",
+  "documented_search_boundary": "See LITERATURE_LEDGER.md and NOVELTY_MATRIX.md; foundational and recent works were searched through 2026-10-30 across sequential inference, cyber assurance, continuous compliance, audit sampling, fairness auditing, evidence robustness, Boolean certification, and risk-limiting audits.",
+  "unresolved_collision_risks": [
+    "Application-only collapse against Auditing Fairness by Betting.",
+    "Equivalence to global sequential multi-stream tests after formalization.",
+    "Insufficient technical depth if the compiler and benchmark add no new algorithmic difficulty.",
+    "A new 2026 work may exist outside the searched sources or behind inaccessible full text."
+  ],
+  "decision": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY"
+}
+

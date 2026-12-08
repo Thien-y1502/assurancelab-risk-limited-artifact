@@ -1,0 +1,9 @@
+layer,node_id,label,mathematical_role,boundary_note
+Upper Scientific Layer,L1_stream,"Latent Control Stream Y_t in [0,1]",H_u: E[Y_t | F_{t-1}] >= tau_u,Unobservable directly
+Upper Scientific Layer,L2_channel,"Adversarial Channel (mu, eps, Delta, eta)","Selective omission, corruption, delay, replay",MNAR bias possible
+Upper Scientific Layer,L3_envelope,Pathwise Ambiguity Envelope U_t,inf_{y in U_t} M_t(y) <= M_t(Y) on C,Closed-form O(t log t)
+Upper Scientific Layer,L4_bound,Time-Uniform Risk Bound,P_{H_u}(ever favorable) <= alpha_+ + eta_C,Ville maximal inequality
+Lower Engineering Layer,E1_collector,Signed Event-Slot Collector Z_t,"Slot schedule I_t, J_t, IDs, timestamps",Requires trusted schedule
+Lower Engineering Layer,E2_gate,Integrity & Schedule Gate,"Unique ID, monotone time, delay<=Delta, M_i<=mu*T",Rejects -> Integrity Violation
+Lower Engineering Layer,E3_engine,Fail-Closed Verdict Engine,Favorable / Unfavorable / Indeterminate / Conflict,Retains ever-favorable bit
+Lower Engineering Layer,E4_business,Frozen Business Predicate (ALL/ANY),sum_j alpha_j <= alpha_B,Conservative union bound

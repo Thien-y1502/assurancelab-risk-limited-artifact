@@ -1,0 +1,6 @@
+FROM python:3.12-slim
+WORKDIR /workspace
+COPY wheel/assurance_lab-0.1.0a11-py3-none-any.whl /tmp/assurance_lab-0.1.0a11-py3-none-any.whl
+COPY benchmarks/adversarial_observability.py ./benchmarks/adversarial_observability.py
+RUN python -m pip install --no-cache-dir --no-deps /tmp/assurance_lab-0.1.0a11-py3-none-any.whl
+ENTRYPOINT ["python", "benchmarks/adversarial_observability.py"]

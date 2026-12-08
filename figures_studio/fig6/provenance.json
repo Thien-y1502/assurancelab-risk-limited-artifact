@@ -1,0 +1,28 @@
+{
+  "stem": "fig6",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:35:37.384291+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig6.pdf",
+      "sha256": "6e8560325f08930642014aa2e6341a32096cb48d29bf4292ef17b970c8de8e07"
+    },
+    "svg": {
+      "file": "fig6.svg",
+      "sha256": "c5241a66b05d3a7d7094c924ee1c1890b7ff2412af7ebc2b2cb9c801aee6b849"
+    },
+    "png": {
+      "file": "fig6.png",
+      "sha256": "f017c38939fe9fdbe5f76328ac405522ee6c8bb9b1bd42a7193d2e9a2400841a"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "950c84dc4169ed66b692b25c0314cc606171753b1ad7cf7cbb98bfe72c7583fd"
+    }
+  ],
+  "notes": "V2 IEEE STIX redraw of cross-environment repeatability with >=9.0pt bar labels."
+}

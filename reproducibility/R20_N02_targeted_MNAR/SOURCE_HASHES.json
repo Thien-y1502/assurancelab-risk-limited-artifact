@@ -1,0 +1,7 @@
+{
+  "handoff/al_q1_merged_aocc_anytime_2026-10-31/n02_extension/source_snapshot/src/assurance_lab/observability.py": "633C033DDAE033932A3633F718C67F939593A946742E1256E07B153B0EA3A34F",
+  "handoff/al_q1_merged_aocc_anytime_2026-10-31/n02_extension/source_snapshot/benchmarks/adversarial_observability.py": "3995E4820D64BB3594DBFD6E90C639CF5A159E0E2DE5CF2FA1FB5E3DC14533C9",
+  "benchmarks/targeted_integrity_audit.py": "F01F2DA2873889D50722CB6A583F57EDD62BF44497BB02C4878DB572A0B4D123",
+  "handoff/al_q1_merged_aocc_anytime_2026-10-31/n02_extension/source_snapshot/src/assurance_lab/huber_baseline.py": "439D5A2A5B1E20480D5213AC5E232946151308273A33E5C7D7112DEBB84B80E5",
+  "artifacts/targeted_rerun_input_2026-11-01/targeted_mnar_runner.py": "0A944582DACFEAA5034C5DB47E200A7A10035E01463F743E877FE261F8E6CA01"
+}

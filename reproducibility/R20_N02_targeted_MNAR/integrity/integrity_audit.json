@@ -1,0 +1,58 @@
+{
+  "audit_id": "AL-Q1-N02-TARGETED-INTEGRITY",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "late_replay_preserves_earlier_pass",
+      "status": "PASS",
+      "observed": {
+        "method": "shifted_aocca",
+        "first_pass_step": 32,
+        "first_fail_step": null,
+        "first_breach_step": 53,
+        "ever_pass": 1,
+        "ever_fail": 0,
+        "late_breach_after_pass": 1,
+        "final_status": "INTEGRITY_BREACH",
+        "method_elapsed_seconds": 0.0003636
+      }
+    },
+    {
+      "check": "late_delay_preserves_earlier_pass",
+      "status": "PASS",
+      "observed": {
+        "method": "shifted_aocca",
+        "first_pass_step": 32,
+        "first_fail_step": null,
+        "first_breach_step": 53,
+        "ever_pass": 1,
+        "ever_fail": 0,
+        "late_breach_after_pass": 1,
+        "final_status": "INTEGRITY_BREACH",
+        "method_elapsed_seconds": 0.0002273
+      }
+    },
+    {
+      "check": "missingness_budget_exceeded_fails_closed",
+      "status": "PASS",
+      "observed": {
+        "method": "exact_envelope",
+        "first_pass_step": null,
+        "first_fail_step": null,
+        "first_breach_step": 11,
+        "ever_pass": 0,
+        "ever_fail": 0,
+        "late_breach_after_pass": 0,
+        "final_status": "INTEGRITY_BREACH",
+        "method_elapsed_seconds": 1.78e-05
+      }
+    },
+    {
+      "check": "silent_slot_disappearance_not_covered",
+      "status": "PASS",
+      "observed_slots": 10,
+      "decision": "NOT_COVERED"
+    }
+  ],
+  "scope": "low-cost contract/integrity checks; not a theorem proof"
+}

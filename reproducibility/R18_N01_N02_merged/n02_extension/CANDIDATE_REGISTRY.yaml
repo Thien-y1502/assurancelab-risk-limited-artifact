@@ -1,0 +1,61 @@
+paper_id: AL-Q1-N02
+working_title: "Adversarial Observability Certificates for Continuous Cyber Assurance"
+research_question: >-
+  Can a continuous cybersecurity audit issue a defensible PASS when telemetry may
+  be missing, delayed, replayed, selectively covered, or fractionally corrupted,
+  while keeping lifetime false-PASS risk bounded and abstaining when evidence
+  integrity is not sufficient?
+scientific_obstruction: >-
+  Anytime-valid inference controls stopping-time error only after conditional
+  evidence validity is assumed; provenance checks detect some tampering but do
+  not quantify latent-state ambiguity under incomplete or strategic coverage.
+technical_object:
+  name: Adversarial Observability Envelope
+  abbreviation: AOE
+  components:
+    - typed evidence event contract
+    - contamination/missingness/delay/replay budgets
+    - latent-path ambiguity set
+    - robust sequential certificate
+    - statistical and provenance risk budgets
+    - PASS/FAIL/UNKNOWN/INTEGRITY_BREACH semantics
+domain_context:
+  primary: Docker cyber-audit simulator
+  business_examples:
+    - access-control effectiveness
+    - backup and recovery objective
+    - payment continuity
+    - incident-response control
+primary_estimands:
+  - time-uniform false-PASS probability
+  - safe coverage
+  - abstention rate
+  - false-PASS/abstention/latency frontier
+baseline_set:
+  - AL-Q1-N01 anytime certificate
+  - Huber-Robust Confidence Sequence reproduction
+  - provenance-only gate
+  - serial Huber-RCS plus provenance gate
+  - pointwise/rolling/Wald baseline
+  - online e-value multiplicity baseline
+  - strategic auditee gaming stress probes
+falsifiers:
+  - valid-budget false-PASS exceeds declared joint risk budget
+  - safe coverage below target
+  - serial composition matches coupled object under matched information
+  - budget violation still produces PASS
+  - result explained by latent truth or privileged reference
+  - novelty collapses to application-only use of Huber-RCS/provenance
+novelty_status: SURVIVES_DOCUMENTED_SEARCH_BOUNDARY
+collision_risk: HIGH
+gate_status:
+  literature_refresh: PASS_WITH_DOCUMENTED_BOUNDARY
+  closest_work_inspection: PASS_WITH_HIGH_COLLISION_RISK
+  mathematical_equivalence: CONDITIONAL_PASS_WITH_REMAINING_COLLISION_RISK
+  theory_feasibility: CONDITIONAL_PASS_BOUNDED_SHIFT_ONLY
+  experiment_design: PASS_BOUNDED_DOCKER_CONTRACT
+  independent_reviewer_pass: CONDITIONAL_PASS_WITH_OPEN_BASELINE_GATE
+  pi_approval: PENDING_PI_APPROVAL
+  code: PASS_LOCAL_MODULE_AND_TESTS
+  experiments: PASS_LOCAL_2000_AND_DOCKER_500_BOUNDED_TIERS
+  manuscript: NOT_READY

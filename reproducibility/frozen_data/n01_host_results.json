@@ -1,0 +1,168 @@
+{
+  "experiment_id": "AL-Q1-N01-E1",
+  "generator": "iid Bernoulli loss stream",
+  "parameters": {
+    "tau_unsafe": 0.2,
+    "tau_safe": 0.05,
+    "alpha": 0.05,
+    "replicates": 2000,
+    "horizon": 1000,
+    "seed": 20261030
+  },
+  "rows": [
+    {
+      "scenario": "unsafe_boundary",
+      "p_loss": 0.2,
+      "method": "anytime_eprocess",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20261030,
+      "false_passes": 61,
+      "false_pass_rate": 0.0305,
+      "wilson_95": [
+        0.02381739549016912,
+        0.03898271190692737
+      ],
+      "median_stop_time": 64,
+      "mean_stop_time": 68.81967213114754,
+      "min_stop_time": 32,
+      "max_stop_time": 127,
+      "elapsed_seconds": 22.18220239999937
+    },
+    {
+      "scenario": "unsafe_boundary",
+      "p_loss": 0.2,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20261030,
+      "false_passes": 898,
+      "false_pass_rate": 0.449,
+      "wilson_95": [
+        0.4273196809003545,
+        0.4708758579223333
+      ],
+      "median_stop_time": 43.0,
+      "mean_stop_time": 130.05456570155903,
+      "min_stop_time": 20,
+      "max_stop_time": 985,
+      "elapsed_seconds": 0.45569780000369065
+    },
+    {
+      "scenario": "unsafe_boundary",
+      "p_loss": 0.2,
+      "method": "fixed_horizon_normal",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20261030,
+      "false_passes": 107,
+      "false_pass_rate": 0.0535,
+      "wilson_95": [
+        0.04446618753651597,
+        0.06424573568564287
+      ],
+      "median_stop_time": 1000,
+      "mean_stop_time": 1000,
+      "min_stop_time": 1000,
+      "max_stop_time": 1000,
+      "elapsed_seconds": 0.23417630000039935
+    },
+    {
+      "scenario": "unsafe_boundary",
+      "p_loss": 0.2,
+      "method": "likelihood_ratio",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20261030,
+      "false_passes": 108,
+      "false_pass_rate": 0.054,
+      "wilson_95": [
+        0.0449221548758202,
+        0.0647878512990574
+      ],
+      "median_stop_time": 27.0,
+      "mean_stop_time": 28.75,
+      "min_stop_time": 18,
+      "max_stop_time": 72,
+      "elapsed_seconds": 0.5163832999824081
+    },
+    {
+      "scenario": "safe",
+      "p_loss": 0.025,
+      "method": "anytime_eprocess",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20271030,
+      "false_passes": 2000,
+      "false_pass_rate": 1.0,
+      "wilson_95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ],
+      "median_stop_time": 38.0,
+      "mean_stop_time": 37.778,
+      "min_stop_time": 32,
+      "max_stop_time": 89,
+      "elapsed_seconds": 0.5755783999920823
+    },
+    {
+      "scenario": "safe",
+      "p_loss": 0.025,
+      "method": "pointwise_repeated_normal",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20271030,
+      "false_passes": 2000,
+      "false_pass_rate": 1.0,
+      "wilson_95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ],
+      "median_stop_time": 20.0,
+      "mean_stop_time": 20.3555,
+      "min_stop_time": 20,
+      "max_stop_time": 49,
+      "elapsed_seconds": 0.21848700000555255
+    },
+    {
+      "scenario": "safe",
+      "p_loss": 0.025,
+      "method": "fixed_horizon_normal",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20271030,
+      "false_passes": 2000,
+      "false_pass_rate": 1.0,
+      "wilson_95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ],
+      "median_stop_time": 1000.0,
+      "mean_stop_time": 1000,
+      "min_stop_time": 1000,
+      "max_stop_time": 1000,
+      "elapsed_seconds": 0.1930784999858588
+    },
+    {
+      "scenario": "safe",
+      "p_loss": 0.025,
+      "method": "likelihood_ratio",
+      "replicates": 2000,
+      "horizon": 1000,
+      "seed": 20271030,
+      "false_passes": 2000,
+      "false_pass_rate": 1.0,
+      "wilson_95": [
+        0.9980829527187469,
+        0.9999999999999998
+      ],
+      "median_stop_time": 18.0,
+      "mean_stop_time": 23.18,
+      "min_stop_time": 18,
+      "max_stop_time": 100,
+      "elapsed_seconds": 0.17898379999678582
+    }
+  ],
+  "status": "EXECUTED",
+  "interpretation": "bounded calibration evidence only"
+}

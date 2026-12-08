@@ -1,0 +1,8 @@
+{
+  "image": "auditting_in_cyber-adversarial-observability:latest",
+  "digest": "auditting_in_cyber-adversarial-observability@sha256:96b3c079213c3707ac0caa82f6bc0ef7354ddd7bfbebc92d8750804a3eb5908b",
+  "image_id": "sha256:96b3c079213c3707ac0caa82f6bc0ef7354ddd7bfbebc92d8750804a3eb5908b",
+  "wheel_sha": "F7376E74FFD6BA9ADCBDC97AEFE65AE2B851A503EA74D25C26B58E23BAFBE51B",
+  "command": "docker compose -f docker-compose.observability.yml up --build --abort-on-container-exit",
+  "status": "EXIT_CODE_0"
+}

@@ -1,0 +1,11 @@
+{
+  "project_id": "AL-Q1-N01",
+  "entries": [
+    {"formula": "X_t in [0,1]", "code": "src/assurance_lab/anytime.py:AnytimeObservation.__post_init__", "test": "tests/test_anytime.py::test_duplicate_and_out_of_order_evidence_are_not_counted"},
+    {"formula": "E_t^u = E_(t-1)^u(1 + lambda(tau_u-X_t))", "code": "src/assurance_lab/anytime.py:AnytimeCertificate.update", "test": "tests/test_anytime.py::test_boundary_stream_does_not_create_spurious_drift_in_eprocess"},
+    {"formula": "E_t^s = E_(t-1)^s(1 + lambda(X_t-tau_s))", "code": "src/assurance_lab/anytime.py:AnytimeCertificate.update", "test": "tests/test_anytime.py::test_safe_stream_eventually_passes_and_is_anytime_replayable"},
+    {"formula": "PASS iff wealth >= 1/alpha", "code": "src/assurance_lab/anytime.py:_set_status", "test": "tests/test_anytime.py::test_safe_stream_eventually_passes_and_is_anytime_replayable"},
+    {"formula": "sum(alpha_j) <= alpha_B", "code": "src/assurance_lab/anytime.py:BusinessFormula.__init__", "test": "tests/test_anytime.py::test_business_formula_rejects_overallocated_risk"},
+    {"formula": "business PASS is conservative union of leaf PASS events", "code": "src/assurance_lab/anytime.py:BusinessFormula.evaluate", "test": "tests/test_anytime.py::test_business_all_composition_uses_allocated_alpha_without_independence"}
+  ]
+}

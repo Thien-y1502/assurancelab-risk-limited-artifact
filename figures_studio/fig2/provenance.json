@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:34:33.563974+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "f1d3e79b05ffdde7c62d494272f766fe45eb10512cbabd6a8665f584b8750604"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "19ba42a0df7a02834d03e406de2d518c48db83a20fe4fa97c2142f5581da3e41"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "ae60c3fd8dc5aefa40fb365ac1a371f3f38b220edafb3aa5c83c3d2cf1dfb3d4"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "6a71a64dc5170de20635136939ba9b95a7a58d329d4e6038c682c264ef855dba"
+    }
+  ],
+  "notes": "V2 IEEE STIX redraw of Proposition 2 MNAR counterexample and empirical crossing rates."
+}

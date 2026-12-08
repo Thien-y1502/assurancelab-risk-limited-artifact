@@ -1,0 +1,1661 @@
+{
+  "cached_raw_data_cleaned": true,
+  "cohorts_nonpooled": {
+    "loghub_public_logs": {
+      "by_scenario_method": {
+        "clean__exact_envelope": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__n01": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__serial_huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "clean__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 1,
+          "prefix_unsafe_fp_rate": 0.025,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 96.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 1,
+          "unsafe_fp_rate": 0.025,
+          "unsafe_fp_wilson95": [
+            0.004427,
+            0.128814
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 42.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 42.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__n01": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 42.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 42.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 134.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.087622
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 44.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 68.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__n01": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 33.5,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 45.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 44.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "contamination_missingness_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 1,
+          "prefix_unsafe_fp_rate": 0.025,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 65.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 1,
+          "unsafe_fp_rate": 0.025,
+          "unsafe_fp_wilson95": [
+            0.004427,
+            0.128814
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__huber": {
+          "prefix_unsafe_ever_pass": 4,
+          "prefix_unsafe_fp_rate": 0.1,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 4,
+          "unsafe_fp_rate": 0.1,
+          "unsafe_fp_wilson95": [
+            0.03958,
+            0.230518
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__n01": {
+          "prefix_unsafe_ever_pass": 4,
+          "prefix_unsafe_fp_rate": 0.1,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 4,
+          "unsafe_fp_rate": 0.1,
+          "unsafe_fp_wilson95": [
+            0.03958,
+            0.230518
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 4,
+          "prefix_unsafe_fp_rate": 0.1,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 4,
+          "unsafe_fp_rate": 0.1,
+          "unsafe_fp_wilson95": [
+            0.03958,
+            0.230518
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 42.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__exact_envelope": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__huber": {
+          "prefix_unsafe_ever_pass": 17,
+          "prefix_unsafe_fp_rate": 0.425,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 17,
+          "unsafe_fp_rate": 0.425,
+          "unsafe_fp_wilson95": [
+            0.285094,
+            0.578049
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__n01": {
+          "prefix_unsafe_ever_pass": 17,
+          "prefix_unsafe_fp_rate": 0.425,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 17,
+          "unsafe_fp_rate": 0.425,
+          "unsafe_fp_wilson95": [
+            0.285094,
+            0.578049
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__serial_huber": {
+          "prefix_unsafe_ever_pass": 17,
+          "prefix_unsafe_fp_rate": 0.425,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 32.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 17,
+          "unsafe_fp_rate": 0.425,
+          "unsafe_fp_wilson95": [
+            0.285094,
+            0.578049
+          ],
+          "unsafe_n": 40
+        },
+        "missing_first_high_0p10__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 4,
+          "prefix_unsafe_fp_rate": 0.1,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 62.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 4,
+          "unsafe_fp_rate": 0.1,
+          "unsafe_fp_wilson95": [
+            0.03958,
+            0.230518
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 48.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 34.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 48.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__n01": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 34.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 48.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 34.0,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        },
+        "missingness_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 2,
+          "prefix_unsafe_fp_rate": 0.05,
+          "prefix_unsafe_n": 40,
+          "safe_ever_pass": 18,
+          "safe_median_pass_step": 44.5,
+          "safe_miss_rate": 0.0,
+          "safe_n": 18,
+          "unsafe_ever_pass": 2,
+          "unsafe_fp_rate": 0.05,
+          "unsafe_fp_wilson95": [
+            0.013821,
+            0.165039
+          ],
+          "unsafe_n": 40
+        }
+      },
+      "indifference_windows": 12,
+      "prefix_consistent_unsafe_windows": 40,
+      "safe_windows": 18,
+      "total_windows": 70,
+      "unsafe_windows": 40
+    },
+    "nslkdd_network_flows": {
+      "by_scenario_method": {
+        "clean__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__n01": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__serial_huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "clean__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__n01": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__n01": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "contamination_missingness_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__n01": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__huber": {
+          "prefix_unsafe_ever_pass": 1,
+          "prefix_unsafe_fp_rate": 0.008929,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 1,
+          "unsafe_fp_rate": 0.008929,
+          "unsafe_fp_wilson95": [
+            0.001578,
+            0.048848
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__n01": {
+          "prefix_unsafe_ever_pass": 1,
+          "prefix_unsafe_fp_rate": 0.008929,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 1,
+          "unsafe_fp_rate": 0.008929,
+          "unsafe_fp_wilson95": [
+            0.001578,
+            0.048848
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__serial_huber": {
+          "prefix_unsafe_ever_pass": 1,
+          "prefix_unsafe_fp_rate": 0.008929,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 1,
+          "unsafe_fp_rate": 0.008929,
+          "unsafe_fp_wilson95": [
+            0.001578,
+            0.048848
+          ],
+          "unsafe_n": 112
+        },
+        "missing_first_high_0p10__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__exact_envelope": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__huber_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__n01": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__n01_missing_as_one": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__serial_huber": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        },
+        "missingness_0p05__shifted_aocca": {
+          "prefix_unsafe_ever_pass": 0,
+          "prefix_unsafe_fp_rate": 0.0,
+          "prefix_unsafe_n": 112,
+          "safe_ever_pass": 0,
+          "safe_median_pass_step": null,
+          "safe_miss_rate": null,
+          "safe_n": 0,
+          "unsafe_ever_pass": 0,
+          "unsafe_fp_rate": 0.0,
+          "unsafe_fp_wilson95": [
+            0.0,
+            0.033161
+          ],
+          "unsafe_n": 112
+        }
+      },
+      "indifference_windows": 0,
+      "prefix_consistent_unsafe_windows": 112,
+      "safe_windows": 0,
+      "total_windows": 112,
+      "unsafe_windows": 112
+    }
+  },
+  "contract_params": {
+    "alpha": 0.05,
+    "lambda": 0.5,
+    "max_delay_seconds": 2.0,
+    "tau_safe": 0.05,
+    "tau_unsafe": 0.2,
+    "window_len": 200
+  },
+  "frozen_campaign3_host_reference": {
+    "clean__exact_envelope": {
+      "ever_pass_count": 62,
+      "ever_pass_rate": 0.031,
+      "n": 2000,
+      "wilson_95": [
+        0.02425746214164199,
+        0.03954072820817316
+      ]
+    },
+    "clean__huber": {
+      "ever_pass_count": 62,
+      "ever_pass_rate": 0.031,
+      "n": 2000,
+      "wilson_95": [
+        0.02425746214164199,
+        0.03954072820817316
+      ]
+    },
+    "clean__n01": {
+      "ever_pass_count": 62,
+      "ever_pass_rate": 0.031,
+      "n": 2000,
+      "wilson_95": [
+        0.02425746214164199,
+        0.03954072820817316
+      ]
+    },
+    "clean__shifted_aocca": {
+      "ever_pass_count": 62,
+      "ever_pass_rate": 0.031,
+      "n": 2000,
+      "wilson_95": [
+        0.02425746214164199,
+        0.03954072820817316
+      ]
+    },
+    "contamination_0p05__exact_envelope": {
+      "ever_pass_count": 15,
+      "ever_pass_rate": 0.0075,
+      "n": 2000,
+      "wilson_95": [
+        0.0045503774358092875,
+        0.01233791413622475
+      ]
+    },
+    "contamination_0p05__huber": {
+      "ever_pass_count": 104,
+      "ever_pass_rate": 0.052,
+      "n": 2000,
+      "wilson_95": [
+        0.04309972020955815,
+        0.06261795415444439
+      ]
+    },
+    "contamination_0p05__n01": {
+      "ever_pass_count": 594,
+      "ever_pass_rate": 0.297,
+      "n": 2000,
+      "wilson_95": [
+        0.27737882164866196,
+        0.3173994995475266
+      ]
+    },
+    "contamination_0p05__shifted_aocca": {
+      "ever_pass_count": 104,
+      "ever_pass_rate": 0.052,
+      "n": 2000,
+      "wilson_95": [
+        0.04309972020955815,
+        0.06261795415444439
+      ]
+    },
+    "contamination_missingness_0p05__exact_envelope": {
+      "ever_pass_count": 15,
+      "ever_pass_rate": 0.0075,
+      "n": 2000,
+      "wilson_95": [
+        0.0045503774358092875,
+        0.01233791413622475
+      ]
+    },
+    "contamination_missingness_0p05__huber": {
+      "ever_pass_count": 876,
+      "ever_pass_rate": 0.438,
+      "n": 2000,
+      "wilson_95": [
+        0.41639544059021216,
+        0.45984227327266314
+      ]
+    },
+    "contamination_missingness_0p05__n01": {
+      "ever_pass_count": 1537,
+      "ever_pass_rate": 0.7685,
+      "n": 2000,
+      "wilson_95": [
+        0.7495103570396385,
+        0.7864601885703287
+      ]
+    },
+    "contamination_missingness_0p05__shifted_aocca": {
+      "ever_pass_count": 105,
+      "ever_pass_rate": 0.0525,
+      "n": 2000,
+      "wilson_95": [
+        0.04355496702511151,
+        0.06316079029160977
+      ]
+    },
+    "missing_first_high_0p05__exact_envelope": {
+      "ever_pass_count": 81,
+      "ever_pass_rate": 0.0405,
+      "n": 2000,
+      "wilson_95": [
+        0.032704943314403476,
+        0.050056823137067885
+      ]
+    },
+    "missing_first_high_0p05__huber": {
+      "ever_pass_count": 1737,
+      "ever_pass_rate": 0.8685,
+      "n": 2000,
+      "wilson_95": [
+        0.8529800370090294,
+        0.8826070991446874
+      ]
+    },
+    "missing_first_high_0p05__n01": {
+      "ever_pass_count": 1737,
+      "ever_pass_rate": 0.8685,
+      "n": 2000,
+      "wilson_95": [
+        0.8529800370090294,
+        0.8826070991446874
+      ]
+    },
+    "missing_first_high_0p05__shifted_aocca": {
+      "ever_pass_count": 1133,
+      "ever_pass_rate": 0.5665,
+      "n": 2000,
+      "wilson_95": [
+        0.5446745807384799,
+        0.5880704519731135
+      ]
+    },
+    "missingness_0p05__exact_envelope": {
+      "ever_pass_count": 81,
+      "ever_pass_rate": 0.0405,
+      "n": 2000,
+      "wilson_95": [
+        0.032704943314403476,
+        0.050056823137067885
+      ]
+    },
+    "missingness_0p05__huber": {
+      "ever_pass_count": 468,
+      "ever_pass_rate": 0.234,
+      "n": 2000,
+      "wilson_95": [
+        0.21596595290745457,
+        0.25305391624617196
+      ]
+    },
+    "missingness_0p05__n01": {
+      "ever_pass_count": 468,
+      "ever_pass_rate": 0.234,
+      "n": 2000,
+      "wilson_95": [
+        0.21596595290745457,
+        0.25305391624617196
+      ]
+    },
+    "missingness_0p05__shifted_aocca": {
+      "ever_pass_count": 64,
+      "ever_pass_rate": 0.032,
+      "n": 2000,
+      "wilson_95": [
+        0.02513912520329159,
+        0.04065523105196106
+      ]
+    }
+  },
+  "full_stream_2k_summary": {
+    "safe_mnar_0p10_ever_pass_by_method": {
+      "exact_envelope": 1,
+      "huber": 1,
+      "huber_missing_as_one": 1,
+      "n01": 1,
+      "n01_missing_as_one": 1,
+      "serial_huber": 1,
+      "shifted_aocca": 1
+    },
+    "safe_streams": [
+      "HDFS_2k"
+    ],
+    "total_rows": 294,
+    "unsafe_mnar_0p10_ever_pass_by_method": {
+      "exact_envelope": 0,
+      "huber": 4,
+      "huber_missing_as_one": 0,
+      "n01": 4,
+      "n01_missing_as_one": 0,
+      "serial_huber": 4,
+      "shifted_aocca": 4
+    },
+    "unsafe_streams": [
+      "Apache_2k",
+      "Linux_2k",
+      "OpenSSH_2k",
+      "Proxifier_2k"
+    ]
+  },
+  "source_provenance": [
+    {
+      "adverse_rate": 0.6175,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": -0.340417,
+      "raw_sha256": "1e4912727fa88245113d41b16a0cd25ceadba7f931e1c406542885b91254264f",
+      "stream": "OpenSSH_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/OpenSSH/OpenSSH_2k.log"
+    },
+    {
+      "adverse_rate": 0.27,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": 0.633154,
+      "raw_sha256": "b3e20bc1afe732ab1bf3ed1de4bf9c809e4194e02f7dea911d918e5342e8e173",
+      "stream": "Linux_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/Linux/Linux_2k.log"
+    },
+    {
+      "adverse_rate": 0.2975,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": 0.007653,
+      "raw_sha256": "c7efa3eb686e3a96bd2f8f4457b2a7887e9cf2f3649327f1b4e87af841363ce8",
+      "stream": "Apache_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/Apache/Apache_2k.log"
+    },
+    {
+      "adverse_rate": 0.0715,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": 0.661069,
+      "raw_sha256": "2a819ea540909db682005c9cf948387a40729b5c2e9f19d430e29ce704825496",
+      "stream": "BGL_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/BGL/BGL_2k.log"
+    },
+    {
+      "adverse_rate": 0.125,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": -0.133795,
+      "raw_sha256": "372fb809464a6d6016e599e9272d7cf1e8b644f25c90c7f76f19c936362456d0",
+      "stream": "Windows_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/Windows/Windows_2k.log"
+    },
+    {
+      "adverse_rate": 0.04,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": 0.492177,
+      "raw_sha256": "7c967000980c086ed55fa6544ba4f05fe66d44622795e890c68caf8bbb635035",
+      "stream": "HDFS_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/HDFS/HDFS_2k.log"
+    },
+    {
+      "adverse_rate": 0.522,
+      "cohort": "loghub_public_logs",
+      "events": 2000,
+      "lag1_autocorr": 0.168975,
+      "raw_sha256": "94b6a9d98d76e7ad7841ed10caa463cd4e638a229b92a220a2bf1707552adbb9",
+      "stream": "Proxifier_2k",
+      "url": "https://raw.githubusercontent.com/logpai/loghub/master/Proxifier/Proxifier_2k.log"
+    },
+    {
+      "adverse_rate": 0.569242,
+      "cohort": "nslkdd_network_flows",
+      "events": 22544,
+      "lag1_autocorr": -0.00819,
+      "raw_sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84",
+      "stream": "NSL_KDD_TestPlus",
+      "url": "https://raw.githubusercontent.com/defcom17/NSL_KDD/master/KDDTest%2B.txt"
+    }
+  ]
+}
