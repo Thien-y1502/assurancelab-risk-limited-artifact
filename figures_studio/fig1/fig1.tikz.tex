@@ -31,7 +31,7 @@
   oarr/.style={->, line width=1.15pt, rounded corners=3pt},
   lblpill/.style={
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
-    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+    inner sep=2.5pt, rounded corners=1.5pt, align=center
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
@@ -94,28 +94,28 @@
 % =====================================================================
 % LOWER ENGINEERING LAYER: 4 flush cards aligned column-for-column below u1..u4
 % =====================================================================
-\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u1] (l1) {
+\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.85cm of u1] (l1) {
   \btitle{Signed Slot Collector}\\[4pt]
   Tuple $Z_t = (X_t, O_t, T^{\mathrm{evt}},$\\
   $T^{\mathrm{ing}}, R_t, A_t, C_t, \iota_t)$\\
   Enumerated slots $I_t, J_t$
 };
 
-\node[box=oiGold, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u2] (l2) {
+\node[box=oiGold, text width=3.95cm, minimum height=2.05cm, below=2.85cm of u2] (l2) {
   \btitle{Integrity \& Slot Gate}\\[4pt]
   Unique ID, monotone time,\\
   delay $\le \Delta$, $M_i \le \mu T_{\mathrm{exp}}$\\
   Breach latches flag
 };
 
-\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u3] (l3) {
+\node[box=oiGreen, text width=3.95cm, minimum height=2.05cm, below=2.85cm of u3] (l3) {
   \btitle{Fail-Closed Engine}\\[4pt]
   Favorable Cert., Unfavorable\\
   Verdict, Indeterminate,\\
   Conflict, Integrity Violation
 };
 
-\node[box=oiPurple, text width=3.95cm, minimum height=2.05cm, below=2.35cm of u4] (l4) {
+\node[box=oiPurple, text width=3.95cm, minimum height=2.05cm, below=2.85cm of u4] (l4) {
   \btitle{Business Predicate}\\[4pt]
   Frozen $\mathrm{ALL}/\mathrm{ANY}$ rule\\
   Budget $\sum \alpha_j \le \alpha_B$\\
@@ -143,23 +143,23 @@
 \draw[oiSlate!75, dotted, line width=1.15pt]
   (Ubox.west |- midY) -- (Ubox.east |- midY);
 
-% Clean white boundary tag placed in the open inter-column gap between Col 2 and Col 3
+% Clean boundary tag placed above the dotted gap between Col 2 and Col 3
 \coordinate (gap23) at ($(u2.east)!0.50!(u3.west)$);
-\node[lblpill, text=oiSlate, draw=oiSlate!60, line width=0.65pt]
-  at (gap23 |- midY) {Info.\ Boundary\\Trusted Slots $(I_t, J_t)$};
+\node[lblpill, text=oiSlate, anchor=south]
+  at ($(gap23 |- midY) + (0, 6pt)$) {Info.\ Boundary\\Trusted Slots $(I_t, J_t)$};
 
-% Vertical strict orthogonal connectors between aligned columns
+% Vertical strict orthogonal connectors between aligned columns (unbroken shafts, adjacent labels)
 \draw[oarr, oiOrange, dashed] (u1.south) -- (l1.north);
-\node[lblpill, text=oiOrange] at (u1.south |- midY) {Emits stream $Z_t$};
+\node[lblpill, text=oiOrange, anchor=west] at ($(u1.south |- midY) + (3pt, 12pt)$) {Emits $Z_t$};
 
 \draw[oarr, oiOrange, dashed] (u2.south) -- (l2.north);
-\node[lblpill, text=oiOrange] at (u2.south |- midY) {Omission \&\\breach flags};
+\node[lblpill, text=oiOrange, anchor=east] at ($(u2.south |- midY) + (-3pt, 12pt)$) {Omission \&\\breach flags};
 
 \draw[oarr, oiBlue] (l3.north) -- (u3.south);
-\node[lblpill, text=oiBlue] at (u3.south |- midY) {Admitted\\$I_t, J_t, c_t$};
+\node[lblpill, text=oiBlue, anchor=west] at ($(u3.south |- midY) + (3pt, 12pt)$) {Admitted\\$I_t, J_t, c_t$};
 
 \draw[oarr, oiBlue] (u4.south) -- (l4.north);
-\node[lblpill, text=oiBlue] at (u4.south |- midY) {Certifies\\$\alpha_+ + \eta_{\mathcal{C}}$};
+\node[lblpill, text=oiBlue, anchor=east] at ($(u4.south |- midY) + (-3pt, 12pt)$) {Certifies\\$\alpha_+ + \eta_{\mathcal{C}}$};
 
 \end{tikzpicture}
 \end{document}

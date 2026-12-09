@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.20), gridspec_kw={"width_ratios": [1.08, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.08, 1.0]}, constrained_layout=True
 )
 
 sc_labels = [
@@ -92,7 +92,7 @@ ax2.set_ylabel("Excess over AOCCA (pp)")
 ax2.set_title("(b) Archived N02 group excess")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=9.0)
 
 qk.export_figure(
     fig, OUT, "fig5", overleaf_pdf=OVERLEAF_PDF,

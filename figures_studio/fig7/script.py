@@ -24,7 +24,7 @@ rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 loghub = {(r["scenario"], r["method"]): r for r in rows if r["cohort"] == "loghub_public_logs"}
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.18, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [1.18, 1.0]}, constrained_layout=True
 )
 
 scens = [
@@ -56,18 +56,19 @@ for mkey, mlbl, col, mk, dx in methods:
 ax1.axhline(5.0, color=OI["slate"], ls="--", lw=1.0, label=r"Nominal $\alpha_+ = 5\%$", zorder=2)
 ax1.set_xticks(np.arange(len(scens)))
 ax1.set_xticklabels([lbl for _, lbl in scens])
-ax1.set_xlim(-0.55, 5.55)
+ax1.set_xlim(-1.05, 5.55)
 ax1.set_ylim(-2.5, 68.0)
 ax1.set_ylabel("Unsafe false favorable rate (%)")
 ax1.set_title(r"(a) Loghub unsafe windows ($n=40$)")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
-ax1.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1", columnspacing=0.8)
 
-qk.ortho_callout(
-    ax1, "2 burst windows\n(5.00% clean)",
-    xy=(0 - 0.24, 5.0), xytext=(1.9, 25.0),
-    color=OI["blue"], mode="hv", fontsize=9.0,
+ax1.annotate(
+    "2 burst windows\n(5.00% clean)",
+    xy=(-0.26, 5.0), xytext=(-0.14, 28.0),
+    fontsize=8.8, fontweight="bold", color=OI["blue"], ha="left", va="center",
+    bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor=OI["blue"], lw=0.85),
+    arrowprops=dict(arrowstyle="-|>", color=OI["blue"], lw=1.2, shrinkA=2, shrinkB=5, connectionstyle="angle,angleA=180,angleB=90,rad=3"),
 )
 
 # Panel (b): Safe-side median detection step across Loghub safe windows (n=18, 18/18 detected)
@@ -105,7 +106,7 @@ ax2.set_ylabel("Safe median crossing step")
 ax2.set_title(r"(b) Loghub safe windows ($n=18$, 18/18)")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig7", overleaf_pdf=OVERLEAF_PDF,

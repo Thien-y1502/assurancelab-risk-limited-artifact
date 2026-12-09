@@ -33,7 +33,7 @@ for r in rows:
         )
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.25), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
 )
 
 for key, label, col, ls, lw in [
@@ -55,7 +55,6 @@ ax1.set_xlabel(r"Scheduled event slot $t$")
 ax1.set_ylabel("Favorable evidence wealth")
 ax1.set_title(r"(a) Counterexample ($\{K = 10\}$ in $1..52$)")
 qk.style_axes(ax1)
-ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.5 if False else 9.0)
 
 qk.ortho_callout(
     ax1, r"$20.85 > 20$", xy=(52, 20.852), xytext=(31.0, 90.0),
@@ -95,7 +94,7 @@ ax2.set_xlabel("Ever-issued false favorable rate (%)")
 ax2.set_title("(b) Analytic LB vs. empirical MNAR")
 qk.style_axes(ax2, grid="major")
 ax2.grid(axis="y", visible=False)
-ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig2", overleaf_pdf=OVERLEAF_PDF,

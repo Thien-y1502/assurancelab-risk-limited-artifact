@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.35), gridspec_kw={"width_ratios": [0.95, 1.35]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [0.95, 1.35]}, constrained_layout=True
 )
 
 # Panel (a): N01 Calibration
@@ -56,7 +56,6 @@ ax1.set_xlabel("Ever-issued false favorable rate (%)")
 ax1.set_title(r"(a) N01 calibration ($T=1{,}000$)")
 qk.style_axes(ax1)
 ax1.grid(axis="y", visible=False)
-ax1.legend(loc="center right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
 # Panel (b): Targeted N02 multi-condition Wilson intervals
 scens = [
@@ -85,7 +84,7 @@ for mkey, mlbl, col, mk, dx in methods:
         markeredgecolor="white", markeredgewidth=0.5, label=mlbl, zorder=4,
     )
 
-ax2.axhline(5.0, color=OI["slate"], ls="--", lw=1.0, label=r"Nominal $\alpha_+ = 5\%$", zorder=2)
+ax2.axhline(5.0, color=OI["slate"], ls="--", lw=1.0, label=r"Budget $\alpha_+ = 5\%$", zorder=2)
 ax2.set_xticks(np.arange(len(scens)))
 ax2.set_xticklabels([lbl for _, lbl in scens])
 ax2.set_xlim(-0.55, 4.55)
@@ -94,7 +93,7 @@ ax2.set_ylabel("False favorable rate (%)")
 ax2.set_title(r"(b) Targeted N02 ($R=2{,}000$, $T=200$)")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", ncol=2, frameon=True, facecolor="white", edgecolor="#CBD5E1", columnspacing=0.8)
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

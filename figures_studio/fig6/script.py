@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.40), gridspec_kw={"width_ratios": [1.0, 1.08]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.95), gridspec_kw={"width_ratios": [1.0, 1.08]}, constrained_layout=True
 )
 
 n01_map = {(r["environment"], r["method"]): float(r["rate_pct"]) for r in rows if r["panel"] == "n01_repeatability"}
@@ -64,7 +64,6 @@ ax1.set_ylabel("False favorable rate (%)")
 ax1.set_title("(a) N01 Host vs. Docker & Azure")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
-ax1.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
 n02_map = {
     (r["scenario"], r["environment"], r["method"]): float(r["rate_pct"])
@@ -97,7 +96,7 @@ ax2.set_ylabel("False favorable rate (%)")
 ax2.set_title("(b) Targeted N02 Host vs. Docker")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.6)
 
 qk.export_figure(
     fig, OUT, "fig6", overleaf_pdf=OVERLEAF_PDF,

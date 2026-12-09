@@ -22,7 +22,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.25), gridspec_kw={"width_ratios": [1.0, 1.05]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.60), gridspec_kw={"width_ratios": [1.0, 1.05]}, constrained_layout=True
 )
 
 trade = {r["method"]: r for r in rows if r["panel"] == "n01_tradeoff"}
@@ -73,7 +73,8 @@ ax2.set_xlabel(r"Scheduled event slot $t$")
 ax2.set_ylabel("Safe trajectories certified (%)")
 ax2.set_title(r"(b) Targeted N02 safe ECDF ($5\%+5\%$)")
 qk.style_axes(ax2)
-ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+ax2.grid(axis="x", visible=False) if False else None
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig4", overleaf_pdf=OVERLEAF_PDF,
