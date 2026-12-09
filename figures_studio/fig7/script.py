@@ -56,7 +56,7 @@ for mkey, mlbl, col, mk, dx in methods:
 ax1.axhline(5.0, color=OI["slate"], ls="--", lw=1.0, label=r"Nominal $\alpha_+ = 5\%$", zorder=2)
 ax1.set_xticks(np.arange(len(scens)))
 ax1.set_xticklabels([lbl for _, lbl in scens])
-ax1.set_xlim(-0.65, 5.55)
+ax1.set_xlim(-1.18, 5.55)
 ax1.set_ylim(-2.5, 68.0)
 ax1.set_ylabel("Unsafe false favorable rate (%)")
 ax1.set_title(r"(a) Loghub unsafe windows ($n=40$)")
@@ -65,9 +65,9 @@ ax1.grid(axis="x", visible=False)
 qk.place_panel_top_legend(ax1, ncol=2, fontsize=8.5, pad=4.0)
 
 qk.add_clean_lateral_callout(
-    ax1, xy=(-0.24, 5.0), xytext=(1.25, 32.0),
+    ax1, xy=(-0.24, 5.0), xytext=(-0.55, 29.0),
     text="2 burst windows\n(5.00% clean)",
-    color=OI["blue"], side="right", ha="center", shrinkB=5.0, fontsize=8.8,
+    color=OI["blue"], side="left", ha="center", shrinkB=5.0, fontsize=9.0,
 )
 
 # Panel (b): Safe-side median detection step across Loghub safe windows (n=18, 18/18 detected)
