@@ -33,11 +33,11 @@ for r in rows:
         )
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
 )
 
 for key, label, col, ls, lw in [
-    ("unadjusted_n01", r"Unadjusted N01 ($m_{\mathrm{u}} = 0.20$)", OI["purple"], ":", 1.9),
+    ("unadjusted_n01", r"Unadjusted ($m_{\mathrm{u}} = 0.20$)", OI["purple"], ":", 1.9),
     ("shifted_aocca", r"Shifted AOCCA ($m_{\mathrm{u}} = 0.15$)", OI["orange"], "--", 2.1),
     ("exact_envelope", r"Exact Envelope $\underline{M}_t$", OI["blue"], "-", 2.1),
 ]:
@@ -46,30 +46,30 @@ for key, label, col, ls, lw in [
 
 ax1.axhline(20.0, color=OI["slate"], ls="-.", lw=1.0, label=r"Threshold $1/\alpha_+ = 20$", zorder=2)
 ax1.axvspan(1, 10, color="#FFE8D6", alpha=0.55, zorder=1)
-ax1.text(5.5, 105.0, "10 omitted\n$Y_t=1$", fontsize=9.0, color="#7F2F00", ha="center", va="center")
+ax1.text(5.5, 85.0, "10 omitted\n$Y_t=1$", fontsize=8.5, color="#7F2F00", ha="center", va="center")
 
 ax1.set_yscale("log")
 ax1.set_xlim(0, 54)
 ax1.set_ylim(0.004, 260.0)
 ax1.set_xlabel(r"Scheduled event slot $t$")
 ax1.set_ylabel("Favorable evidence wealth")
-ax1.set_title(r"(a) Counterexample ($\{K = 10\}$ in $1..52$)")
+ax1.set_title(r"(a) Counterexample ($K = 10$ in $1$" + "\u2013" + r"$52$)")
 qk.style_axes(ax1)
 
-qk.ortho_callout(
-    ax1, r"$20.85 > 20$", xy=(52, 20.852), xytext=(31.0, 90.0),
-    color=OI["orange"], mode="hv", fontsize=9.0,
+qk.add_clean_lateral_callout(
+    ax1, xy=(52, 20.852), xytext=(30.0, 95.0),
+    text=r"$20.85 > 20$", color=OI["orange"], side="left", ha="center", shrinkB=5.0, fontsize=9.0,
 )
-qk.ortho_callout(
-    ax1, r"$0.331 \ll 20$", xy=(52, 0.3311), xytext=(30.0, 2.2),
-    color=OI["blue"], mode="hv", fontsize=9.0,
+qk.add_clean_lateral_callout(
+    ax1, xy=(52, 0.3311), xytext=(30.0, 0.35),
+    text=r"$0.331 \ll 20$", color=OI["blue"], side="left", ha="center", shrinkB=5.0, fontsize=9.0,
 )
 
 items = [
     ("Exact Envelope\n(Targeted)", rates["exact_envelope_emp"], OI["blue"], "D"),
     ("Shifted AOCCA\n(Analytic LB)", rates["analytic_shifted_lb"], OI["gold"], "s"),
     ("Shifted AOCCA\n(Targeted)", rates["shifted_aocca_emp"], OI["orange"], "o"),
-    ("Unadjusted N01\n(Targeted)", rates["unadjusted_n01_emp"], OI["purple"], "^"),
+    ("Unadjusted\n(Targeted)", rates["unadjusted_n01_emp"], OI["purple"], "^"),
 ]
 for i, (lbl, (val, lo, hi), col, mk) in enumerate(items):
     if lo is not None and hi is not None:
@@ -94,7 +94,7 @@ ax2.set_xlabel("Ever-issued false favorable rate (%)")
 ax2.set_title("(b) Analytic LB vs. empirical MNAR")
 qk.style_axes(ax2, grid="major")
 ax2.grid(axis="y", visible=False)
-qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
+qk.place_top_legend(fig, ncol=3, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig2", overleaf_pdf=OVERLEAF_PDF,

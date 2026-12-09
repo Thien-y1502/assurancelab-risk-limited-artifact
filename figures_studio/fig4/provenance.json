@@ -2,27 +2,27 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:08:29.725999+00:00",
+  "generated_utc": "2026-12-09T05:53:38.933981+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "00bdabb40a024bcec770cea50b4d6b13b5ecf16f72f56f4fb442169f24b4ecd8"
+      "sha256": "378b3673702928d8cefb73927b352c34cf2610a6b0655cc979a1f183fcdd984b"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "dccad980ae26742b1156ea41e1fdd39aa5a91477f002c84a88b329174b9b4efa"
+      "sha256": "be02f3196a7082a3dc06c626fa6f0e4650f0ec1d9ab4def4853861faddce33a9"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "e804805eb38e0e4b1f6cbb71fbd131e0bf04343bc1b636b6e6bf76f671ac258f"
+      "sha256": "afeaca60e0a5130d1ac8f3a9e0690c7c6c494b7c6af3c34f57cf04a31d481745"
     }
   },
   "source_csvs": [
     {
       "path": "plot_data.csv",
-      "sha256": "279af0da62f5d0519b4870ebadcdf4201fa22f0e8ddae53d1f088a8e3939c32a"
+      "sha256": "f60cbaf04ae967ed953f63c9643dcb23eb46c6acbaa0f92c9552853d7815e34e"
     }
   ],
-  "notes": "V2 IEEE STIX redraw of N01 risk-delay trade-off (orthogonal callouts) and N02 safe ECDF."
+  "notes": "V2 IEEE STIX redraw of paired trajectory contrasts and archived group excess."
 }

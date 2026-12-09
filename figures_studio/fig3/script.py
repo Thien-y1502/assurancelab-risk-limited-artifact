@@ -23,16 +23,16 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [0.95, 1.35]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.45), gridspec_kw={"width_ratios": [0.95, 1.35]}, constrained_layout=True
 )
 
-# Panel (a): N01 Calibration
+# Panel (a): Clean Calibration (neutral non-colliding colors)
 n01_rows = {r["method"]: r for r in rows if r["panel"] == "n01_calibration"}
 n01_order = [
-    ("anytime_eprocess", "Anytime\nE-process", OI["blue"], "D"),
-    ("fixed_horizon_normal", "Fixed\nWald", OI["green"], "s"),
-    ("likelihood_ratio", "Likelihood\nratio", OI["gold"], "^"),
-    ("pointwise_repeated_normal", "Repeated\nWald", OI["orange"], "o"),
+    ("anytime_eprocess", "Anytime\nE-process", "#1D4ED8", "D"),
+    ("fixed_horizon_normal", "Fixed\nWald", "#0F766E", "s"),
+    ("likelihood_ratio", "Likelihood\nratio", "#475569", "^"),
+    ("pointwise_repeated_normal", "Repeated\nWald", "#B91C1C", "o"),
 ]
 for i, (key, lbl, col, mk) in enumerate(n01_order):
     r = n01_rows[key]
@@ -53,11 +53,12 @@ ax1.invert_yaxis()
 ax1.set_xlim(0, 62)
 ax1.set_ylim(3.55, -0.70)
 ax1.set_xlabel("Ever-issued false favorable rate (%)")
-ax1.set_title(r"(a) N01 calibration ($T=1{,}000$)")
+ax1.set_title(r"(a) Clean calibration ($T=1{,}000$)")
 qk.style_axes(ax1)
 ax1.grid(axis="y", visible=False)
+qk.place_panel_top_legend(ax1, ncol=1, fontsize=8.5, pad=4.0)
 
-# Panel (b): Targeted N02 multi-condition Wilson intervals
+# Panel (b): Targeted multi-condition Wilson intervals
 scens = [
     ("clean", "Clean"),
     ("missingness_0p05", "Miss\n5%"),
@@ -66,11 +67,11 @@ scens = [
     ("missing_first_high_0p05", "MNAR\n10-slot"),
 ]
 methods = [
-    ("exact_envelope", "Exact Envelope", OI["blue"], "D", -0.28),
+    ("exact_envelope", "Exact Env.", OI["blue"], "D", -0.28),
     ("shifted_aocca", "Shifted AOCCA", OI["orange"], "o", -0.14),
     ("huber_missing_as_one", "Huber + loss-1", OI["green"], "s", 0.00),
     ("huber", "Huber / Serial", OI["gold"], "v", 0.14),
-    ("n01", "Unadjusted N01", OI["purple"], "^", 0.28),
+    ("n01", "Unadjusted", OI["purple"], "^", 0.28),
 ]
 lookup = {(r["scenario"], r["method"]): r for r in rows if r["panel"] == "n02_targeted"}
 for mkey, mlbl, col, mk, dx in methods:
@@ -90,10 +91,10 @@ ax2.set_xticklabels([lbl for _, lbl in scens])
 ax2.set_xlim(-0.55, 4.55)
 ax2.set_ylim(-2.5, 108)
 ax2.set_ylabel("False favorable rate (%)")
-ax2.set_title(r"(b) Targeted N02 ($R=2{,}000$, $T=200$)")
+ax2.set_title(r"(b) Targeted stress ($R=2{,}000$, $T=200$)")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
+qk.place_panel_top_legend(ax2, ncol=3, fontsize=8.5, pad=4.0)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

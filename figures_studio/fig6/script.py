@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.95), gridspec_kw={"width_ratios": [1.0, 1.08]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.45), gridspec_kw={"width_ratios": [1.0, 1.08]}, constrained_layout=True
 )
 
 n01_map = {(r["environment"], r["method"]): float(r["rate_pct"]) for r in rows if r["panel"] == "n01_repeatability"}
@@ -48,11 +48,11 @@ for j, (ekey, elbl, col, pat) in enumerate(envs):
     )
     for b in bars:
         h = b.get_height()
-        y_txt = h + 1.6
+        y_txt = max(h + 1.6, 6.8) if h <= 5.5 else h + 1.6
         ax1.text(
             b.get_x() + b.get_width() / 2, y_txt, f"{h:.2f}",
             ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827",
-            bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.92),
+            bbox=dict(boxstyle="square,pad=0.10", facecolor="white", edgecolor="none", alpha=1.0),
             zorder=6,
         )
 
@@ -61,9 +61,10 @@ ax1.set_xticks(xs)
 ax1.set_xticklabels([lbl for _, lbl in m_list])
 ax1.set_ylim(0, 62)
 ax1.set_ylabel("False favorable rate (%)")
-ax1.set_title("(a) N01 Host vs. Docker & Azure")
+ax1.set_title("(a) Clean Host vs. Docker & Azure")
 qk.style_axes(ax1)
 ax1.grid(axis="x", visible=False)
+qk.place_panel_top_legend(ax1, ncol=2, fontsize=8.5, pad=4.0)
 
 n02_map = {
     (r["scenario"], r["environment"], r["method"]): float(r["rate_pct"])
@@ -93,10 +94,10 @@ ax2.set_xticklabels([lbl for _, lbl in scens])
 ax2.set_xlim(-0.52, 4.52)
 ax2.set_ylim(-3, 72)
 ax2.set_ylabel("False favorable rate (%)")
-ax2.set_title("(b) Targeted N02 Host vs. Docker")
+ax2.set_title("(b) Targeted Host vs. Docker")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.6)
+qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, pad=4.0)
 
 qk.export_figure(
     fig, OUT, "fig6", overleaf_pdf=OVERLEAF_PDF,

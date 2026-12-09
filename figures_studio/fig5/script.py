@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate Figure 5: Paired Envelope Contrasts & Archived Group-Rate Differences (V2)."""
+"""Generate Figure 5: Risk-Delay Trade-off and Safe-Side ECDF (V2)."""
 import csv
 import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import matplotlib.ticker as mticker
 
 OUT = Path(__file__).resolve().parent
 PAPER_DIR = OUT.parents[1]
@@ -23,80 +23,67 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.08, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.40), gridspec_kw={"width_ratios": [1.0, 1.05]}, constrained_layout=True
 )
 
-sc_labels = [
-    ("missingness_0p05", "Missing\n5%"),
-    ("contamination_0p05", "Corrupt\n5%"),
-    ("contamination_missingness_0p05", "Both\n5%"),
-    ("missing_first_high_0p05", "MNAR\n10-slot"),
+trade = {r["method"]: r for r in rows if r["panel"] == "n01_tradeoff"}
+specs = [
+    ("anytime_eprocess", "Anytime E-process", "#1D4ED8", "D", (165, 14.5), "right"),
+    ("likelihood_ratio", "Likelihood ratio", "#475569", "^", (34, 24.5), "right"),
+    ("pointwise_repeated_normal", "Repeated Wald", "#B91C1C", "o", (195, 44.5), "right"),
+    ("fixed_horizon_normal", "Fixed Wald", "#0F766E", "s", (390, 26.0), "left"),
 ]
-p_lookup = {r["scenario"]: r for r in rows if r["panel"] == "targeted_paired"}
-for i, (sc, lbl) in enumerate(sc_labels):
-    r = p_lookup[sc]
-    val, lo, hi = float(r["diff_pp"]), float(r["ci_low_pp"]), float(r["ci_high_pp"])
-    col = OI["blue"] if val < 0 else OI["orange"]
+for key, lbl, col, mk, xy_txt, side in specs:
+    r = trade[key]
+    x, y = float(r["x_step"]), float(r["y_pct"])
+    lo, hi = float(r["ci_low_pct"]), float(r["ci_high_pct"])
     ax1.errorbar(
-        val, i, xerr=[[val - lo], [hi - val]], fmt="D", markersize=5.6,
-        color=col, ecolor=col, elinewidth=1.4, capsize=3.0, zorder=4,
+        x, y, yerr=[[y - lo], [hi - y]], fmt=mk, markersize=6.0,
+        color=col, ecolor=col, elinewidth=1.3, capsize=3.0, zorder=4,
     )
-    if sc == "missing_first_high_0p05":
-        ax1.text(hi + 2.5, i, f"{val:+.2f} [{lo:+.2f}, {hi:+.2f}]", fontsize=9.0, color=col, fontweight="bold", ha="left", va="center")
-    elif sc == "missingness_0p05":
-        ax1.text(hi + 2.0, i, f"{val:+.2f} [{lo:+.2f}, {hi:+.2f}]", fontsize=9.0, color=col, fontweight="bold", ha="left", va="center")
-    else:
-        ax1.text(lo - 2.0, i, f"{val:+.2f} [{lo:+.2f}, {hi:+.2f}]", fontsize=9.0, color=col, fontweight="bold", ha="right", va="center")
+    qk.add_clean_lateral_callout(
+        ax1, xy=(x, y), xytext=xy_txt,
+        text=f"{lbl}\n({int(x)}, {y:.2f}%)",
+        color=col, side=side, ha="center", shrinkB=5.0, fontsize=8.8,
+    )
 
-ax1.axvline(0.0, color=OI["slate"], ls="--", lw=1.0, zorder=2)
-ax1.set_yticks(range(len(sc_labels)))
-ax1.set_yticklabels([x[1] for x in sc_labels])
-ax1.invert_yaxis()
-ax1.set_xlim(-62, 34)
-ax1.set_ylim(3.55, -0.55)
-ax1.set_xlabel("Exact minus Shifted AOCCA (pp)")
-ax1.set_title("(a) Targeted N02 paired contrasts")
+ax1.axhline(5.0, color=OI["slate"], ls="--", lw=1.0, label=r"Nominal $\alpha_+ = 5\%$", zorder=2)
+ax1.set_xscale("log")
+ax1.set_xlim(11, 1550)
+ax1.set_xticks([15, 20, 50, 100, 300, 1000])
+ax1.xaxis.set_major_formatter(mticker.ScalarFormatter())
+ax1.xaxis.set_minor_formatter(mticker.NullFormatter())
+ax1.set_ylim(-2.0, 54)
+ax1.set_xlabel("Safe median first favorable step (log)")
+ax1.set_ylabel("Unsafe false favorable rate (%)")
+ax1.set_title(r"(a) Clean risk vs. delay ($T=1{,}000$)")
 qk.style_axes(ax1)
-ax1.grid(axis="y", visible=False)
+qk.place_panel_top_legend(ax1, ncol=1, fontsize=8.5, pad=4.0)
 
-arch_sc = [
-    ("clean", "Clean"),
-    ("contamination_0p05", "Corr.\n5%"),
-    ("missingness_0p05", "Miss\n5%"),
-    ("contamination_missingness_0p05", "Both\n5%"),
-]
-a_lookup = {(r["scenario"], r["contrast"]): float(r["diff_pp"]) for r in rows if r["panel"] == "archived_group_diff"}
-xs = np.arange(len(arch_sc))
-w = 0.36
-gap = 0.03
-y_n01 = [a_lookup[(sc, "n01_anytime_minus_aocca")] for sc, _ in arch_sc]
-y_hub = [a_lookup[(sc, "huber_robust_betting_minus_aocca")] for sc, _ in arch_sc]
+ecdf = {}
+for r in rows:
+    if r["panel"] == "targeted_ecdf":
+        ecdf.setdefault(r["method"], []).append((int(r["x_step"]), float(r["y_pct"])))
 
-b1 = ax2.bar(xs - w / 2 - gap, y_n01, width=w, color=OI["purple"], edgecolor="#222222", linewidth=0.6, label=r"N01 $-$ AOCCA", zorder=3)
-b2 = ax2.bar(xs + w / 2 + gap, y_hub, width=w, color=OI["gold"], edgecolor="#222222", linewidth=0.6, hatch="//", label=r"Huber $-$ AOCCA", zorder=3)
-for idx_bar, bars in enumerate((b1, b2)):
-    for j_sc, b in enumerate(bars):
-        h = b.get_height()
-        lbl_str = f"{h:+.2f}" if h > 0 else "0.00"
-        if h > 1.0:
-            ax2.text(b.get_x() + b.get_width() / 2, h + 1.8, lbl_str, ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827")
-        elif idx_bar == 0:
-            ax2.text(b.get_x() + b.get_width() / 2, h + 1.8, lbl_str, ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827")
-        else:
-            ax2.text(b.get_x() + b.get_width() / 2 + 0.04, h + 1.8, lbl_str, ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827")
+for key, lbl, col, ls in [
+    ("huber_missing_as_one", "Huber + loss-1 (med. 42)", OI["green"], ":"),
+    ("shifted_aocca", "Shifted AOCCA (med. 62)", OI["orange"], "--"),
+    ("exact_envelope", "Exact Envelope (med. 96)", OI["blue"], "-"),
+]:
+    pts = sorted(ecdf[key])
+    ax2.step([p[0] for p in pts], [p[1] for p in pts], where="post", color=col, ls=ls, lw=2.0, label=lbl, zorder=3)
 
-ax2.set_xticks(xs)
-ax2.set_xticklabels([x[1] for x in arch_sc])
-ax2.set_ylim(0, 96)
-ax2.set_ylabel("Excess over AOCCA (pp)")
-ax2.set_title("(b) Archived N02 group excess")
+ax2.set_xlim(0, 200)
+ax2.set_ylim(-2.0, 105)
+ax2.set_xlabel(r"Scheduled event slot $t$")
+ax2.set_ylabel("Safe trajectories certified (%)")
+ax2.set_title(r"(b) Targeted safe ECDF ($5\%+5\%$)")
 qk.style_axes(ax2)
-ax2.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=9.0)
+qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, pad=4.0)
 
 qk.export_figure(
     fig, OUT, "fig5", overleaf_pdf=OVERLEAF_PDF,
     source_csvs=[OUT / "plot_data.csv"], preset="ieee_journal", dpi=600,
-    notes="V2 IEEE STIX redraw of paired trajectory contrasts and archived group excess.",
+    notes="V2 IEEE STIX redraw of clean risk-delay trade-off and targeted safe ECDF.",
 )
 print("Generated V2 fig5")
