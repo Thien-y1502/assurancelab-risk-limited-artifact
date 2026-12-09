@@ -1,9 +1,18 @@
 {
+
   "figure_id": "fig1",
-  "source_csv": "D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\02_J37_Risk_Limited_Cyber\\reproducibility\\frozen_data\\plot_inputs\\fig1_plot_data.csv",
+
+  "source_csv": "<LOCAL_PATH_SCRUBBED>",
+
   "source_sha256": "4f130ccef5f8facb2a12247ce0e1c965137f66f16301521f796dc13883f14ad5",
+
   "palette": "Okabe-Ito",
+
   "svg_fonttype": "none",
+
   "pdf_fonttype": 42,
+
   "dpi": 600
+
 }
+

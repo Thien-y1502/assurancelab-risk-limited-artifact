@@ -1,6 +1,6 @@
 # Run log
 
-All commands were run from `<LOCAL_WORKSPACE_REDACTED>`.
+All commands were run from `<LOCAL_PATH_SCRUBBED>`.
 
 ## Deterministic smoke
 

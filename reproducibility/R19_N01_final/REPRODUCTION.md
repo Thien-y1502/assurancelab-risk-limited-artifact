@@ -26,7 +26,7 @@ the locked wheel.
 
 ## Environment
 
-- source tree: `<LOCAL_WORKSPACE_REDACTED>`
+- source tree: `<LOCAL_PATH_SCRUBBED>`
 - execution date: `2026-10-30`
 - Python launcher used: `py` (Python 3.15 host; Docker recipe targets Python 3.12)
 - dependencies: standard library plus the existing package; Matplotlib is only

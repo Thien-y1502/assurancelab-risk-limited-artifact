@@ -33,18 +33,18 @@ Các kịch bản `missingness_0p05` và `contamination_missingness_0p05` dùng 
 
 ## Chạy trên Windows PowerShell
 
-Giải nén `assurancelab_AL-Q1-N01_N02_merged_evidence_handoff_2026-10-31(1).zip` vào một thư mục, ví dụ `C:\research\AL_N01_N02`. Giải nén **ZIP này** vào cùng thư mục hoặc giữ ngoài rồi trỏ chính xác `--project-root` đến thư mục chứa cả `source_snapshot/` lẫn `n02_extension/`.
+Giải nén `assurancelab_AL-Q1-N01_N02_merged_evidence_handoff_2026-10-31(1).zip` vào một thư mục, ví dụ `<LOCAL_PATH_SCRUBBED>`. Giải nén **ZIP này** vào cùng thư mục hoặc giữ ngoài rồi trỏ chính xác `--project-root` đến thư mục chứa cả `source_snapshot/` lẫn `n02_extension/`.
 
 Kiểm tra đại số và logic trước (không chạy chiến dịch):
 
 ```powershell
-py -3 targeted_mnar_runner.py --project-root "C:\research\AL_N01_N02" --smoke
+py -3 targeted_mnar_runner.py --project-root "<LOCAL_PATH_SCRUBBED>" --smoke
 ```
 
 Chạy phần bổ sung (không cần N01 E1 cũ):
 
 ```powershell
-py -3 targeted_mnar_runner.py --project-root "C:\research\AL_N01_N02" --replicates 2000 --horizon 200 --seed 20261101 --save-traces --out-dir "C:\research\AL_N01_N02\targeted_mnar_host"
+py -3 targeted_mnar_runner.py --project-root "<LOCAL_PATH_SCRUBBED>" --replicates 2000 --horizon 200 --seed 20261101 --save-traces --out-dir "<LOCAL_PATH_SCRUBBED>"
 ```
 
 Nếu chỉ muốn **tối thiểu C0–C3** (bỏ đối chứng C4), thêm:
