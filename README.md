@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility code, frozen synthetic benchmark summaries, public Loghub/NSL-KDD MNAR telemetry validation, and V2 LaTeX-matched vector figure pipelines.
+Reproducibility code, frozen synthetic benchmark summaries, public Loghub/NSL-KDD MNAR telemetry validation with McNemar & multi-mu sweeps, and V2 vector figures.
 
 ## Repository Structure
 

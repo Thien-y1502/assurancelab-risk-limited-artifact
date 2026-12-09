@@ -1,16 +1,13 @@
 {
   "title": "Risk-Limited Continuous Cyber Assurance Under Selective Omission and Contamination: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility code, frozen synthetic benchmark summaries, public Loghub/NSL-KDD MNAR telemetry validation, and V2 LaTeX-matched vector figure pipelines.",
+  "description": "Reproducibility code, frozen synthetic benchmark summaries, public Loghub/NSL-KDD MNAR telemetry validation with McNemar & multi-mu sweeps, and V2 vector figures.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "cyber-assurance",
-    "anytime-valid",
-    "e-process",
-    "mnar",
-    "reproducibility"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

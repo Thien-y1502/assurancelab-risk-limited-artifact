@@ -7,5 +7,17 @@
   "numpy_version": "2.2.6",
   "platform": "Windows-11-10.0.26300-SP0",
   "python_version": "3.12.10",
-  "total_runtime_seconds": 5.637
+  "total_runtime_seconds": 5.637,
+  "public_telemetry_paired_stats.csv": {
+    "bytes": 18705,
+    "sha256": "6973caeff4ad534620ab4b6a11f9191e303b375ea9eefa85f5be22ed9a464b7e"
+  },
+  "public_telemetry_mu_sensitivity.csv": {
+    "bytes": 2875,
+    "sha256": "967a4f14e84a201ffae519544576216c4f234cf33aa02cf41ffc0f8ba54da97a"
+  },
+  "public_telemetry_paired_and_mu_summary.json": {
+    "bytes": 79386,
+    "sha256": "b40e5b7b96994b3e65d7e67c0f885c88404d9d2eef6118e73d13556e4c3dacc7"
+  }
 }
