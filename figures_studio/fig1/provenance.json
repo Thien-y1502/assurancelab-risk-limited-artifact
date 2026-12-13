@@ -1,22 +1,28 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
+  "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:17:48.809553+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "generated_utc": "2026-12-13T15:58:06.315013+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "5497f2b301729c7c8c97249bfed5593e16025e35c4d963ae1823780ccd3c0bd8"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "c8ff5d7415afcbb90b62e00a57c4a64acfff9c9e87f5045e3618737de7b5b4cf"
+      "sha256": "7006f0e5065cb8076dbc749dc6c27bfe7838648ab380ddee7228a76b60e55bb5"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "823e8b25a0812d6e3ca3856fcd7f7a7a764e71eaefd5f59d806e4e1696184681"
+      "sha256": "314501fd9f986807294fd299b905b17a73f5c7e85ba34d67e8b305231fee72c1"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "5c6f4b4e833753684304715e847ffa4f1f97f8a2bed554374aec64fda9649a6b"
     }
-  }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "6a71a64dc5170de20635136939ba9b95a7a58d329d4e6038c682c264ef855dba"
+    }
+  ],
+  "notes": "V4 Graphic-Rich Domain-Glyph Two-Layer Assurance-Contract Architecture: enlarged >=8.5pt printed fonts, purged Frozen -> Fixed, zero collisions."
 }

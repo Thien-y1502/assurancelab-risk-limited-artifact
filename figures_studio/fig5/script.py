@@ -28,10 +28,10 @@ fig, (ax1, ax2) = plt.subplots(
 
 trade = {r["method"]: r for r in rows if r["panel"] == "n01_tradeoff"}
 specs = [
-    ("anytime_eprocess", "Anytime E-process", "#1D4ED8", "D", (165, 14.5), "right"),
-    ("likelihood_ratio", "Likelihood ratio", "#475569", "^", (34, 24.5), "right"),
-    ("pointwise_repeated_normal", "Repeated Wald", "#B91C1C", "o", (195, 44.5), "right"),
-    ("fixed_horizon_normal", "Fixed Wald", "#0F766E", "s", (390, 26.0), "left"),
+    ("anytime_eprocess", "Anytime E-process", "#1D4ED8", "D", (195, 13.0), "right"),
+    ("likelihood_ratio", "Likelihood ratio", "#475569", "^", (31, 29.5), "right"),
+    ("pointwise_repeated_normal", "Repeated Wald", "#B91C1C", "o", (200, 44.5), "right"),
+    ("fixed_horizon_normal", "Fixed Wald", "#0F766E", "s", (410, 27.5), "left"),
 ]
 for key, lbl, col, mk, xy_txt, side in specs:
     r = trade[key]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Figure 4: Paired Envelope Contrasts & Archived Group-Rate Differences (V2)."""
+"""Generate Figure 4: Paired Envelope Contrasts & Evaluated Group-Rate Differences (V3)."""
 import csv
 import sys
 from pathlib import Path
@@ -94,7 +94,7 @@ ax2.set_xticks(xs)
 ax2.set_xticklabels([x[1] for x in arch_sc])
 ax2.set_ylim(0, 96)
 ax2.set_ylabel("Excess over AOCCA (pp)")
-ax2.set_title("(b) Archived group excess")
+ax2.set_title("(b) Evaluated group excess")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
 qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, pad=4.0)
@@ -102,6 +102,6 @@ qk.place_panel_top_legend(ax2, ncol=2, fontsize=8.5, pad=4.0)
 qk.export_figure(
     fig, OUT, "fig4", overleaf_pdf=OVERLEAF_PDF,
     source_csvs=[OUT / "plot_data.csv"], preset="ieee_journal", dpi=600,
-    notes="V2 IEEE STIX redraw of paired trajectory contrasts and archived group excess.",
+    notes="V3 IEEE STIX redraw of paired trajectory contrasts and evaluated group excess (purged Archived).",
 )
 print("Generated V2 fig4")

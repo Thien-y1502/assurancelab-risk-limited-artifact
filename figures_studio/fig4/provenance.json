@@ -2,20 +2,20 @@
   "stem": "fig4",
   "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:53:38.933981+00:00",
+  "generated_utc": "2026-12-13T15:56:38.662139+00:00",
   "dpi_png": 600,
   "outputs": {
     "pdf": {
       "file": "fig4.pdf",
-      "sha256": "378b3673702928d8cefb73927b352c34cf2610a6b0655cc979a1f183fcdd984b"
+      "sha256": "3a91c4a42bd8e691d81de30bf3949c20feb745259fc5ab628ce124d384e5fbc5"
     },
     "svg": {
       "file": "fig4.svg",
-      "sha256": "be02f3196a7082a3dc06c626fa6f0e4650f0ec1d9ab4def4853861faddce33a9"
+      "sha256": "3d01424269c45a0c0502fae1114b5e5227317a258dbb34340f4c89a5b6c2f5c3"
     },
     "png": {
       "file": "fig4.png",
-      "sha256": "afeaca60e0a5130d1ac8f3a9e0690c7c6c494b7c6af3c34f57cf04a31d481745"
+      "sha256": "6854f6a03f917f42d6b9b93e9fbc551da809cca26c28a34ae5459cd7d10ecd25"
     }
   },
   "source_csvs": [
@@ -24,5 +24,5 @@
       "sha256": "f60cbaf04ae967ed953f63c9643dcb23eb46c6acbaa0f92c9552853d7815e34e"
     }
   ],
-  "notes": "V2 IEEE STIX redraw of paired trajectory contrasts and archived group excess."
+  "notes": "V3 IEEE STIX redraw of paired trajectory contrasts and evaluated group excess (purged Archived)."
 }

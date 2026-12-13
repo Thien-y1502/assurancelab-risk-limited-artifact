@@ -83,7 +83,7 @@ w = 0.26
 safe_arms = [
     ("exact_envelope", "Exact Env.", OI["blue"], ""),
     ("shifted_aocca", "Shifted AOCCA", OI["orange"], "//"),
-    ("huber", "Huber / Unadj.", OI["purple"], ".."),
+    ("huber", "Huber", OI["purple"], ".."),
 ]
 for j, (mkey, mlbl, col, pat) in enumerate(safe_arms):
     vals = [float(loghub[(sc, mkey)]["safe_median_step"]) for sc, _ in safe_scens]
@@ -93,8 +93,9 @@ for j, (mkey, mlbl, col, pat) in enumerate(safe_arms):
     )
     for b in bars:
         h = b.get_height()
+        lbl_h = f"{h:.1f}" if abs(h - round(h)) > 1e-6 else f"{int(round(h))}"
         ax2.text(
-            b.get_x() + b.get_width() / 2, h + 3.0, f"{int(round(h))}",
+            b.get_x() + b.get_width() / 2, h + 3.0, lbl_h,
             ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827", zorder=5,
         )
 
