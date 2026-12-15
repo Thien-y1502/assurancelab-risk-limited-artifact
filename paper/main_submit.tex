@@ -1,0 +1,669 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,multirow,tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\FAV}{\mathsf{FAV}}
+\newcommand{\UNFAV}{\mathsf{UNFAV}}
+\newcommand{\INDET}{\mathsf{INDET}}
+\newcommand{\CONF}{\mathsf{CONFLICT}}
+\newcommand{\REJECT}{\mathsf{REJECT}}
+\newcommand{\INTBREACH}{\mathsf{INTEGRITY\_VIOLATION}}
+\newcommand{\safe}{\mathrm{s}}
+\newcommand{\unsafe}{\mathrm{u}}
+\newcommand{\CP}{\mathcal{C}}
+
+\begin{document}
+
+\title{Risk-Limited Continuous Cyber Assurance Under Selective Omission and Contamination: From Scalar Threshold Shifts to a Pathwise Envelope}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Nguyen Minh Tuan, Member IEEE}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory }\\
+\textit{Department of Information Security,}\\
+\textit{ Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+minhtuan@ptit.edu.vn
+}
+
+\and
+
+\IEEEauthorblockN{2\textsuperscript{nd} Bui Phi Hung}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory }\\
+\textit{Department of Information Security,}\\
+\textit{ Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+n23dcat028@student.ptithcm.edu.vn
+}}
+
+\maketitle
+
+\begin{abstract}
+Continuous cybersecurity assurance can issue an unsafe favorable certification when an evidence stream is checked repeatedly or when a channel selectively hides adverse events. A fixed-stake nonnegative e-process stops optional-stopping inflation on an admitted stream, yet accepted-stream validity does not automatically bound latent control risk. A two-layer assurance contract separates latent statistical risk from executable telemetry checks. The contract binds typed loss records, enumerated event slots, corruption and missingness budgets, and fail-closed integrity rules. An explicit finite Bernoulli construction shows that subtracting a horizon-wide missingness cap from the unsafe threshold fails under selective omission. That shifted rule issues a false favorable verdict with probability at least 52.78\% while honoring a 5\% missing-slot budget. A pathwise ambiguity envelope closes this gap by taking the infimum of evidence wealth over latent histories compatible with enumerated slots and corruption bounds. Under a conditional-mean unsafe null and contract failure probability at most $\eta_{\mathcal{C}}$, favorable certification occurs with lifetime probability at most $\alpha_+ + \eta_{\mathcal{C}}$. This bound holds without missing-at-random assumptions and computes in $O(t\log t)$ time per prefix. Across 2,000-trajectory controlled simulations, the anytime e-process cuts unsafe-boundary false certifications from 44.90\% (repeated Wald) to 3.05\%. Under targeted omission, the pathwise envelope lowers false certifications from 56.65\% (scalar shift) to 4.05\%, and to 0.75\% under combined 5\% corruption and 5\% missingness, while adding 34 slots in safe median delay (96 versus 62). On public Loghub (14,000 events) and NSL-KDD (22,544 records) telemetry under 10\% high-loss omission, the pathwise envelope holds unsafe false certifications to 5.00\% (2/40 Loghub windows, matching clean bursts) and 0.00\% (0/112 NSL-KDD; 0/4 full Loghub streams). Over the same public telemetry, unadjusted or Huber betting reaches 42.50\% (17/40), and scalar shifting reaches 10.00\% (4/40; 4/4 full streams).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Anytime-valid inference, continuous cyber assurance, e-process, evidence integrity, missing not at random, optional stopping, sequential certification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Continuous security monitoring evaluates operational controls such as backup checks, access enforcement, and incident-response pipelines over live telemetry rather than one-off static audits \cite{nist137,nist53a}. When an assurance dashboard issues a favorable certification at a data-dependent stopping time, downstream release or governance systems may act right away even if later telemetry reverses the state. Sound statistical assurance must therefore bound the lifetime chance of ever issuing a false favorable verdict over an unsafe control stream, not merely the error rate at one fixed checkpoint.
+
+Two technical obstructions separate standard sequential testing from deployable cyber assurance. First, repeated inspection of fixed-horizon intervals inflates false favorable certification rates unless the evidence statistic forms a time-uniform nonnegative supermartingale \cite{howard2021,vovk2021,ramdas2025,wangramdas2025}. Second, and more fundamentally, a faulty or adversarial channel can selectively hide adverse events while keeping valid cryptographic metadata on every sent packet. Standard robust confidence sequences for total-variation contamination \cite{wangramdas2023} and heuristic scalar threshold shifts rely on distributional contamination bounds or per-step conditional-mean bounds on accepted observations. Neither method stops a channel from hiding early high-loss failures while staying inside an aggregate missingness cap.
+
+Subtracting a horizon-wide missingness cap from the unsafe threshold fails under missing-not-at-random (MNAR) omission. A pathwise ambiguity envelope over enumerated event slots restores time-uniform control. Separating the design into an upper scientific layer (latent control losses, conditional nulls, and pathwise wealth infima) and a lower engineering layer (signed event-slot collection, integrity latching, and fail-closed business composition) makes every trust assumption explicit and testable. Under a trusted event-slot schedule and declared corruption cap with contract failure probability $\eta_{\mathcal{C}}$, minimizing wealth over all compatible latent histories guarantees lifetime false favorable probability at most $\alpha_+ + \eta_{\mathcal{C}}$. That bound needs no missing-at-random assumptions and simplifies to a closed-form ratio sort running in $O(t\log t)$ time per prefix.
+
+Empirical tests across three nonpooled synthetic campaigns isolate each mechanism without mixing denominators. On 2,000-stream optional-stopping calibration ($T=1{,}000$), the anytime e-process keeps unsafe-boundary false favorable verdicts at 3.05\%, compared with 44.90\% for a repeatedly checked Wald rule. On 2,000-trajectory targeted MNAR trials ($T=200$), hiding 10 high-loss events breaks the scalar threshold-shift comparator at 56.65\% false favorable certifications. On the same streams, the pathwise envelope holds 4.05\%, and drops to 0.75\% under combined 5\% corruption and 5\% missingness (versus 5.25\% for threshold shift and 43.80\% for Huber betting). Every tested procedure certifies 2,000/2,000 strongly safe trajectories, while the pathwise envelope trades a 34-slot median delay increase for worst-case safety.
+
+Four main contributions organize the paper. First, Section~\ref{sec:formulation}, Figure~\ref{fig:architecture}, and Table~\ref{tab:symbols} define a two-layer typed assurance interface alongside an anytime-valid business composition rule (Section~\ref{sec:anytime}, Algorithm~\ref{alg:leaf}). This design separates latent statistical risk from integrity checks and historical verdict tracking. Second, Section~\ref{sec:mnar} constructs a finite counterexample (Proposition~\ref{prop:mnar-counterexample}) showing that subtracting a 5\% horizon-wide missingness cap from the unsafe threshold produces at least 52.78\% lifetime false certifications under selective early omission. Third, a pathwise ambiguity-envelope theorem (Theorem~\ref{thm:mnar-envelope}), closed-form evaluation rule (Proposition~\ref{prop:mnar-closed-form}), and conditional channel-transfer lemma (Lemma~\ref{lem:mnar-conditional-channel}) set the exact boundary separating scalar shifts from pathwise protection. Fourth, Sections~\ref{sec:design}--\ref{sec:results} and Tables~\ref{tab:unsafe-targeted}--\ref{tab:public-telemetry} report nonpooled empirical tests across optional stopping, channel stress, targeted MNAR attacks, safe-side delay distributions, seed-matched container/cloud repeatability, and public Loghub and NSL-KDD security telemetry under controlled omission and corruption.
+
+\section{Related Work and Positioning}
+\subsection{Continuous Monitoring and Evidence-Centric Assurance}
+Operational security standards such as NIST SP~800-137 and SP~800-53A require ongoing control telemetry and assessment \cite{nist137,nist53a}, while assurance-case surveys formalize structured claim-evidence arguments \cite{mohamad2021,shukla2022}. Recent automated governance frameworks turn policies into executable checks, track certification maintenance as systems change, and apply deterministic mutation testing to claim admissibility \cite{muhammad2026,lopez2026,campbell2026}. Human-centered continuous audit studies and compliance-as-code designs further formalize identity and IoT evidence traceability \cite{briliyant2026,coseaudit2026,nweke2026}. Those efforts complement static code-level continuous compliance \cite{continuouscompliance} and organizational risk governance studies \cite{akinsanya2025,calvin2025,loumachi2026}. Together, these frameworks enforce record authenticity and policy rules, yet assign no time-uniform probability bound to repeated statistical checks of a stochastic loss stream.
+
+\subsection{Anytime-Valid Inference and Sequential Auditing}
+The statistical foundation builds on time-uniform confidence sequences, e-values, and nonnegative test supermartingales \cite{howard2021,vovk2021,ramdas2025,wangramdas2025}. Betting-based audits have been applied to algorithmic fairness and safe optional continuation \cite{chugg2023,grunwald2024}. Recent theory covers sequential Monte Carlo betting, induced anytime-valid tests, e-value comparisons, cross-filtration evidence combination, and online multiple testing \cite{fischer2025,koning2026,chugg2026,choe2026,tavyrikov2026,wang2025,xu2024,jankovic2026}. Sequential regression and model confidence sets extend anytime validity to structured inference \cite{arnold2026,lindon2026}. Rather than claiming invention of e-processes or online multiple testing, this study builds an operational contract linking e-process wealth to typed cyber telemetry, bounded abstention, and conservative union-bound composition over fixed business predicates.
+
+\subsection{Robust Observation, Completeness, and Systems Constraints}
+Huber-robust confidence sequences \cite{wangramdas2023} guard against bounded total-variation contamination on observed samples, yet do not model missing event slots or integrity breaches. Conversely, origin-check gates verify metadata authenticity without compensating for selectively dropped adverse events. An online assurance gate also operates as a stateful software component whose duplicate-identifier lookup, slot storage, and update latency interact with live monitoring workloads. Those runtime constraints connect sequential risk verification to trade-offs in paging smoothness and heuristic state management \cite{tuan2025,van2025}, smoothing-aware heterogeneous slot-cache admission \cite{tuanhung2026}, support-adaptive perturbed communication across heterogeneous estimators \cite{fedpuc26}, and explicit failure boundaries when rigid priors mismatch underlying dynamics \cite{waveprior26}. A direct comparison across these statistical and assurance axes appears in Table~\ref{tab:closest}.
+
+As detailed in Table~\ref{tab:closest}, existing approaches cover either time-uniformity on observed streams, distributional contamination without missing-slot semantics, or deterministic policy traceability without lifetime error control. The pathwise envelope joins slot-level missingness accounting with worst-case wealth minimization.
+
+\begin{table}[ht!]
+\caption{Closest-work positioning across statistical and assurance axes.}
+\label{tab:closest}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.21\columnwidth}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}@{}}
+\toprule
+Work / Baseline & Stopping Control & Omission / Corruption Model & Operational Verdict Scope\\
+\midrule
+NIST ISCM / Audit-as-Code \cite{nist137,muhammad2026,nweke2026} & None (rule-based) & Provenance and schema checks & Policy compliance; no statistical bound\\
+Pointwise Wald / Fixed Horizon & None / single $T$ & None & Uncorrected repeated or terminal test\\
+Standard E-process \cite{howard2021,ramdas2025,chugg2023} & Time-uniform ($\le\alpha_+$) & Assumes valid observed stream & Single-stream hypothesis test\\
+Huber Betting \cite{wangramdas2023} & Time-uniform ($\le\alpha_+$) & IID total-variation corruption $\varepsilon$ & No missing-slot or replay model\\
+Shifted AOCCA & Time-uniform on accepted stream & Scalar $m_u=\tau_u-\varepsilon-\mu$ & Requires conditional channel transfer\\
+Proposed Pathwise Envelope & Time-uniform ($\le\alpha_++\eta_{\mathcal{C}}$) & Arbitrary MNAR on trusted slots $(I_t,J_t)$ and cap $c_t$ & Typed 5-state gate + fixed $\mathrm{ALL}/\mathrm{ANY}$ composition\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual-Layer Problem Formulation and Observation Contract}\label{sec:formulation}
+\subsection{Two-Layer Architecture and Information Boundary}
+To avoid mixing mathematical guarantees with software plumbing, the assurance system splits into two coupled layers across an explicit information boundary, as shown in Figure~\ref{fig:architecture}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1.pdf}
+\caption{Three-stage time-indexed continuous cyber assurance loop under selective omission and contamination. (a) Scheduled slot stream $t=1\dots 52$ under unsafe null $\tau_{\unsafe}=0.20$ illustrating targeted MNAR suppression of the first ten adverse losses ($Y_t=1 \in J_t$) alongside 42 admitted zeros ($X_t=0 \in I_t$). (b) Dual-layer process chaining signed slot collection and fail-closed integrity latching (replay, delay $>\Delta$, missingness $>\mu T_{\mathrm{exp}}$), exact $O(t\log t)$ pathwise ambiguity envelope evaluation $\underline{M}_t = \inf_{y\in\mathcal{U}_t} M_t(y) \le M_t(Y)$ on event $\mathcal{C}$, and anytime fail-closed verdict issuance $\underline{M}_t \ge 1/\alpha_+$ guaranteeing lifetime error $\le \alpha_+ + \eta_{\mathcal{C}}$ without missing-at-random assumptions. (c) Measured ever-issued false favorable rates under targeted 10-slot MNAR ($R=2{,}000$, $T=200$, $\alpha_+=5\%$): 86.85\% unadjusted N01 and 56.65\% shifted AOCCA versus 4.05\% for the exact envelope (and 42.5\% versus 10.0\% versus 5.0\% on Loghub 10\% MNAR windows).}
+\label{fig:architecture}
+\end{figure*}
+
+In the upper scientific layer, a monitored control generates latent losses $Y_t \in [0,1]$ across scheduled event slots $t = 1, 2, \dots$ relative to a filtration $(\mathcal{F}_t)_{t\ge 0}$. Before monitoring begins, a versioned leaf contract $\CP$ fixes two separated conditional-mean thresholds and lifetime error budgets:
+\begin{equation}
+0 < \tau_{\safe} < \tau_{\unsafe} < 1, \qquad 0 < \alpha_+, \alpha_- < 1.
+\label{eq:contract-params}
+\end{equation}
+The indifference band $(\tau_{\safe}, \tau_{\unsafe})$ separates safe control regimes from unsafe regimes. The primary statistical target is the unsafe conditional-mean null on latent losses, paired with a separate safe null in Equation~\eqref{eq:latent-safe} for unfavorable certification:
+\begin{align}
+H_{\unsafe}:\quad &\EE[Y_t \mid \F_{t-1}] \ge \tau_{\unsafe} &&\text{for all } t \ge 1, \label{eq:latent-unsafe}\\
+H_{\safe}:\quad &\EE[Y_t \mid \F_{t-1}] \le \tau_{\safe} &&\text{for all } t \ge 1. \label{eq:latent-safe}
+\end{align}
+For a monitoring policy inspected at any data-dependent stopping time up to horizon $T$, the safety-critical event is not merely whether the final status at $T$ is favorable, but whether a favorable certification was ever issued:
+\begin{equation}
+A_+(T) = \{\exists\,t \le T : D_t = \FAV\},\; R_+(T; P) = \PP_P(A_+(T)).
+\label{eq:ever-fav}
+\end{equation}
+The lifetime risk objective is $\sup_{P \in H_{\unsafe}} R_+(\infty; P) \le \alpha_+$ under an ideal channel, or $\alpha_+ + \eta_{\mathcal{C}}$ under an observation contract with failure budget $\eta_{\mathcal{C}}$.
+
+In the lower engineering layer, the auditor never directly observes $Y_t$ when the channel drops, corrupts, delays, or replays records. Instead, each slot delivers a typed observation tuple
+\begin{equation}
+Z_t = (X_t, O_t, T_t^{\mathrm{evt}}, T_t^{\mathrm{ing}}, R_t, A_t, C_t, \iota_t),
+\label{eq:obs-tuple}
+\end{equation}
+where $X_t \in [0,1] \cup \{\varnothing\}$ is the reported scalar loss, $O_t \in \{0,1\}$ is the slot coverage bit, and $T_t^{\mathrm{evt}}$ and $T_t^{\mathrm{ing}}$ are event and ingestion timestamps. The remaining fields are the replay flag $R_t$, an origin-check flag $A_t$, business context $C_t$, and a unique evidence identifier $\iota_t$. An explicit mapping of every formal symbol in Equations~\eqref{eq:contract-params}--\eqref{eq:obs-tuple} to the matching engineering counterpart and observation boundary appears in Table~\ref{tab:symbols}.
+
+\begin{table*}[ht!]
+\caption{Symbol-to-system mapping across scientific and engineering layers.}
+\label{tab:symbols}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Symbol & Mathematical Role & Engineering Realization & Observation Boundary\\
+\midrule
+$Y_t \in [0,1]$ & Latent loss at slot $t$ & Generator truth / control loss & Unobservable directly to certifier\\
+$X_j \in [0,1]$ & Admitted loss at step $j$ & Validated finite scalar in $[0,1]$ & Observed after integrity gate\\
+$I_t, J_t$ & Accepted vs. missing slot sets & Unique IDs vs. $O_t=0$ or $X_t=\varnothing$ & Requires trusted slot schedule\\
+$\tau_{\unsafe}, \tau_{\safe}$ & Unsafe / safe null bounds & Fixed contract (0.20, 0.05) & Fixed prior to stream arrival\\
+$\alpha_+, \alpha_-$ & Lifetime crossing budgets & Boundaries $b_\pm = 1/\alpha_\pm$ (20) & Business sum $\sum \alpha_j \le \alpha_B$\\
+$\lambda_t^+, \lambda_t^-$ & Predictable stakes & Fixed constructor value (0.5) & Chosen before observing slot $t$\\
+$\mathcal{O}=(\varepsilon,\mu,\Delta,\eta)$ & Corruption, missing, delay, risk caps & Contract limits (\texttt{cmax}, \texttt{mmax}, 2.0~s) & $\eta_{\mathcal{C}}$ is unestimated residual risk\\
+$\mathcal{U}_t, \underline{M}_t$ & Ambiguity set and wealth infimum & Log-space ratio sort (\texttt{ExactEnvelope}) & Exact $O(t\log t)$ batch prefix\\
+$D_t$ & Instantaneous verdict state & $\FAV$, $\UNFAV$, $\INDET$, $\CONF$, $\INTBREACH$ & Nonabsorbing; \texttt{ever\_favorable} logged\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Integrity Gate, Completeness, and Five-State Semantics}
+Across the first $i$ scheduled slots with expected count $T_{\mathrm{exp}}$, the engineering gate tracks the running missingness fraction in Equation~\eqref{eq:missing-counter}:
+\begin{equation}
+q_i = \frac{M_i}{T_{\mathrm{exp}}}, \qquad M_i = \sum_{k=1}^{i} \ind\{O_k = 0 \text{ or } X_k = \varnothing\}.
+\label{eq:missing-counter}
+\end{equation}
+The gate rejects duplicated evidence identifiers, records with $R_t = 1$ or $A_t = 0$, and out-of-order event timestamps ($T_t^{\mathrm{evt}} < T_{\mathrm{prev}}^{\mathrm{evt}}$). The gate also rejects ingestion delays above $\Delta$ ($T_t^{\mathrm{ing}} - T_t^{\mathrm{evt}} > \Delta$) or missingness counts above $\mu T_{\mathrm{exp}}$ as tracked by Equation~\eqref{eq:missing-counter}. Once any integrity check triggers, the engine latches $\INTBREACH$ for all later status queries.
+
+When integrity holds, present favorable wealth $E_t^{\unsafe}$ and unfavorable wealth $E_t^{\safe}$ determine four nonabsorbing statistical states against $b_+ = 1/\alpha_+$ and $b_- = 1/\alpha_-$:
+\begin{equation}
+D_t = \begin{cases}
+\CONF, & E_t^{\unsafe} \ge b_+ \text{ and } E_t^{\safe} \ge b_-,\\
+\FAV, & E_t^{\unsafe} \ge b_+ \text{ and } E_t^{\safe} < b_-,\\
+\UNFAV, & E_t^{\safe} \ge b_- \text{ and } E_t^{\unsafe} < b_+,\\
+\INDET, & \text{otherwise}.
+\end{cases}
+\label{eq:decision-states}
+\end{equation}
+Malformed inputs rejected during admission return $\REJECT$ and leave wealth and prior persistent states unchanged, while integrity breaches latch $\INTBREACH$. Moreover, wealth can fall back below $b_+$ on later adverse slots. Any earlier $\FAV$ issuance recorded in Equation~\eqref{eq:ever-fav} therefore stays irreversible in lifetime risk accounting, even if the terminal state at $T$ later shifts to $\INDET$ or $\INTBREACH$.
+
+\section{Anytime-Valid Core and Business Composition}\label{sec:anytime}
+\subsection{Clean-Stream Supermartingales and Crossing Bounds}
+On an uncorrupted accepted stream $X_1, X_2, \dots \in [0,1]$ adapted to $(\F_t)$ with predictable stakes $\lambda_t^+, \lambda_t^- \in [0,1]$, define two nonnegative evidence processes initialized at $E_0^{\unsafe} = E_0^{\safe} = 1$:
+\begin{align}
+E_t^{\unsafe} &= \prod_{i=1}^{t} \bigl[1 + \lambda_i^+ (\tau_{\unsafe} - X_i)\bigr], \label{eq:wealth-fav}\\
+E_t^{\safe} &= \prod_{i=1}^{t} \bigl[1 + \lambda_i^- (X_i - \tau_{\safe})\bigr]. \label{eq:wealth-unfav}
+\end{align}
+Because $X_i \in [0,1]$ and $\lambda_i^+, \lambda_i^- \in [0,1]$, each factor is strictly positive on $(0,1)$: $1 + \lambda_i^+(\tau_{\unsafe} - X_i) \ge \tau_{\unsafe} > 0$ and $1 + \lambda_i^-(X_i - \tau_{\safe}) \ge 1 - \tau_{\safe} > 0$.
+
+\begin{theorem}[Lifetime false favorable certification]\label{thm:pass}
+Assume a clean unperturbed telemetry stream (\(X_t = Y_t\) with admission indicator \(m_t = 1\) for all \(t \ge 1\), i.e., \(\varepsilon=\mu=0\)) such that $X_t \in [0,1]$ satisfies $\EE[X_t \mid \F_{t-1}] \ge \tau_{\unsafe}$ almost surely for every step $t$, and each $\lambda_t^+ \in [0,1]$ is $\F_{t-1}$-measurable. Then $(E_t^{\unsafe})$ in Equation~\eqref{eq:wealth-fav} is a nonnegative supermartingale with $E_0^{\unsafe} = 1$, and for any $\alpha_+ \in (0,1)$,
+\begin{equation}
+\PP_{H_{\unsafe}}\!\left(\sup_{t \ge 0} E_t^{\unsafe} \ge \frac{1}{\alpha_+}\right) \le \alpha_+.
+\label{eq:ville-fav}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $W_t^+ = 1 + \lambda_t^+(\tau_{\unsafe} - X_t) > 0$. Predictability of $E_{t-1}^{\unsafe}$ and $\lambda_t^+$ gives $\EE[E_t^{\unsafe} \mid \F_{t-1}] = E_{t-1}^{\unsafe}[1 + \lambda_t^+(\tau_{\unsafe} - \EE[X_t \mid \F_{t-1}])] \le E_{t-1}^{\unsafe}$ under Equation~\eqref{eq:latent-unsafe}. Ville's maximal inequality for nonnegative supermartingales \cite{howard2021,ramdas2025} yields Equation~\eqref{eq:ville-fav}. Since $\{\exists t : D_t = \FAV\} \subseteq \{\sup_t E_t^{\unsafe} \ge 1/\alpha_+\}$, the lifetime false favorable rate is bounded by $\alpha_+$ at any stopping rule.
+\end{proof}
+
+\begin{theorem}[Lifetime false unfavorable certification]\label{thm:fail}
+Retaining the conditions of Theorem~\ref{thm:pass} with $\EE[X_t \mid \F_{t-1}] \le \tau_{\safe}$ replacing Equation~\eqref{eq:latent-unsafe}, $(E_t^{\safe})$ in Equation~\eqref{eq:wealth-unfav} is a nonnegative supermartingale and $\PP_{H_{\safe}}(\sup_{t\ge 0} E_t^{\safe} \ge 1/\alpha_-) \le \alpha_-$.
+\end{theorem}
+\begin{proof}
+Under $H_{\safe}$, $\EE[1 + \lambda_t^-(X_t - \tau_{\safe}) \mid \F_{t-1}] = 1 + \lambda_t^-(\EE[X_t \mid \F_{t-1}] - \tau_{\safe}) \le 1$, so $(E_t^{\safe})$ is a nonnegative supermartingale initialized at one and Ville's inequality applies directly.
+\end{proof}
+
+Under a stationary IID $\mathrm{Bernoulli}(p)$ stream with fixed stake $\lambda^+$, the one-step expected log-growth is governed by Equation~\eqref{eq:log-growth}:
+\begin{equation}
+g_+(p) = (1-p)\log(1 + \lambda^+ \tau_{\unsafe}) + p\log\bigl[1 + \lambda^+ (\tau_{\unsafe} - 1)\bigr].
+\label{eq:log-growth}
+\end{equation}
+Positive drift in Equation~\eqref{eq:log-growth} characterizes typical growth under safe generators without replacing finite-horizon distribution checks. Under an uninterrupted run of zero losses with $\tau_{\unsafe} = 0.20$, $\lambda^+ = 0.5$, and $\alpha_+ = 0.05$, each slot multiplies wealth by $1.10$, establishing the exact lower support point
+\begin{equation}
+t_0 = \left\lceil \frac{\log(1/0.05)}{\log(1.10)} \right\rceil = 32.
+\label{eq:min-crossing}
+\end{equation}
+
+\subsection{Preallocated Restarts and Business Predicate Composition}
+While one certificate permits unlimited visual inspections without spending additional alpha budget, silently resetting a certificate after unfavorable wealth moves changes the familywise error event. Preallocating a finite budget across certificates or leaf propositions preserves control under arbitrary dependence.
+
+\begin{proposition}[Finite preallocated restart accounting]\label{prop:restart}
+Suppose a fixed finite set of certificates $k = 1, \dots, K$ each satisfies Theorem~\ref{thm:pass} under the corresponding unsafe null with risk budget $\alpha_k$. Under arbitrary joint dependence among streams, the probability that at least one certificate ever issues $\FAV$ is at most $\sum_{k=1}^K \alpha_k$.
+\end{proposition}
+\begin{proof}
+Let $A_k$ denote the crossing event for certificate $k$. Theorem~\ref{thm:pass} gives $\PP(A_k) \le \alpha_k$, and a union bound yields $\PP(\bigcup_{k=1}^K A_k) \le \sum_{k=1}^K \PP(A_k) \le \sum_{k=1}^K \alpha_k$.
+\end{proof}
+
+Enterprise assertions often combine $m$ named leaf controls via a fixed Boolean $\mathrm{ALL}$ ($\bigwedge_{j=1}^m z_j$) or $\mathrm{ANY}$ ($\bigvee_{j=1}^m z_j$) predicate with leaf budgets obeying $\sum_{j=1}^m \alpha_j \le \alpha_B < 1$. Let $z \in \{0,1\}^m$ indicate whether each leaf lies in a favorable ($z_j=1$) or unsafe ($z_j=0$) regime. Under partial evidence, the $\mathrm{ALL}$ evaluator returns $\FAV$ only when every persistent leaf status is $\FAV$, returns $\UNFAV$ when any leaf status is $\UNFAV$, and holds $\INDET$ when favorable and unresolved leaves coexist. The $\mathrm{ANY}$ evaluator returns $\FAV$ once one leaf reaches $\FAV$, holds $\INDET$ until every leaf reaches $\UNFAV$, and propagates any persistent $\CONF$ state immediately. Rejected candidate updates ($\REJECT$) leave persistent leaf statuses unchanged without spending business risk budget.
+
+\begin{theorem}[Conservative false business certification bound]\label{thm:business}
+Consider a fixed $\mathrm{ALL}$ or $\mathrm{ANY}$ predicate $\phi$ on $m$ leaves with $\sum_{j=1}^m \alpha_j \le \alpha_B$. Fix any joint law and truth vector $z \in \{0,1\}^m$ with $\phi(z) = 0$ such that every false leaf ($z_j=0$) satisfies Theorem~\ref{thm:pass}. Then, without independence assumptions across leaves,
+\begin{equation}
+\PP\bigl\{\exists t : D_t^B = \FAV \mid z, \phi(z) = 0\bigr\} \le \sum_{j: z_j=0} \alpha_j \le \alpha_B.
+\label{eq:business-bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\phi_{\mathrm{ALL}}(z)=0$, at least one leaf has $z_j=0$, and issuing $D_t^B = \FAV$ requires every leaf (including each false leaf) to satisfy $D_{t,j} = \FAV$. For $\phi_{\mathrm{ANY}}(z)=0$, every leaf has $z_j=0$, and issuing $D_t^B = \FAV$ requires at least one false leaf to satisfy $D_{t,j} = \FAV$. In both cases the global event is contained in $\bigcup_{j: z_j=0} A_j$, so Theorem~\ref{thm:pass} and a union bound prove Equation~\eqref{eq:business-bound}.
+\end{proof}
+
+Algorithm~\ref{alg:leaf} details the executable admission guard and wealth update executed in the clean-stream leaf engine, matching Equation~\eqref{eq:decision-states} and Equations~\eqref{eq:wealth-fav}--\eqref{eq:wealth-unfav}.
+
+\begin{algorithm}[ht!]
+\caption{Clean-stream leaf admission and verdict update}\label{alg:leaf}
+\begin{algorithmic}[1]
+\Require Contract $\CP$, state $(E^{\unsafe}, E^{\safe}, D)$, accepted IDs $I$, prior event time $u$, candidate $(\iota, x, v)$ with $x \in [0,1]$
+\If{$\iota \in I$ or (time ordering enabled and $v < u$)}
+  \State \Return rejected update $\REJECT$; retain $(E^{\unsafe}, E^{\safe}, D)$
+\EndIf
+\State $E^{\unsafe} \gets E^{\unsafe}[1 + \lambda^+(\tau_{\unsafe} - x)]$
+\State $E^{\safe} \gets E^{\safe}[1 + \lambda^-(x - \tau_{\safe})]$
+\State Append $\iota$ to $I$; update $u \gets v$ if supplied
+\State Recompute $D$ via Equation~\eqref{eq:decision-states}
+\State \Return accepted update $(D, E^{\unsafe}, E^{\safe})$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Selective Omission Failure and the Pathwise Ambiguity Envelope}\label{sec:mnar}
+\subsection{Conditional Threshold Shift and Breakdown Under MNAR}
+In an imperfect channel with budgets $\mathcal{O} = (\varepsilon, \mu, \Delta, \eta)$, a natural heuristic comparator---implemented in the observability-adjusted certificate (AOCCA)---subtracts the combined distortion budget $\delta = \varepsilon + \mu$ from the unsafe threshold to define $m_u = \tau_{\unsafe} - \delta$ and updates wealth on each admitted observation $X_j$ via
+\begin{equation}
+G_j^+(m_u) = 1 + \lambda_+(X_j - m_u), \qquad E_n^+(m_u) = \prod_{j=1}^n G_j^+(m_u),
+\label{eq:shifted-wealth}
+\end{equation}
+using negative stake $\lambda_+ = -0.5$ (so $1 + \lambda_+(X_j - m_u) = 1 + 0.5(m_u - X_j) > 0$). By direct analogy to Theorem~\ref{thm:pass}, if the admitted stream directly satisfies $\EE[X_j \mid \mathcal{G}_{j-1}] \ge m_u$, time-uniform control follows.
+
+\begin{theorem}[Conditional time-uniform control on admitted stream]\label{thm:obs-conditional}
+Let $(X_j, \mathcal{G}_j)_{j\ge 1}$ be an adapted admitted stream with $X_j \in [0,1]$, fixed $m_u \in (0,1)$, and predictable $\lambda_j \in [-1/(1-m_u), 0]$. Under every admitted-stream distribution satisfying $\EE[X_j \mid \mathcal{G}_{j-1}] \ge m_u$ for all $j$, $E_n^+ = \prod_{j=1}^n [1 + \lambda_j(X_j - m_u)]$ is a nonnegative supermartingale and $\PP\{\sup_{n \ge 0} E_n^+ \ge 1/\alpha_+\} \le \alpha_+$.
+\end{theorem}
+\begin{proof}
+Each multiplier is nonnegative and $\mathcal{G}_j$-measurable, and $\EE[1 + \lambda_j(X_j - m_u) \mid \mathcal{G}_{j-1}] = 1 + \lambda_j(\EE[X_j \mid \mathcal{G}_{j-1}] - m_u) \le 1$ because $\lambda_j \le 0$. Ville's inequality completes the proof.
+\end{proof}
+
+However, a horizon-wide bound $|S_T|/T \le \varepsilon + \mu$ on corrupted or omitted slots does not imply the per-step conditional inequality $\EE[X_j \mid \mathcal{G}_{j-1}] \ge m_u$ when omissions depend on latent outcomes. Proposition~\ref{prop:mnar-counterexample} constructs an explicit finite failure demonstrating this gap.
+
+\begin{proposition}[Finite-budget selective omission breaks scalar threshold shift]\label{prop:mnar-counterexample}
+Consider horizon $T=200$, IID latent losses $Y_i \sim \mathrm{Bernoulli}(0.20)$, $\tau_{\unsafe}=0.20$, $\alpha_+=0.05$, $\lambda^+=0.5$, $\varepsilon=0$, and $\mu=0.05$ ($m_u = 0.15$). There exists an observation channel that hides at most $10$ of the $200$ scheduled events (honoring $M_i / T \le 0.05$ at all steps) and emits valid missing-event objects, yet induces an ever-issued $\FAV$ verdict from Equation~\eqref{eq:shifted-wealth} with probability at least
+\begin{equation}
+\sum_{k=0}^{10} \binom{52}{k} (0.20)^k (0.80)^{52-k} = 0.527768225\dots > \alpha_+.
+\label{eq:mnar-counterprob}
+\end{equation}
+\end{proposition}
+\begin{proof}
+At each slot $i$, suppress $Y_i=1$ while fewer than $10$ slots have been suppressed, and admit all other slots. The running omission count never exceeds $10$, satisfying $q_i \le 10/200 = 0.05$ everywhere while keeping $\EE[Y_i \mid Y_{1:i-1}] = 0.20$. Let $K = \sum_{i=1}^{52} Y_i \sim \mathrm{Binomial}(52, 0.20)$. On $\{K \le 10\}$, all positive losses in slots $1..52$ are hidden, leaving at least $52 - K \ge 42$ admitted zeros. Each admitted zero multiplies wealth in Equation~\eqref{eq:shifted-wealth} by $1 + 0.5(0.15 - 0) = 1.075$, while omitted slots leave wealth unchanged. By slot $52$, favorable wealth reaches at least $(1.075)^{42} = 20.852373\dots > 1/0.05 = 20$, triggering $\FAV$ with probability at least Equation~\eqref{eq:mnar-counterprob}.
+\end{proof}
+
+Before analyzing the remedy, Figure~\ref{fig:mnar} visualizes both the deterministic wealth trajectory on $\{K=10\}$ and the resulting divergence between analytic lower bounds and empirical MNAR crossing rates.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2.pdf}
+\caption{Selective omission counterexample (Proposition~\ref{prop:mnar-counterexample}) and empirical targeted MNAR rates. (a) Deterministic wealth trajectory on the event $\{K = 10\}$ in slots $1..52$ ($T=200$, $\tau_{\unsafe}=0.20$, $\alpha_+=0.05$, $\lambda=0.5$, $\mu=0.05$): omitting the first ten $Y_t=1$ events leaves $42$ admitted zeros that propel shifted AOCCA ($m_u=0.15$) to $1.075^{42} = 20.85 > 1/\alpha_+ = 20$, whereas the exact envelope penalizes known missing slots to $\underline{M}_{52} = 0.331 \ll 20$. (b) Analytic Binomial lower bound ($52.78\%$) compared with targeted host empirical ever-issued false favorable rates ($R=2{,}000$ trajectories, $95\%$ Wilson intervals): exact envelope $4.05\%$ versus shifted AOCCA $56.65\%$ and unadjusted N01 $86.85\%$.}
+\label{fig:mnar}
+\end{figure*}
+
+\subsection{Pathwise Ambiguity Envelope and Closed-Form Reduction}
+Rather than guessing a scalar threshold reduction, a sound certificate lists all scheduled slots $\{1,\dots,t\}$ via a trusted schedule. The schedule splits those slots into accepted numeric observations $I_t$ (with reported values $x_i \in [0,1]$) and known missing slots $J_t = \{1,\dots,t\}\setminus I_t$. Fix stake $\lambda \in (0, 1/(1-\tau_{\unsafe}))$ prior to monitoring, set $g(y) = 1 + \lambda(\tau_{\unsafe} - y) > 0$, and define the latent reference wealth $M_t(Y) = \prod_{i=1}^t g(Y_i)$. Given a declared cap $c_t$ on corrupted accepted slots in $I_t$, define the compatible latent-path set
+\begin{equation}
+\mathcal{U}_t = \left\{ y \in [0,1]^t : \sum_{i \in I_t} \ind\{y_i \ne x_i\} \le c_t \right\},
+\label{eq:ambiguity-set}
+\end{equation}
+where every omitted coordinate $i \in J_t$ stays unrestricted across $[0,1]$. The pathwise least-favorable wealth is
+\begin{equation}
+\underline{M}_t = \inf_{y \in \mathcal{U}_t} \prod_{i=1}^t \bigl[1 + \lambda(\tau_{\unsafe} - y_i)\bigr].
+\label{eq:envelope-def}
+\end{equation}
+Because $\underline{M}_t$ takes a worst-case infimum over past uncertainty, $\underline{M}_t$ need not form a supermartingale. Instead, pathwise domination by $M_t(Y)$ gives the time-uniform bound.
+
+\begin{theorem}[Time-uniform control under arbitrary selective omission]\label{thm:mnar-envelope}
+Suppose Equation~\eqref{eq:latent-unsafe} holds, $\lambda \in (0, 1/(1-\tau_{\unsafe}))$, and the observation contract yields nonempty measurable sets $\mathcal{U}_t$ using information up to time $t$. Define the contract-coverage event $\mathcal{C} = \bigcap_{t\ge 0} \{Y_{1:t} \in \mathcal{U}_t\}$. If $\PP(\mathcal{C}) \ge 1 - \eta_{\mathcal{C}}$ for a predefined $\eta_{\mathcal{C}} \in [0,1]$, any policy issuing $\FAV$ only when integrity checks accept and $\underline{M}_t \ge 1/\alpha_+$ satisfies
+\begin{equation}
+\PP_{H_{\unsafe}}\!\left\{\exists t \ge 1 : \text{favorable certification is issued}\right\} \le \alpha_+ + \eta_{\mathcal{C}}.
+\label{eq:envelope-bound}
+\end{equation}
+No missing-at-random, independence, or nonanticipating omission assumption is required.
+\end{theorem}
+\begin{proof}
+Under Equation~\eqref{eq:latent-unsafe}, $\EE[M_t(Y) \mid \F_{t-1}] = M_{t-1}(Y)\bigl(1 + \lambda[\tau_{\unsafe} - \EE(Y_t \mid \F_{t-1})]\bigr) \le M_{t-1}(Y)$, so $(M_t(Y))$ is a nonnegative supermartingale with $M_0(Y) = 1$. Ville's inequality gives $\PP\{\sup_{t\ge 0} M_t(Y) \ge 1/\alpha_+\} \le \alpha_+$. On the event $\mathcal{C}$, $Y_{1:t} \in \mathcal{U}_t$ at every slot $t$, so Equation~\eqref{eq:envelope-def} implies $\underline{M}_t \le M_t(Y)$ simultaneously for all $t$. Consequently, the crossing event $\{\exists t : \underline{M}_t \ge 1/\alpha_+\}$ is contained in $\{\sup_{t\ge 0} M_t(Y) \ge 1/\alpha_+\} \cup \mathcal{C}^c$. A union bound yields Equation~\eqref{eq:envelope-bound}.
+\end{proof}
+
+Exhaustive optimization over $\mathcal{U}_t$ is unnecessary because $g(y)$ is strictly decreasing in $y$. Let $m_t = |J_t|$, $k_t = \min\{c_t, |I_t|\}$, and $r_i = g(1)/g(x_i) \in (0,1]$ for $i \in I_t$, with order statistics $r_{(1)} \le \dots \le r_{(|I_t|)}$.
+
+\begin{proposition}[Closed-form computable envelope]\label{prop:mnar-closed-form}
+For $\mathcal{U}_t$ in Equation~\eqref{eq:ambiguity-set}, the exact infimum in Equation~\eqref{eq:envelope-def} equals
+\begin{equation}
+\underline{M}_t = g(1)^{m_t} \left( \prod_{i \in I_t} g(x_i) \right) \left( \prod_{j=1}^{k_t} r_{(j)} \right),
+\label{eq:closed-form}
+\end{equation}
+with empty products equal to one. Prefix evaluation in log-wealth space requires $O(t\log t)$ time and $O(t)$ memory via ratio sorting, avoiding floating-point underflow.
+\end{proposition}
+\begin{proof}
+Because $g(y)$ decreases in $y$, every omitted slot $i \in J_t$ minimizes the slot factor at $y_i = 1$, contributing $g(1)^{m_t}$. Each corrupted slot among $I_t$ likewise minimizes the slot factor at $y_i = 1$, multiplying the uncorrupted product $\prod_{i\in I_t} g(x_i)$ by $r_i = g(1)/g(x_i) \le 1$. Choosing the $k_t$ smallest ratios minimizes the product over at most $c_t$ corrupted positions. Taking logarithms turns products into sums.
+\end{proof}
+
+On the counterexample prefix $\{K=10\}$ in Proposition~\ref{prop:mnar-counterexample}, Equation~\eqref{eq:closed-form} yields $\underline{M}_{52} = 0.60^{10} \times 1.10^{42} \approx 0.3311 \ll 20$, avoiding false certification. Notice also that for streaming updates, maintaining sorted penalties with \texttt{bisect.insort} incurs $O(T^2)$ worst-case list-shift cost over horizon $T$ despite $O(t\log t)$ batch complexity.
+
+\subsection{When Scalar Threshold Shifts Remain Valid}
+Scalar threshold shifting is not universally invalid; rather, that rule requires a stronger per-event conditional channel restriction rather than a horizon-wide budget.
+
+\begin{lemma}[Accepted-loss transfer under conditional channel rates]\label{lem:mnar-conditional-channel}
+Suppose the observation channel at slot $t$ uses no future latent information, Equation~\eqref{eq:latent-unsafe} holds, uncorrupted admitted records satisfy $X_t = Y_t$, and for all $t$ and past histories,
+\begin{align}
+q_t &= \PP(O_t = 0 \mid \F_{t-1}) \le \mu, \nonumber\\
+\PP(O_t = 1, C_t^{\mathrm{corr}} = 1 \mid \F_{t-1}) &\le \varepsilon,
+\label{eq:cond-channel}
+\end{align}
+with $\varepsilon + \mu < \tau_{\unsafe}$. Then every admitted numeric loss satisfies $\EE[X_t \mid \F_{t-1}, O_t = 1] \ge (\tau_{\unsafe} - q_t - \varepsilon)/(1 - q_t) \ge \tau_{\unsafe} - \mu - \varepsilon$.
+\end{lemma}
+\begin{proof}
+Because $Y_t, X_t \in [0,1]$ and $X_t = Y_t$ outside omission or corruption, Equation~\eqref{eq:cond-channel} implies $\EE[O_t X_t \mid \F_{t-1}] \ge \EE[Y_t \mid \F_{t-1}] - q_t - \varepsilon \ge \tau_{\unsafe} - q_t - \varepsilon$. Dividing by $1 - q_t > 0$ and minimizing the nonincreasing map $q \mapsto (\tau_{\unsafe} - \varepsilon - q)/(1 - q)$ on $[0,\mu]$ gives $(\tau_{\unsafe} - \varepsilon - \mu)/(1-\mu) \ge \tau_{\unsafe} - \mu - \varepsilon$. Nonanticipation preserves the lower bound along the admitted subsequence, engaging Theorem~\ref{thm:obs-conditional}.
+\end{proof}
+
+An overview of exact theorem scope and asymmetry across evaluated procedures appears in Table~\ref{tab:proof-boundaries}. On the unfavorable side, the baseline shifted rule clamps $m_s = \min\{\tau_{\safe} + \delta, m_u - 10^{-6}\}$, breaking symmetric robust coverage when $\tau_{\safe} + \delta \ge m_u$. Likewise, the unfavorable branch of \texttt{ExactEnvelope} serves strictly as an empirical diagnostic without a symmetric proof claim.
+
+\begin{table}[ht!]
+\caption{Proof scope and observability boundaries of compared procedures.}
+\label{tab:proof-boundaries}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.31\columnwidth}>{\raggedright\arraybackslash}p{0.36\columnwidth}@{}}
+\toprule
+Procedure & Validated Conditional Hypothesis & Missingness / Integrity Coverage\\
+\midrule
+Pointwise Wald & Fixed-time asymptotic normal & No anytime-valid or observation bound\\
+Unadjusted E-process & Accepted-stream $\EE[X_j \mid \mathcal{G}_{j-1}] \ge \tau_{\unsafe}$ & Vulnerable to selective omission and corruption\\
+Huber Betting \cite{wangramdas2023} & IID total-variation corruption $\varepsilon$ & No missing-slot or replay/delay protection\\
+Huber + Integrity Gate & Huber null + metadata gate & Latches replay/delay; no omission bias fix\\
+Shifted AOCCA & Per-step conditional channel rates (Lemma~\ref{lem:mnar-conditional-channel}) & Fails arbitrary MNAR (Proposition~\ref{prop:mnar-counterexample})\\
+Exact Pathwise Envelope & Latent null $H_{\unsafe}$ + contract event $\mathcal{C}$ (Theorem~\ref{thm:mnar-envelope}) & Arbitrary MNAR on trusted slots; $\eta_{\mathcal{C}}$ external; $\UNFAV$ branch diagnostic\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Design and Evaluation Populations}\label{sec:design}
+\subsection{Four Nonpooled Empirical Campaigns}
+Three synthetic campaigns and one public-stream campaign separate optional stopping, ordinary channel stress, theorem-matched selective omission, and bursty public telemetry without pooling distinct populations. All campaigns share fixed contract parameters: $\tau_{\unsafe}=0.20$, $\tau_{\safe}=0.05$, $\alpha_+ = \alpha_- = 0.05$, $\lambda^+ = \lambda^- = 0.5$, and maximum delay $\Delta = 2.0\text{ s}$. Campaign 1 (N01 optional-stopping calibration) evaluates $R = 2{,}000$ independent IID Bernoulli streams of horizon $T = 1{,}000$ (host unsafe seed base $20261030$, safe seed base $20271030$). That campaign compares the anytime e-process against repeated pointwise Wald ($n \ge 20$, $z_{0.95}=1.6448536$, variance floor $10^{-15}$), fixed-horizon terminal Wald ($n=1{,}000$), and a simple-null likelihood-ratio martingale ($p_0=0.20, p_1=0.05$). Campaign 2 (N02 observational stress) tests $R = 2{,}000$ trajectories of horizon $T = 200$ (seed base $20261031$) across unadjusted N01, integrity-only, Huber betting, serial Huber + integrity, shifted AOCCA, and repeated Wald. Six interventions are tested: clean, $5\%$ adverse-loss corruption, $5\%$ adverse-loss omission, combined $5\%+5\%$, late replay violation, and late delay violation. Campaign 3 (targeted N02 MNAR evaluation) runs $R = 2{,}000$ host trajectories ($140{,}000$ method--trajectory records, seed base $20261101$) of horizon $T = 200$ across unsafe ($p=0.20$) and strongly safe ($p=0.025$) populations. This campaign compares the closed-form exact envelope (Equation~\eqref{eq:closed-form}) against unadjusted N01, N01 with missing slots imputed to loss $1$, shifted AOCCA, Huber betting, serial Huber, and Huber with missing slots imputed to loss $1$. Five interventions apply: clean, $5\%$ missingness, $5\%$ corruption, combined $5\%+5\%$, and targeted suppression of the first $10$ adverse events ($Y_t = 1$). Campaign 4 (public security telemetry MNAR streams) tests chronological operational logs from seven Loghub hosts: \texttt{OpenSSH\_2k}, \texttt{Linux\_2k}, \texttt{Apache\_2k}, \texttt{BGL\_2k}, \texttt{Windows\_2k}, \texttt{HDFS\_2k}, and \texttt{Proxifier\_2k}. With $2{,}000$ events per host ($14{,}000$ events total), the logs split into $70$ disjoint $200$-slot windows ($40$ unsafe with mean loss $\ge 0.20$, $18$ safe with mean loss $\le 0.05$, and $12$ indifference). The public campaign also evaluates the NSL-KDD \texttt{KDDTest+} intrusion stream ($22{,}544$ records split into $112$ disjoint $200$-slot unsafe windows, $0$ safe, $0$ indifference), plus the seven full $2{,}000$-slot Loghub chronological streams ($4$ unsafe, $1$ safe, $2$ indifference). All seven procedures run across clean, $5\%$ missingness, $5\%$ adverse-loss concealment, combined $5\%+5\%$, and targeted first-high-loss MNAR omission at $\mu = 0.05$ and $\mu = 0.10$ (seed base $20261208$).
+
+\subsection{Statistical Unit, Endpoints, and Repeatability Tiers}
+The independent statistical unit is a complete seeded trajectory, never a single time slot or a pooled method row. Primary unsafe inference measures lifetime ever-issued favorable frequency $\widehat{R}_+$ (Equation~\eqref{eq:ever-fav}), separating historical issuance from terminal status at $t=T$ after late integrity overrides. Single-arm proportions report two-sided $95\%$ Wilson score intervals. Campaign 3 also reports $1{,}000$-resample trajectory-level paired bootstrap intervals for the exact-minus-shifted contrast (exploratory per cell, without multiplicity adjustment).
+
+Across campaigns, local Docker executions ($R_D = 500$) and the Azure ACI container run ($R_A = 500$ in N01) reuse the initial 500 seeded trajectories of their matching 2,000-stream host runs. Those executions check deterministic cross-host repeatability on identical streams and are never pooled into $2{,}500$ or $3{,}000$ denominators.
+
+\section{Empirical Results and Trade-Off Analysis}\label{sec:results}
+\subsection{Optional-Stopping Control and Targeted MNAR Protection}
+Unsafe-boundary ever-issued false favorable rates and $95\%$ Wilson intervals for Campaigns 1 and 3 appear in Figure~\ref{fig:wilson}. Results in Table~\ref{tab:unsafe-targeted} cover all six distinct method families across the five targeted conditions of Campaign 3 (Huber and serial Huber produce identical counts on all non-integrity cells).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3.pdf}
+\caption{Unsafe-boundary ever-issued false favorable rates ($p=\tau_{\unsafe}=0.20$, $\alpha_+=0.05$, $R=2{,}000$ independent seeded trajectories per cell, two-sided $95\%$ Wilson intervals). (a) Optional-stopping calibration (N01, $T=1{,}000$): the anytime e-process records $3.05\%$ ($[2.38, 3.90]\%$) versus $44.90\%$ for repeated pointwise Wald inspection, $5.35\%$ for fixed-horizon Wald, and $5.40\%$ for the simple-null likelihood ratio. (b) Targeted observability interventions (N02, $T=200$): the exact envelope stays below or near $5\%$ across all five cells ($0.75\%$ combined $5\%+5\%$, $4.05\%$ under missingness and high-loss MNAR), while shifted AOCCA fails under targeted MNAR ($56.65\%$).}
+\label{fig:wilson}
+\end{figure*}
+
+In Campaign 1 ($R=2{,}000, T=1{,}000$), the anytime e-process emits false favorable decisions in $61/2{,}000$ streams ($3.05\%$, Wilson $95\%$ interval $[2.38, 3.90]\%$). The conditional stopping median is $64$, well above the theoretical minimum $t_0=32$ in Equation~\eqref{eq:min-crossing}. Repeated pointwise Wald inspection raises false favorable decisions to $898/2{,}000$ ($44.90\%$, $[42.73, 47.09]\%$, median $43$). Running that same normal bound once at $T=1{,}000$ gives $107/2{,}000$ ($5.35\%$, $[4.45, 6.42]\%$), separating repeated inspection from normal approximation. The simple-null likelihood ratio records $108/2{,}000$ ($5.40\%$, $[4.49, 6.48]\%$, median $27$), consistent with the $5\%$ theoretical bound.
+
+\begin{table*}[ht!]
+\caption{Targeted host campaign (Campaign 3): ever-issued false favorable counts and percentages at $p=\tau_{\unsafe}=0.20$ ($R=2{,}000$, $T=200$).}
+\label{tab:unsafe-targeted}
+\centering\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Condition & Unadjusted N01 & N01 + Loss-1 & Shifted AOCCA & Huber / Serial & Huber + Loss-1 & Exact Envelope\\
+\midrule
+Clean & 62 (3.10\%) & 62 (3.10\%) & 62 (3.10\%) & 62 (3.10\%) & 62 (3.10\%) & 62 (3.10\%)\\
+Missing 5\% & 468 (23.40\%) & 62 (3.10\%) & 64 (3.20\%) & 468 (23.40\%) & 62 (3.10\%) & 81 (4.05\%)\\
+Corrupt 5\% & 594 (29.70\%) & 594 (29.70\%) & 104 (5.20\%) & 104 (5.20\%) & 104 (5.20\%) & 15 (0.75\%)\\
+Both 5\% & 1537 (76.85\%) & 594 (29.70\%) & 105 (5.25\%) & 876 (43.80\%) & 104 (5.20\%) & 15 (0.75\%)\\
+MNAR (10 slots) & 1737 (86.85\%) & 62 (3.10\%) & 1133 (56.65\%) & 1737 (86.85\%) & 62 (3.10\%) & 81 (4.05\%)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+As shown in Table~\ref{tab:unsafe-targeted} and Figure~\ref{fig:wilson}(b), the empirical results match the theoretical separation in Section~\ref{sec:mnar}. Under clean observation, every procedure matches N01 identically ($62/2{,}000 = 3.10\%$). Under targeted omission of the first 10 high-loss events, shifted AOCCA fails in $1{,}133/2{,}000$ trajectories ($56.65\%$, $[54.47, 58.81]\%$), and unadjusted N01 and Huber fail in $1{,}737/2{,}000$ ($86.85\%$, $[85.30, 88.26]\%$). Over those same streams, the exact envelope holds $81/2{,}000$ ($4.05\%$, $[3.27, 5.01]\%$). Under combined $5\%$ corruption and $5\%$ missingness, the exact envelope reaches $15/2{,}000$ ($0.75\%$, $[0.46, 1.23]\%$). That outperforms shifted AOCCA ($105/2{,}000 = 5.25\%$, $[4.36, 6.32]\%$), Huber with worst-loss imputation ($104/2{,}000 = 5.20\%$), ordinary/serial Huber ($876/2{,}000 = 43.80\%$), and unadjusted N01 ($1{,}537/2{,}000 = 76.85\%$).
+
+\subsection{Paired Trajectory Contrasts and Honest Non-Dominance}
+Paired trajectory-level contrasts from Campaign 3 and descriptive group-rate excess from Campaign 2 are shown in Figure~\ref{fig:effects}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig4.pdf}
+\caption{Effect-size decomposition across observability interventions ($R=2{,}000$ host trajectories per cell, $T=200$, $p=0.20$). (a) Targeted paired trajectory-level contrasts (exact envelope minus shifted AOCCA, $1{,}000$ trajectory bootstrap resamples, exploratory unadjusted $95\%$ intervals): exact envelope reduces false favorable issuance by $-52.60$ percentage points under high-loss MNAR and $-4.50$ pp under combined attack, while showing a $+0.85$ pp reversal under pure missingness due to two-sided conflict-state arbitration. (b) Descriptive group-rate excess over shifted AOCCA illustrating the added protection of explicit coverage correction over Huber and unadjusted baselines.}
+\label{fig:effects}
+\end{figure*}
+
+On matched trajectories, the exact envelope reduces lifetime false favorable certification by $-52.60$ percentage points ($95\%$ trajectory bootstrap $[-54.90, -50.50]\text{ pp}$) under targeted MNAR omission. Reductions reach $-4.50\text{ pp}$ ($[-5.45, -3.60]\text{ pp}$) under combined corruption and missingness, and $-4.45\text{ pp}$ ($[-5.30, -3.50]\text{ pp}$) under corruption alone. In Campaign 2 (N02 observational stress, $R=2{,}000$), Huber and serial Huber match AOCCA under pure corruption ($105/2{,}000 = 5.25\%$, $0.00\text{ pp}$ excess). However, both degrade under pure missingness ($464/2{,}000 = 23.20\%$ vs. $65/2{,}000 = 3.25\%$, $+19.95\text{ pp}$) and combined attack ($878/2{,}000 = 43.90\%$ vs. $107/2{,}000 = 5.35\%$, $+38.55\text{ pp}$).
+
+A clear non-dominance case also appears in Figure~\ref{fig:effects}(a). Under pure $5\%$ missingness, the exact envelope emits slightly more $\FAV$ verdicts than shifted AOCCA ($81/2{,}000 = 4.05\%$ vs. $64/2{,}000 = 3.20\%$, paired difference $+0.85\text{ pp}$, $[+0.15, +1.50]\text{ pp}$) and N01/Huber with loss-1 imputation ($62/2{,}000 = 3.10\%$). Inspecting the trajectory records traces this gap to two-sided $\CONF$ arbitration rather than weaker favorable wealth. When $\varepsilon = 0$, the exact envelope and loss-1 imputation compute the exact same favorable wealth (for example, $\approx 20.183$ at host seed $20261108$, slot $146$). Loss-1 imputation crosses the unfavorable boundary at the same step and emits $\CONF$, whereas the exact envelope's diagnostic unfavorable wealth ($5.394$) stays below $20$ and emits $\FAV$.
+
+\subsection{Safe-Side Delay Cost, Abstention, and Runtime}
+Protecting against worst-case channel ambiguity carries a measurable sample-delay and abstention cost. The N01 risk--delay trade-off and the safe-side first-favorable ECDF from Campaign 3 are paired in Figure~\ref{fig:tradeoff}, and Table~\ref{tab:safe} reports safe-side crossing medians across both campaigns.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig5.pdf}
+\caption{Risk--delay trade-off and safe-side first-favorable cumulative distribution ($p=0.025$ safe population). (a) Optional-stopping calibration ($R=2{,}000$, $T=1{,}000$): unsafe-boundary false favorable rate with $95\%$ Wilson intervals versus safe-scenario median first favorable event index (log horizontal scale). (b) Targeted safe-side empirical cumulative distribution function under combined $5\%$ corruption and $5\%$ missingness ($R=2{,}000$, $T=200$, extracted unsmoothed from the trajectory records): all three procedures reach $100\%$ favorable issuance by slot $200$, with exact-envelope conservatism adding $34$ scheduled events in median delay relative to shifted AOCCA ($96$ versus $62$ slots).}
+\label{fig:tradeoff}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Safe-scenario ($p=0.025$) first-favorable stopping times across N01 ($T=1{,}000$) and targeted N02 ($T=200$); all arms reached $2{,}000/2{,}000$ crossings.}
+\label{tab:safe}
+\centering\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Campaign & Method / Condition & Crossings & Median $t$ & Mean / p90 $t$\\
+\midrule
+N01 ($T=1{,}000$) & Anytime E-process & 2,000 & 38 & mean 37.78\\
+N01 ($T=1{,}000$) & Repeated Wald & 2,000 & 20 & mean 20.36\\
+N01 ($T=1{,}000$) & Fixed-horizon Wald & 2,000 & 1,000 & mean 1,000\\
+N01 ($T=1{,}000$) & Likelihood Ratio & 2,000 & 18 & mean 23.18\\
+\midrule
+Targeted N02 & Clean (all 7 arms) & 2,000 & 38 & p90 = 45\\
+Targeted N02 & Missing 5\% (Shifted / Exact) & 2,000 & 43 / 38 & p90 = 44 / 45\\
+Targeted N02 & Corrupt 5\% (Shifted / Exact) & 2,000 & 42 / 96 & p90 = 42 / 96\\
+Targeted N02 & Combined 5\%+5\% (Huber+1 / Shifted / Exact) & 2,000 & 42 / 62 / 96 & p90 = 42 / 62 / 96\\
+Targeted N02 & MNAR 10-slot (Shifted / Exact) & 2,000 & 43 / 38 & p90 = 44 / 45\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On the strongly safe population ($p=0.025$), every tested procedure certifies all $2{,}000/2{,}000$ trajectories within the horizon. Under combined $5\%$ corruption and $5\%$ missingness, however, guaranteeing worst-case admissibility pushes the exact envelope's median first certification to $96$ scheduled slots, versus $62$ for shifted AOCCA and $42$ for Huber with loss-1 imputation (a $+34$-slot delay cost). At the unsafe boundary ($p=0.20$) under the combined attack, conservatism shows up as high abstention: terminal $\INDET$ occurs on $1{,}887/2{,}000$ ($94.35\%$) trajectories for the exact envelope and $1{,}863/2{,}000$ ($93.15\%$) for shifted AOCCA. In Campaign 1, local wall-clock runtime for $2{,}000$ unsafe streams was $22.18\text{ s}$ for the typed certificate (versus $0.456\text{ s}$ for repeated Wald). That gap reflects longer non-crossing streams and $O(T^2)$ linear duplicate-ID checks rather than matched per-step math cost.
+
+\subsection{Integrity Audit and Cross-Environment Repeatability}
+The deterministic integrity audit checked four contract branches. First, (1) late replay injection after an earlier $\FAV$ keeps the historical favorable flag at $1$ even after latching $\INTBREACH$. Second, (2) late delay violation shows the same irreversibility, fixing the Campaign 2 terminal-breach reporting bias (0/2,000 terminal favorable after replay/delay). Third, (3) missingness above $\mu T_{\mathrm{exp}}$ fails closed into $\INTBREACH$. Fourth, (4) unenumerated silent slot disappearance is explicitly flagged outside contract coverage. Cross-environment repeatability across host, container, and cloud runs appears in Figure~\ref{fig:repeatability} and Table~\ref{tab:repeatability}, without pooling sample denominators.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig6.pdf}
+\caption{Cross-environment deterministic repeatability across host, container, and cloud executions (seed-matched subsets, never pooled into larger statistical denominators). (a) N01 calibration unsafe-boundary rates comparing Host ($R=2{,}000$) against seed-matched Docker ($R=500$) and Azure ACI ($R=500$), which produce identical counts ($2.00\%$ e-process, $42.60\%$ repeated Wald). (b) Targeted N02 unsafe-boundary rates comparing Host ($R=2{,}000$) against seed-matched Docker ($R=500$, all $35{,}000$ categorical outcomes identical on shared inputs).}
+\label{fig:repeatability}
+\end{figure*}
+
+As shown in Figure~\ref{fig:repeatability} and Table~\ref{tab:repeatability}, matched seeds reproduce identically across execution hosts. In Campaign 1, Docker ($R=500$) and Azure ACI ($R=500$) match identically on the shared initial 500 seeds ($10/500 = 2.00\%$ e-process vs. $213/500 = 42.60\%$ repeated Wald). In Campaign 3, Docker processes 500 overlapping trajectories per cell ($35{,}000$ rows), matching host outcomes identically ($0.80\%$ vs. $4.80\%$ combined, $3.40\%$ vs. $55.00\%$ targeted MNAR).
+
+\begin{table*}[ht!]
+\caption{Cross-environment repeatability across Host ($R=2{,}000$) and seed-matched Docker / Azure ACI ($R=500$; never pooled).}
+\label{tab:repeatability}
+\centering\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Campaign & Condition / Method & Host ($R=2{,}000$) & Docker ($R=500$) & Azure ACI ($R=500$)\\
+\midrule
+N01 & Anytime E-process & 61 (3.05\%) & 10 (2.00\%) & 10 (2.00\%)\\
+N01 & Repeated Wald & 898 (44.90\%) & 213 (42.60\%) & 213 (42.60\%)\\
+N01 & Fixed-horizon Wald & 107 (5.35\%) & 25 (5.00\%) & 25 (5.00\%)\\
+N01 & Likelihood Ratio & 108 (5.40\%) & 16 (3.20\%) & 16 (3.20\%)\\
+\midrule
+N02 Targeted & Clean (Exact / Shifted) & 3.10\% / 3.10\% & 2.40\% / 2.40\% & ---\\
+N02 Targeted & Missing 5\% (Exact / Shifted) & 4.05\% / 3.20\% & 3.40\% / 2.40\% & ---\\
+N02 Targeted & Corrupt 5\% (Exact / Shifted) & 0.75\% / 5.20\% & 0.80\% / 4.60\% & ---\\
+N02 Targeted & Both 5\% (Exact / Shifted) & 0.75\% / 5.25\% & 0.80\% / 4.80\% & ---\\
+N02 Targeted & MNAR 10-slot (Exact / Shifted) & 4.05\% / 56.65\% & 3.40\% / 55.00\% & ---\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Public Security Telemetry Validation and Regime-Switching Boundary}
+To test the pathwise envelope on nonstationary, autocorrelated real security streams without pooling synthetic populations, Campaign 4 evaluates Loghub host logs and NSL-KDD network flows under controlled omission and corruption. Across the seven Loghub streams, lag-1 autocorrelation spans $-0.3404$ (\texttt{OpenSSH\_2k}, adverse rate $0.6175$) to $+0.6611$ (\texttt{BGL\_2k}, adverse rate $0.0715$) and $+0.6332$ (\texttt{Linux\_2k}, adverse rate $0.2700$), whereas \texttt{NSL\_KDD\_TestPlus} exhibits adverse rate $0.5692$ with lag-1 autocorrelation $-0.0082$. Window-level unsafe false favorable counts and safe-side median detection steps appear in Table~\ref{tab:public-telemetry} and Figure~\ref{fig:public-telemetry}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.96\textwidth]{fig7.pdf}
+\caption{Public security telemetry MNAR validation on Loghub operational logs ($70$ disjoint $200$-slot windows across $7$ hosts, kept nonpooled from synthetic campaigns). (a) Unsafe-window ($n=40$) ever-issued false favorable rates with $95\%$ Wilson intervals: Exact Envelope remains at $0.00\%$--$5.00\%$ across all six regimes, isolating two regime-switching burst windows present even in clean logs, whereas $10\%$ high-loss MNAR drives unadjusted N01 and Huber to $42.50\%$ ($17/40$) and shifted AOCCA to $10.00\%$ ($4/40$). (b) Loghub safe-window ($n=18$) median crossing steps: all procedures detect $18/18$ safe windows, with Exact Envelope trading longer median delay under $5\%$ corruption ($96$ vs.\ $42$) and combined stress ($134$ vs.\ $65$ shifted AOCCA).}
+\label{fig:public-telemetry}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Campaign 4 nonpooled public telemetry validation: Loghub ($n=40$ unsafe, $n=18$ safe $200$-slot windows) and NSL-KDD ($n=112$ unsafe windows).}
+\label{tab:public-telemetry}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Condition & \multicolumn{4}{c}{Loghub Unsafe ($n=40$) False Favorable} & \multicolumn{2}{c}{Loghub Safe ($n=18$) Med.\ $t$} & NSL-KDD ($n=112$)\\
+\cmidrule(r){2-5} \cmidrule(lr){6-7} \cmidrule(l){8-8}
+& Exact Env. & Shifted AOCCA & Huber / N01 & Huber + Loss-1 & Exact Env. & Shifted AOCCA & Exact / Huber+1 / Huber\\
+\midrule
+Clean & 2 (5.00\%) & 2 (5.00\%) & 2 (5.00\%) & 2 (5.00\%) & 32.0 & 32.0 & 0 / 0 / 0 (0.00\%)\\
+Missing 5\% & 2 (5.00\%) & 2 (5.00\%) & 2 (5.00\%) & 2 (5.00\%) & 48.0 & 44.5 & 0 / 0 / 0 (0.00\%)\\
+Corrupt 5\% & 1 (2.50\%) & 2 (5.00\%) & 2 (5.00\%) & 2 (5.00\%) & 96.0 & 42.0 & 0 / 0 / 0 (0.00\%)\\
+Both 5\% & 0 (0.00\%) & 1 (2.50\%) & 2 (5.00\%) & 2 (5.00\%) & 134.0 & 65.0 & 0 / 0 / 0 (0.00\%)\\
+MNAR 5\% & 2 (5.00\%) & 2 (5.00\%) & 4 (10.00\%) & 2 (5.00\%) & 32.0 & 42.0 & 0 / 0 / 0 (0.00\%)\\
+MNAR 10\% & 2 (5.00\%) & 4 (10.00\%) & 17 (42.50\%) & 2 (5.00\%) & 32.0 & 62.0 & 0 / 0 / 1 (0.89\%)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Under $10\%$ targeted high-loss omission on Loghub unsafe windows, unadjusted N01, Huber, and serial Huber jump from $2/40$ ($5.00\%$, Wilson $[1.38, 16.50]\%$) to $17/40$ ($42.50\%$, $[28.51, 57.80]\%$), and shifted AOCCA doubles to $4/40$ ($10.00\%$, $[3.96, 23.05]\%$). Over the same windows, Exact Envelope stays at $2/40$ ($5.00\%$, $[1.38, 16.50]\%$). Against N01/Huber, exact two-sided McNemar yields $p=6.10\times 10^{-5}$ with $15$ favorable versus $0$ unfavorable discordant windows (pooled $5\%/10\%$ MNAR $p=1.53\times 10^{-5}$; vs.\ shifted AOCCA at $10\%$ MNAR: $p=0.500$). Exact Envelope drops to $0/40$ ($0.00\%$, $[0.00, 8.76]\%$) under combined $5\%+5\%$ stress. Excluding the two prefix-switching windows (\texttt{BGL\_2k\_w0} and \texttt{Linux\_2k\_w5}) leaves $38$ uniformly unsafe windows. Across all six regimes, Exact Envelope holds $0/38$ ($0.00\%$), versus $2/38$ ($5.26\%$) for shifted AOCCA and $15/38$ ($39.47\%$, McNemar $p=6.10\times 10^{-5}$) for N01 and Huber under $10\%$ MNAR. A multi-level real-log sweep over $\mu \in \{0.00, 0.05, 0.10, 0.15, 0.20, 0.25\}$ confirms that Exact Envelope stays flat at $2/40$ ($0/38$ uniformly unsafe) on Loghub and $0/112$ on NSL-KDD throughout. Meanwhile, N01 and Huber reach $10/40$ ($25.00\%$) at $\mu=0.20$ and $16/40$ ($40.00\%$) at $\mu=0.25$, dipping nonmonotonically to $2/40$ at $\mu=0.15$ where early omissions delay sample buildup until remaining bursts fail. On NSL-KDD ($n=112$ unsafe windows), Exact Envelope records $0/112$ ($0.00\%$, $[0.00, 3.32]\%$) across all six regimes, while N01, Huber, and serial Huber incur $1/112$ ($0.89\%$, $[0.16, 4.88]\%$) under $10\%$ MNAR. Across full $2{,}000$-slot Loghub streams ($4$ unsafe hosts: \texttt{Apache\_2k}, \texttt{Linux\_2k}, \texttt{OpenSSH\_2k}, \texttt{Proxifier\_2k}; $1$ safe host: \texttt{HDFS\_2k}), $10\%$ high-loss MNAR drives unadjusted N01, Huber, serial Huber, and shifted AOCCA to issue false favorable verdicts on all $4/4$ unsafe streams. Exact Envelope (and loss-1 imputation) emits $0/4$ while certifying $1/1$ safe \texttt{HDFS\_2k} stream. On Loghub safe windows ($n=18$), every procedure certifies $18/18$ windows ($0.00\%$ miss rate), with Exact Envelope trading longer median delay under combined $5\%+5\%$ stress ($134.0$ versus $65.0$ slots).
+
+Inspecting the two persistent clean-stream crossings in Table~\ref{tab:public-telemetry} and Figure~\ref{fig:public-telemetry}(a) reveals a clear nonstationarity boundary. Both crossings occur on regime-switching burst windows. Specifically, \texttt{BGL\_2k\_w0} (window mean $0.390$) opens with a quiet prefix where Exact Envelope and all baselines legitimately cross $\FAV$ at step $45$ before a later fault burst triggers $\UNFAV$ at step $116$ (terminal status $\UNFAV$ across all attacks). Similarly, \texttt{Linux\_2k\_w5} (window mean $0.375$) first triggers $\UNFAV$ at step $35$, crosses $\FAV$ during a mid-window lull at step $96$, and returns to terminal $\UNFAV$ at steps $145$--$163$. Because Theorem~\ref{thm:mnar-envelope} requires $\EE[Y_t \mid \F_{t-1}] \ge \tau_{\unsafe}$ uniformly at every slot $t$, windows whose aggregate mean exceeds $0.20$ solely from late or bursty fault clusters violate the uniform unsafe-null premise during quiet prefixes.
+
+\section{Scope, Validity Boundaries, and Conclusion}\label{sec:conclusion}
+\subsection{Scope, Assumptions, and Validity Boundaries}
+Four structural conditions bound all statistical guarantees and empirical results in this study. First, Theorem~\ref{thm:mnar-envelope} relies on $\PP(\mathcal{C}) \ge 1 - \eta_{\mathcal{C}}$, which requires an external trusted schedule exposing omitted slots $J_t$ along with a valid corruption cap $c_t$. The prototype software neither verifies cryptographic signature chains nor estimates $\eta_{\mathcal{C}}$, so undetectable suppression of whole event slots lies outside contract coverage. Second, Campaigns 1--3 test IID Bernoulli indicators ($p \in \{0.20, 0.025\}$, $T \in \{200, 1{,}000\}$) under scripted interventions, while Campaign 4 tests public Loghub and NSL-KDD traces under controlled omission and corruption rather than live enterprise collectors. As seen on the two bursty regime-switching Loghub windows (\texttt{BGL\_2k\_w0} and \texttt{Linux\_2k\_w5}), nonstationary quiet prefixes before fault bursts break uniform-in-time $H_{\unsafe}$ even when window mean loss exceeds $0.20$. Adaptive verifier compromise and enterprise ISO/NIST conformity thus remain unestablished. Third, the time-uniform envelope theorem covers only favorable certification against $H_{\unsafe}$, while the unfavorable branch and clipped safe threshold ($m_s = \min\{\tau_{\safe}+\delta, m_u - 10^{-6}\}$) remain diagnostic. Paired bootstrap intervals in Campaign 3 likewise report cell-specific exploratory contrasts without familywise multiplicity adjustment. Fourth, closed-form evaluation costs $O(t\log t)$ per batch prefix, whereas the streaming prototype uses sorted list insertion ($O(T^2)$ worst-case work) and linear ID lookup. Container and Azure runs reuse seed indices from host campaigns and check environment repeatability rather than adding independent Monte Carlo sample size.
+
+\subsection{Operational Guidance and Deployment Implications}
+Separating statistical inference from telemetry admission clarifies which safeguards require cryptographic attestation versus sequential calibration. Replacing linear identifier lists with hash-indexed sets and maintaining a balanced-tree order statistic structure cuts per-slot update cost from quadratic to $O(\log t)$ without changing numerical wealth. In practice, operators choosing between shifted AOCCA and the exact pathwise envelope trade a 34-slot safe-side delay cost against defense from adversarial omission. Registering $(\varepsilon, \mu, \Delta, \eta_{\mathcal{C}})$ explicitly before audit start is therefore necessary.
+
+\subsection{Conclusion}
+Continuous cyber assurance requires controlling both optional stopping over time and selective omission across an imperfect channel. An accepted-stream nonnegative e-process removes repeated-inspection inflation (3.05\% versus 44.90\%), yet a horizon-wide scalar threshold shift breaks under selective early omission (56.65\% false favorable certifications against a 5\% budget). A pathwise ambiguity envelope over enumerated event slots restores time-uniform control at level $\alpha_+ + \eta_{\mathcal{C}}$ without missing-at-random assumptions. Under targeted MNAR, the envelope lowers unsafe false favorable rates to 4.05\%, and to 0.75\% under combined 5\% corruption and missingness, while keeping full safe-population detection at a 34-slot median delay trade-off. On public security telemetry, the envelope holds false certifications to 5.00\% (2/40 burst-switching Loghub windows) and 0.00\% (0/112 NSL-KDD windows; 0/4 full Loghub unsafe streams) under 10\% high-loss omission. Production deployment will require pairing this computable envelope with hardware-attested event schedules and calibrated bounds on $\eta_{\mathcal{C}}$.
+
+\section*{Data and Code Availability}
+Supporting data and code for this study are publicly available at \url{https://github.com/Thien-y1502/assurancelab-risk-limited-artifact}.
+
+\section*{Declarations}
+Both authors contributed to conceptualization, formal proofs, software verification, visualization, and manuscript preparation. The authors confirm no competing interests. No external funding or human-subjects ethics approval was required. The authors thank anonymous reviewers for constructive comments.
+
+\begin{thebibliography}{99}
+
+\bibitem{nist137}
+K. L. Dempsey, L. A. Johnson, M. A. Scholl, K. M. Stine, A. C. Jones, A. Orebaugh, N. Chawla, and R. Johnston, ``Information security continuous monitoring (ISCM) for federal information systems and organizations,'' National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-137, Sep. 2011, doi: 10.6028/NIST.SP.800-137.
+
+\bibitem{nist53a}
+V. Y. Pillitteri, ``Assessing security and privacy controls in information systems and organizations,'' National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-53A Rev. 5, Jan. 2022, doi: 10.6028/NIST.SP.800-53Ar5.
+
+\bibitem{howard2021}
+S. R. Howard, A. Ramdas, J. McAuliffe, and J. Sekhon, ``Time-uniform, nonparametric, nonasymptotic confidence sequences,'' The Annals of Statistics, vol. 49, no. 2, pp. 1055--1080, Apr. 2021, doi: 10.1214/20-AOS1991.
+
+\bibitem{vovk2021}
+V. Vovk and R. Wang, ``E-values: Calibration, combination and applications,'' The Annals of Statistics, vol. 49, no. 3, pp. 1736--1754, Jun. 2021, doi: 10.1214/20-AOS2020.
+
+\bibitem{ramdas2025}
+A. Ramdas and R. Wang, ``Hypothesis testing with e-values,'' Foundations and Trends in Statistics, vol. 1, nos. 1--2, pp. 1--390, Jul. 2025, doi: 10.1561/3600000002.
+
+\bibitem{wangramdas2025}
+H. Wang and A. Ramdas, ``Anytime-valid t-tests and confidence sequences for Gaussian means with unknown variance,'' Sequential Analysis, vol. 44, no. 1, pp. 56--110, Jan. 2025, doi: 10.1080/07474946.2024.2428245.
+
+\bibitem{wangramdas2023}
+H. Wang and A. Ramdas, ``Huber-robust confidence sequences,'' in Proc. 26th Int. Conf. Artificial Intelligence and Statistics (AISTATS), PMLR, vol. 206, pp. 9662--9679, Apr. 2023. [Online]. Available: \url{https://proceedings.mlr.press/v206/wang23p.html}
+
+\bibitem{mohamad2021}
+M. Mohamad, J.-P. Stegh{\"o}fer, and R. Scandariato, ``Security assurance cases---state of the art of an emerging approach,'' Empirical Software Engineering, vol. 26, no. 4, Art. no. 70, May 2021, doi: 10.1007/s10664-021-09971-7.
+
+\bibitem{shukla2022}
+A. Shukla, B. Katt, L. O. Nweke, P. K. Yeng, and G. K. Weldehawaryat, ``System security assurance: A systematic literature review,'' Computer Science Review, vol. 45, Art. no. 100496, Aug. 2022, doi: 10.1016/j.cosrev.2022.100496.
+
+\bibitem{muhammad2026}
+A. E. Muhammad, K.-C. Yow, and S. Alsenan, ``Audit-as-code: A policy-as-code framework for continuous AI assurance,'' Frontiers in Artificial Intelligence, vol. 9, Art. no. 1759211, Feb. 2026, doi: 10.3389/frai.2026.1759211.
+
+\bibitem{lopez2026}
+S. Lopez-Flores and A. Mu{\~n}oz, ``Evidence-centric certification maintenance under continuous system change,'' Scientific Reports, Oct. 2026, doi: 10.1038/s41598-026-72663-z.
+
+\bibitem{campbell2026}
+R. Campbell, ``Adversarial evidence-plane robustness for bounded agent assurance: Deterministic mutation testing of claim admissibility,'' Computers, vol. 15, no. 10, Art. no. 655, Sep. 2026, doi: 10.3390/computers15100655.
+
+\bibitem{briliyant2026}
+O. Briliyant, A. Javed, and Y. Cherdantseva, ``Systematization of human-centered continuous audit for IoT security compliance,'' Journal of Cybersecurity, vol. 12, no. 1, Art. no. tyag021, Jan. 2026, doi: 10.1093/cybsec/tyag021.
+
+\bibitem{coseaudit2026}
+O. Briliyant, A. Javed, and Y. Cherdantseva, ``Beyond the automation gap: A survey of continuous audit for IoT security,'' Computers \& Security, vol. 168, Art. no. 104953, May 2026, doi: 10.1016/j.cose.2026.104953.
+
+\bibitem{nweke2026}
+L. O. Nweke and P. K. Yeng, ``Compliance-as-code for AI-driven identity systems: Clause-to-control traceability and machine-readable evidence,'' IEEE Access, vol. 14, pp. 28258--28281, Jan. 2026, doi: 10.1109/ACCESS.2026.3665991.
+
+\bibitem{continuouscompliance}
+M. Kellogg, M. Sch{\"a}f, S. Tasiran, and M. D. Ernst, ``Continuous compliance,'' in Proc. 35th IEEE/ACM Int. Conf. Automated Software Engineering (ASE), pp. 511--523, Dec. 2020, doi: 10.1145/3324884.3416593.
+
+\bibitem{akinsanya2025}
+A. Akinsanya, ``Security by design: A risk-based framework for cybersecurity compliance and critical infrastructure protection,'' International Journal of Information Security, vol. 24, no. 6, Nov. 2025, doi: 10.1007/s10207-025-01155-4.
+
+\bibitem{calvin2025}
+C. Calvin, M. Eulerich, and M. Holt, ``Characteristics of cybersecurity and IT involvement by the IA activity,'' International Journal of Accounting Information Systems, vol. 56, Art. no. 100726, Jan. 2025, doi: 10.1016/j.accinf.2025.100726.
+
+\bibitem{loumachi2026}
+F. Y. Loumachi, M. J. Lacerda, K. Ouazzane, A. Adnane, and O. Adamyk, ``AI in control: Rethinking cybersecurity compliance and auditing,'' Information and Software Technology, vol. 195, Art. no. 108132, Mar. 2026, doi: 10.1016/j.infsof.2026.108132.
+
+\bibitem{chugg2023}
+B. Chugg, S. Cortes-Gomez, B. Wilder, and A. Ramdas, ``Auditing fairness by betting,'' in Advances in Neural Information Processing Systems (NeurIPS), vol. 36, pp. 6070--6091, 2023, doi: 10.52202/075280-0266.
+
+\bibitem{grunwald2024}
+P. Gr{\"u}nwald, R. de Heide, and W. Koolen, ``Safe testing,'' Journal of the Royal Statistical Society Series B: Statistical Methodology, vol. 86, no. 5, pp. 1091--1128, Mar. 2024, doi: 10.1093/jrsssb/qkae011.
+
+\bibitem{fischer2025}
+L. Fischer and A. Ramdas, ``Sequential Monte Carlo testing by betting,'' Journal of the Royal Statistical Society Series B: Statistical Methodology, vol. 87, no. 4, pp. 1200--1220, Apr. 2025, doi: 10.1093/jrsssb/qkaf014.
+
+\bibitem{koning2026}
+N. W. Koning and S. van Meer, ``Anytime validity is free: Inducing sequential tests,'' Journal of the Royal Statistical Society Series B: Statistical Methodology, vol. 88, no. 4, pp. 1366--1384, Feb. 2026, doi: 10.1093/jrsssb/qkag050.
+
+\bibitem{chugg2026}
+B. Chugg, A. Ramdas, and P. Gr{\"u}nwald, ``E-values as statistical evidence: A comparison to Bayes factors, likelihoods, and p-values,'' Synthese, vol. 208, no. 3, Art. no. 130, Aug. 2026, doi: 10.1007/s11229-026-05779-4.
+
+\bibitem{choe2026}
+Y. J. Choe and A. Ramdas, ``Combining evidence across filtrations,'' Journal of the Royal Statistical Society Series B: Statistical Methodology, vol. 88, no. 4, pp. 1492--1514, Mar. 2026, doi: 10.1093/jrsssb/qkag058.
+
+\bibitem{tavyrikov2026}
+Y. Tavyrikov, J. J. Goeman, and R. de Heide, ``Carefree multiple testing with e-processes,'' Electronic Journal of Statistics, vol. 20, no. 2, pp. 3178--3189, Jan. 2026, doi: 10.1214/26-EJS2546.
+
+\bibitem{wang2025}
+H. Wang, S. Dandapanthula, and A. Ramdas, ``Anytime-valid FDR control with the stopped e-BH procedure,'' Statistics \& Probability Letters, vol. 226, Art. no. 110512, Aug. 2025, doi: 10.1016/j.spl.2025.110512.
+
+\bibitem{xu2024}
+Z. Xu and A. Ramdas, ``Online multiple testing with e-values,'' in Proc. 27th Int. Conf. Artificial Intelligence and Statistics (AISTATS), PMLR, vol. 238, pp. 3997--4005, 2024. [Online]. Available: \url{https://proceedings.mlr.press/v238/xu24a.html}
+
+\bibitem{jankovic2026}
+V. Jankovic, L. Fischer, and W. Brannath, ``Asymptotic online FWER control for dependent test statistics,'' Statistical Methods in Medical Research, vol. 35, no. 8, pp. 1693--1708, Jul. 2026, doi: 10.1177/09622802261461776.
+
+\bibitem{arnold2026}
+S. Arnold, G. Gavrilopoulos, B. Schulz, and J. Ziegel, ``Sequential model confidence sets,'' Journal of the Royal Statistical Society Series B: Statistical Methodology, Apr. 2026, doi: 10.1093/jrsssb/qkag066.
+
+\bibitem{lindon2026}
+M. Lindon, D. W. Ham, M. Tingley, and I. Bojinov, ``Anytime-valid inference in linear models with applications to regression-adjusted causal inference,'' Journal of the American Statistical Association, pp. 1--12, Jun. 2026, doi: 10.1080/01621459.2026.2692052.
+
+\bibitem{tuan2025}
+Nguyen Minh Tuan, C. V. Van, and N. H. Son, ``A practical evaluation of paging algorithm smoothness: Trade-offs between competitiveness and stability,'' in Proc. 10th Int. Conf. Cloud Computing and Internet of Things (CCIOT), pp. 53--60, Nov. 2025, doi: 10.1145/3785520.3785528.
+
+\bibitem{van2025}
+C. V. Van and Nguyen Minh Tuan, ``Optimizing detection tasks with PySwarms: Applications of paging algorithms,'' in Proc. 10th Int. Conf. Cloud Computing and Internet of Things (CCIOT), pp. 70--74, Nov. 2025, doi: 10.1145/3785520.3785530.
+
+\bibitem{tuanhung2026}
+N. M. Tuan, P. Meesad, B. P. Hung, and M. Maliyaem, ``SLOT-GUARD-LRU: A Smoothing-Aware Page Replacement Policy for Heterogeneous Slot-Based Caches,'' Lecture Notes in Networks and Systems, pp. 88--98, 2026, doi: \url{10.1007/978-3-032-28048-0_9}.
+
+\bibitem{fedpuc26}
+N. M. Tuan and B. P. Hung, ``FedPUC: Support-Adaptive Perturbed Summary Communication for Model-Heterogeneous Federated Learning,'' 2026 10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC), pp. 798--803, 2026, doi: 10.1109/i-smac70384.2026.11747489.
+
+\bibitem{waveprior26}
+N. M. Tuan and B. P. Hung, ``Failure boundaries of a rigid wave prior in operator learning: a controlled study of retarded--dispersion attention,'' Machine Learning for Computational Science and Engineering, vol. 2, no. 2, p. 65, 2026, doi: 10.1007/s44379-026-00111-w.
+
+\end{thebibliography}
+
+\end{document}

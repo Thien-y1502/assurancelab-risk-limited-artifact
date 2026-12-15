@@ -1,0 +1,137 @@
+{
+  "repo": "18_Risk-Limited_Continuous_Cyber_Assurance (assurancelab-risk-limited-artifact)",
+  "elapsed_seconds": 1.352,
+  "live_pathwise_mc_verification": {
+    "n_trajectories": 400,
+    "horizon": 200,
+    "mu_targeted_mnar": 0.05,
+    "unsafe_p0p20_false_pass_rate": {
+      "exact_envelope": 0.03,
+      "shifted_aocca": 0.55,
+      "n01": 0.865
+    },
+    "safe_p0p025_true_pass_rate": {
+      "exact_envelope": 1.0,
+      "shifted_aocca": 1.0,
+      "n01": 1.0
+    },
+    "omission_overflow_gate": "PASS (INTEGRITY_BREACH)"
+  },
+  "archived_windows_verified": 7644,
+  "archived_mu_sweep_rows_verified": 60,
+  "archived_paired_mcnemar_rows_verified": 160,
+  "docker_p0p20_exact_envelope_rates": {
+    "clean": 0.024,
+    "missingness_0p05": 0.034,
+    "contamination_0p05": 0.008,
+    "contamination_missingness_0p05": 0.008,
+    "missing_first_high_0p05": 0.034
+  },
+  "docker_p0p20_mnar_first_high_comparison": {
+    "exact_envelope": 0.034,
+    "shifted_aocca": 0.55,
+    "huber": 0.848,
+    "n01": 0.848
+  },
+  "sklearn_loghub_policy_metrics": {
+    "exact_envelope": {
+      "n_windows": 348,
+      "false_pass_rate": 0.0375,
+      "empirical_safety_coverage": 0.9625,
+      "coverage_ci95": [
+        0.93028,
+        0.98015
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.92308,
+      "f1": 0.96,
+      "brier_binary_decision": 0.02586
+    },
+    "huber": {
+      "n_windows": 348,
+      "false_pass_rate": 0.12083,
+      "empirical_safety_coverage": 0.87917,
+      "coverage_ci95": [
+        0.83185,
+        0.91454
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.78832,
+      "f1": 0.88163,
+      "brier_binary_decision": 0.08333
+    },
+    "huber_missing_as_one": {
+      "n_windows": 348,
+      "false_pass_rate": 0.05,
+      "empirical_safety_coverage": 0.95,
+      "coverage_ci95": [
+        0.91465,
+        0.97117
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.9,
+      "f1": 0.94737,
+      "brier_binary_decision": 0.03448
+    },
+    "n01": {
+      "n_windows": 348,
+      "false_pass_rate": 0.12083,
+      "empirical_safety_coverage": 0.87917,
+      "coverage_ci95": [
+        0.83185,
+        0.91454
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.78832,
+      "f1": 0.88163,
+      "brier_binary_decision": 0.08333
+    },
+    "n01_missing_as_one": {
+      "n_windows": 348,
+      "false_pass_rate": 0.05,
+      "empirical_safety_coverage": 0.95,
+      "coverage_ci95": [
+        0.91465,
+        0.97117
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.9,
+      "f1": 0.94737,
+      "brier_binary_decision": 0.03448
+    },
+    "serial_huber": {
+      "n_windows": 348,
+      "false_pass_rate": 0.12083,
+      "empirical_safety_coverage": 0.87917,
+      "coverage_ci95": [
+        0.83185,
+        0.91454
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.78832,
+      "f1": 0.88163,
+      "brier_binary_decision": 0.08333
+    },
+    "shifted_aocca": {
+      "n_windows": 348,
+      "false_pass_rate": 0.05417,
+      "empirical_safety_coverage": 0.94583,
+      "coverage_ci95": [
+        0.90954,
+        0.96807
+      ],
+      "safe_pass_recall": 1.0,
+      "precision": 0.89256,
+      "f1": 0.94323,
+      "brier_binary_decision": 0.03736
+    }
+  },
+  "sklearn_exact_envelope_calibration": {
+    "cv_roc_auc": 0.98204,
+    "cv_brier_score": 0.02568
+  },
+  "generated_files": [
+    "outputs_cpu\\risk_limited_mnar_and_docker_audit.png",
+    "outputs_cpu\\risk_limited_mnar_and_docker_audit.pdf"
+  ]
+}

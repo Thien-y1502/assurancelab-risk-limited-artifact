@@ -4,6 +4,17 @@
 
 Reproducibility code, frozen synthetic benchmark summaries, public Loghub/NSL-KDD MNAR telemetry validation with McNemar & multi-mu sweeps, and V2 vector figures.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+To execute live pathwise e-process verification (`exact_envelope` vs `shifted_aocca` vs `n01` under targeted MNAR high-loss omission), audit all 7,644 archived Loghub/NSL-KDD window metrics and frozen Docker targeted-MNAR summaries (`n=500`), and compute `scikit-learn` confusion/coverage/ROC-AUC/Brier calibration metrics completely offline on CPU (no PyTorch, Docker Engine, or network downloads required):
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
+Verified summary JSON and diagnostic figures are saved to `outputs_cpu/`.
+
 ## Repository Structure
 
 - `experiments/` — Executable simulation, statistical analysis, and verification scripts along with exact CSV/JSON result tables.
