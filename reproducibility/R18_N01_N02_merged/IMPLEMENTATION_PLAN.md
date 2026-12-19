@@ -60,7 +60,7 @@ remain follow-up gates.
 4. Produce machine-readable results, figures, tables, logs, and hashes.
 
 Status: `PASS` for the local tier. Raw JSON, Markdown report, command line,
-PNG/SVG figure, and source/tests are included in the final handoff.
+PNG/SVG figure, and source/tests are included in the final reproducibility bundle.
 
 ## Gate 6 — refreshed novelty and venue audit
 
@@ -70,9 +70,9 @@ of submission. Provisional fit targets are *Computers & Security* and, if the
 theory and systems evidence are materially stronger, *IEEE Transactions on
 Dependable and Secure Computing*. No quartile is assumed permanently.
 
-## Gate 7 — paper candidate and handoff ZIP
+## Gate 7 — paper candidate and reproducibility bundle ZIP
 
-The handoff ZIP is released for agent drafting with explicit conditional gates:
+The reproducibility bundle ZIP is released for agent drafting with explicit conditional gates:
 
 - complete manuscript in the selected venue format;
 - source, Docker module, tests, baseline reproductions, frozen contracts;

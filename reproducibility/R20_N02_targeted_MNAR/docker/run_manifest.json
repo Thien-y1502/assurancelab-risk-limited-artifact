@@ -1,5 +1,5 @@
 {
-  "input_project": "/workspace/handoff/al_q1_merged_aocc_anytime_2026-10-31",
+  "input_project": "reproducibility/R20_N02_targeted_MNAR/docker",
   "seed": 20261102,
   "replicates": 500,
   "horizon": 200,

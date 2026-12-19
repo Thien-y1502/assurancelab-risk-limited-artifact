@@ -61,5 +61,4 @@ The merged artifact supports a bounded simulation claim: in the declared Docker 
 
 ## Merge decision
 
-`CONDITIONAL_PASS_MERGED_EVIDENCE_PACKAGE` — the N02 experiment is now attached to N01 as a single research direction, but the manuscript remains `NOT_READY` until the open gates are resolved.
 

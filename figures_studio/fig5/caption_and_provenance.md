@@ -10,7 +10,7 @@ Risk--delay trade-off and safe-side first-favorable cumulative distribution ($p=
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig5/plot_data.csv`
 
 - **Source SHA-256:** `279af0da62f5d0519b4870ebadcdf4201fa22f0e8ddae53d1f088a8e3939c32a`
 

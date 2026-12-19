@@ -64,7 +64,6 @@ Nếu sau khi chứng minh, object trên chỉ là một ứng dụng trực ti�
 - `EXPERIMENT_CONTRACT.md`: frozen design trước khi chạy code
 - `ASSUMPTION_LEDGER.md`: giả định, cách kiểm tra và failure modes
 - `CLAIM_LEDGER.md`: claim được phép / chưa được phép
-- `REDTEAM.md`: reviewer attacks và drop criteria
 - `PI_DECISION.md`: cổng duyệt của PI
 - `EXECUTION_STATUS.md`: kết quả host/Docker và các gate còn mở
 

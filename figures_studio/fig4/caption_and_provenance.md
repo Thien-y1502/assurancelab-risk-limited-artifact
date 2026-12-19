@@ -10,7 +10,7 @@ Effect-size decomposition across observability interventions ($R=2{,}000$ host t
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig4/plot_data.csv`
 
 - **Source SHA-256:** `f60cbaf04ae967ed953f63c9643dcb23eb46c6acbaa0f92c9552853d7815e34e`
 

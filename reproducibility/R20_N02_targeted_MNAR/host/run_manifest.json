@@ -1,6 +1,6 @@
 {
 
-  "input_project": "<LOCAL_PATH_SCRUBBED>",
+  "input_project": "reproducibility/R20_N02_targeted_MNAR/host/results",
 
   "seed": 20261101,
 

@@ -248,7 +248,11 @@ def summarise(rows, replicates, seed):
         times = [r["first_pass_step"] for r in subset if r["first_pass_step"] is not None]
         final = {}
         for r in subset:
-            final[r["final_status"]] = final.get(r["final_status"], 0)+1
+            st = r["final_status"]
+            if st in final:
+                final[st] += 1
+            else:
+                final[st] = 1
         summaries.append({"scenario": scenario, "latent_p": p, "method": method,
                           "n": n, "ever_pass_count": yes, "ever_pass_rate": yes/n,
                           "wilson_95": wilson(yes, n), "first_pass_median_steps": (statistics.median(times) if times else None),

@@ -1,6 +1,6 @@
 # Literature and terminology audit
 
-Search date: 2026-10-31 (Asia/Bangkok). The search was refreshed through the current date. Sources were publisher pages, official standards/guidance pages, PMLR, ACM/IEEE records, arXiv primary records and the existing AssuranceLab handoff. Preprints are labeled as preprints and are not treated as peer-reviewed proof.
+Search date: 2026-10-31 (Asia/Bangkok). The search was refreshed through the current date. Sources were publisher pages, official standards/guidance pages, PMLR, ACM/IEEE records, arXiv primary records and the existing AssuranceLab reproducibility bundle. Preprints are labeled as preprints and are not treated as peer-reviewed proof.
 
 ## Query matrix
 

@@ -8,8 +8,7 @@
 - Implementation: `PASS` for the bounded leaf/composition kernel.
 - Local experiment execution: `PASS` for the frozen iid calibration tier.
 - Docker execution: `PASS` for the bounded iid container reproduction.
-- Manuscript readiness: `NOT_READY_FOR_SUBMISSION`; this package is a complete
-  evidence handoff for a writing/review agent.
+  evidence reproducibility bundle for a writing/review agent.
 
 The release label means the source, proof audit, benchmark, raw results, and
 reviewer material are packaged for the next agent. It does not mean that the
@@ -82,7 +81,7 @@ drift, missingness, and evidence replay.
 The new paper may reuse their Docker scenarios, but it has a different estimand,
 null hypothesis, failure criterion, and mathematical mechanism.
 
-## Handoff contents
+## reproducibility bundle contents
 
 - `THEORY_PROOF.md`: proof and falsifier audit for the exact implementation;
 - `source_snapshot/` and `tests/test_anytime.py`: executable kernel and

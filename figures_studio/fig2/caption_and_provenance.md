@@ -10,7 +10,7 @@ Selective omission counterexample (Proposition~\ref{prop:mnar-counterexample}) a
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig2/plot_data.csv`
 
 - **Source SHA-256:** `6a71a64dc5170de20635136939ba9b95a7a58d329d4e6038c682c264ef855dba`
 

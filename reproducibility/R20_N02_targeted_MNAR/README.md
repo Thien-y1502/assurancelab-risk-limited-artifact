@@ -1,4 +1,4 @@
-# AL-Q1-N02 targeted MNAR rerun — evidence handoff
+# AL-Q1-N02 targeted MNAR rerun — evidence reproducibility bundle
 
 Status: `CONDITIONAL_PASS_TARGETED_EVIDENCE_PACKAGE`
 

@@ -2,7 +2,7 @@
 
   "figure_id": "fig6",
 
-  "source_csv": "<LOCAL_PATH_SCRUBBED>",
+  "source_csv": "figures_studio/fig6/plot_data.csv",
 
   "source_sha256": "950c84dc4169ed66b692b25c0314cc606171753b1ad7cf7cbb98bfe72c7583fd",
 

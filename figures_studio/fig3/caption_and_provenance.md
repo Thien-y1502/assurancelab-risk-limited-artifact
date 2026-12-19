@@ -10,7 +10,7 @@ Unsafe-boundary ever-issued false favorable rates ($p=\tau_u=0.20$, $\alpha_+=0.
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig3/plot_data.csv`
 
 - **Source SHA-256:** `47a6b403bfc61401f07f6be0364beff971ca9f7a242d2202663d952ec80a48be`
 

@@ -10,7 +10,7 @@ Cross-environment deterministic repeatability across host, container, and archiv
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig6/plot_data.csv`
 
 - **Source SHA-256:** `950c84dc4169ed66b692b25c0314cc606171753b1ad7cf7cbb98bfe72c7583fd`
 

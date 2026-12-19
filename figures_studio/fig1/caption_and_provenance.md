@@ -10,7 +10,7 @@ Two-layer assurance-contract architecture separating the formal scientific risk 
 
 ## Provenance
 
-- **Immutable Source CSV:** `<LOCAL_PATH_SCRUBBED>`
+- **Immutable Source CSV:** `figures_studio/fig1/plot_data.csv`
 
 - **Source SHA-256:** `4f130ccef5f8facb2a12247ce0e1c965137f66f16301521f796dc13883f14ad5`
 
